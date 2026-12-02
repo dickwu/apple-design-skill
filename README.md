@@ -25,6 +25,21 @@ npx skills add dickwu/apple-design-skill --list           # show what would be i
 npx skills update apple-design                            # pull the latest version later
 ```
 
+### From the agent skills marketplace
+
+Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+Add the marketplace, then install `apple-design@apple-design-skill`.
+
+```bash
+# Codex
+codex plugin marketplace add dickwu/apple-design-skill
+codex plugin add apple-design@apple-design-skill
+
+# Claude Code
+claude plugin marketplace add dickwu/apple-design-skill
+claude plugin install apple-design@apple-design-skill
+```
+
 ### Claude Code, by hand
 
 Claude Code reads skills from `.claude/skills/` in a project or `~/.claude/skills/` for the user:

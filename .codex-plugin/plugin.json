@@ -1,0 +1,41 @@
+{
+  "name": "apple-design",
+  "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
+  "author": {
+    "name": "dickwu",
+    "url": "https://github.com/dickwu"
+  },
+  "homepage": "https://github.com/dickwu/apple-design-skill",
+  "repository": "https://github.com/dickwu/apple-design-skill",
+  "license": "MIT",
+  "keywords": [
+    "apple-hig",
+    "design-review",
+    "ios",
+    "macos",
+    "accessibility",
+    "liquid-glass",
+    "flutter",
+    "react-native",
+    "tauri",
+    "electron",
+    "swiftui",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Apple Design",
+    "shortDescription": "HIG-grounded UI/UX design reviews",
+    "longDescription": "An AI design reviewer grounded in Apple's Human Interface Guidelines. Audits and improves mobile and desktop UI—including two-display iPhone Duo layouts—against 123 HIG pages pulled from developer.apple.com. Translates Apple's vocabulary for Flutter, React Native, Tauri, Electron, SwiftUI, UIKit, and AppKit, and applies a design-craft lens so the result feels at home on the platform without looking like a template. Covers accessibility, typography, color, layout, navigation, dark mode, Liquid Glass, Apple Pay checkouts, app icons, widgets, and Live Activities.",
+    "category": "Productivity",
+    "developerName": "dickwu",
+    "websiteURL": "https://github.com/dickwu/apple-design-skill",
+    "supportURL": "https://github.com/dickwu/apple-design-skill/issues",
+    "logo": "./.codex-plugin/assets/logo.jpg",
+    "defaultPrompt": [
+      "Review this screen against Apple's Human Interface Guidelines.",
+      "Audit this app for accessibility issues using Apple's HIG.",
+      "Check whether this layout is ready for iPhone Duo's two displays."
+    ]
+  }
+}

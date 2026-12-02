@@ -1,0 +1,25 @@
+{
+  "name": "apple-design-skill",
+  "description": "Agent skills marketplace for Apple HIG design reviews",
+  "owner": {
+    "name": "dickwu",
+    "url": "https://github.com/dickwu"
+  },
+  "plugins": [
+    {
+      "name": "apple-design",
+      "source": "./",
+      "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
+      "category": "productivity",
+      "keywords": [
+        "apple-hig",
+        "design-review",
+        "ios",
+        "macos",
+        "accessibility",
+        "liquid-glass",
+        "agent-skills"
+      ]
+    }
+  ]
+}
