@@ -1,4 +1,6 @@
-# Apple Design Skill
+# Apple Design Skill (fork with a web build track)
+
+> This is a fork of [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) (MIT). It adds a web build track, a token table with sources, a contrast checker, Brazilian Portuguese copy notes, and evaluation prompts. See [NOTICE.md](NOTICE.md) for what changed, the note on Apple's guideline text, and the items that are not verified here.
 
 An AI design reviewer grounded in Apple's Human Interface Guidelines, packaged as an agent skill.
 It audits and improves mobile and desktop UI, including layouts for the two-display iPhone Duo,
