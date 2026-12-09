@@ -1,6 +1,4 @@
-# Apple Design Skill (fork with a web build track)
-
-It adds a web build track, a token table with sources, a contrast checker, Brazilian Portuguese copy notes, and evaluation prompts. See [NOTICE.md](NOTICE.md) for what changed, the note on Apple's guideline text, and the items that are not verified here.
+# Apple Design Skill
 
 An AI design reviewer grounded in Apple's Human Interface Guidelines, packaged as an agent skill.
 It audits and improves mobile and desktop UI, including layouts for the two-display iPhone Duo,
@@ -8,6 +6,10 @@ against 123 HIG pages pulled straight from developer.apple.com, translates Apple
 **Flutter**, **React Native**, **Tauri**, **Electron**, **SwiftUI**, **UIKit**, and **AppKit**, and
 adds a design-craft lens so the result feels at home on the platform without looking like a
 template.
+
+It also includes a web build track, a token table with sources, a contrast checker, Brazilian
+Portuguese copy notes, and evaluation prompts. See [NOTICE.md](NOTICE.md) for what changed, the
+note on Apple's guideline text, and the items that are not verified here.
 
 ## Install
 
