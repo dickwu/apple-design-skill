@@ -7,11 +7,11 @@
  * 2. Every citation written as `file.md › Heading` must point to a file that exists and
  *    to a heading with that exact text (the last segment after ›).
  *
- * references/hig/ is optional. Some distributions do not bundle Apple's text; citations
- * into it are then reported as skipped, not failed.
+ * references/hig/ and scripts/ are optional. The plugin bundles neither Apple's text nor the
+ * scripts; paths and citations into a folder it leaves out are reported as skipped, not failed.
  *
- * Usage: node scripts/check-refs.mjs
- *        node plugin/skills/apple-design/scripts/check-refs.mjs   (checks the plugin's copy)
+ * Usage: node scripts/check-refs.mjs                               (checks the repository root)
+ *        node scripts/check-refs.mjs plugin/skills/apple-design    (checks the plugin's copy)
  * Exit code 1 on any failure. Requires Node 18 or newer.
  */
 
@@ -19,8 +19,22 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const USAGE = 'Uso: node scripts/check-refs.mjs [pasta da skill]';
+const args = process.argv.slice(2);
+if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
+  console.log(USAGE);
+  process.exit(0);
+}
+if (args.length > 1 || args[0]?.startsWith('-')) {
+  console.error(USAGE);
+  process.exit(1);
+}
+const root = path.resolve(args[0] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const exists = async (p) => stat(p).then(() => true, () => false);
+if (!(await exists(path.join(root, 'SKILL.md')))) {
+  console.error(`Não há SKILL.md em ${root}. Indique a pasta da skill.`);
+  process.exit(1);
+}
 
 async function listMarkdown(dir) {
   if (!(await exists(dir))) return [];
@@ -43,6 +57,8 @@ const sources = [
 // references/hig/ counts as bundled when most of its pages are present (the public build keeps only the curated liquid-glass.md).
 const higFiles = await listMarkdown(path.join(root, 'references/hig'));
 const hasHig = higFiles.length > 10;
+// The plugin ships no scripts, so its copy has no scripts/ folder.
+const hasScripts = await exists(path.join(root, 'scripts'));
 const problems = [];
 const skipped = optional.filter((_, i) => !present[i]).map((p) => `${path.relative(root, p)} (ausente nesta pasta)`);
 let pathCount = 0;
@@ -75,6 +91,8 @@ for (const src of sources) {
     const appleText = p.startsWith('references/hig/') || p === 'references/hig-lookup.md';
     if (appleText && !hasHig) {
       skipped.push(`${rel}: ${p} (references/hig/ não incluído nesta distribuição)`);
+    } else if (p.startsWith('scripts/') && !hasScripts) {
+      skipped.push(`${rel}: ${p} (scripts/ não incluído nesta distribuição)`);
     } else {
       problems.push(`${rel}: caminho inexistente ${p}`);
     }

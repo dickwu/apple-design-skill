@@ -2,12 +2,15 @@
 /**
  * sync-plugin.mjs
  *
- * Writes the plugin's copy of the skill into plugin/skills/apple-design/: SKILL.md, references/,
- * assets/, and the scripts the skill names, without Apple's text (the generated guideline pages and
- * references/hig-lookup.md), which the skill fetches with scripts/pull-hig.mjs on first use. The
- * Claude plugin directory refuses symlinks in the content a plugin loads, and Codex drops symlinks
- * when it installs a plugin, so the copy holds real files. The repository root stays the source
- * of truth.
+ * Writes the plugin's copy of the skill into plugin/skills/apple-design/: SKILL.md, references/, and
+ * assets/, as files the Claude plugin directory accepts from a publisher that is not a Verified
+ * organization: Markdown, text, JSON, YAML, and images. Any other file, such as the stylesheet,
+ * ships as Markdown that holds its code in a fenced block (assets/apple-style.css.md), and the
+ * Markdown in the copy names that file. The copy leaves out the scripts, text marked repository-only
+ * (see REPOSITORY_ONLY), and Apple's text (the generated guideline pages and references/hig-lookup.md),
+ * which the skill reads from developer.apple.com when it needs a page. The directory also refuses
+ * symlinks, and Codex drops them when it installs a plugin, so the copy holds real files. The
+ * repository root stays the source of truth.
  *
  * Usage:
  *   node scripts/sync-plugin.mjs           # rewrite plugin/skills/apple-design/ from the root
@@ -17,7 +20,7 @@
  */
 
 import { realpathSync } from 'node:fs';
-import { copyFile, lstat, mkdir, readFile, readdir, rm } from 'node:fs/promises';
+import { lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,14 +28,22 @@ import { fileURLToPath } from 'node:url';
 export const SKILL_DIR = 'plugin/skills/apple-design';
 
 /** Paths copied from the root into SKILL_DIR. A directory is copied with everything in it. */
-export const MIRRORED = [
-  'SKILL.md',
-  'references',
-  'assets',
-  'scripts/check-refs.mjs',
-  'scripts/contrast.mjs',
-  'scripts/pull-hig.mjs',
-];
+export const MIRRORED = ['SKILL.md', 'references', 'assets'];
+
+/** The files the plugin directory accepts from a publisher that is not a Verified organization. */
+const ACCEPTED = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
+const MARKDOWN = /\.md$/i;
+const IMAGE = /\.(png|jpe?g|gif|webp|ico)$/i;
+
+/**
+ * Text from a "<!-- repository-only -->" line to a "<!-- /repository-only -->" line serves repository
+ * installs only, such as a command that runs a script, and the copy leaves it out with the lines.
+ */
+const REPOSITORY_ONLY = /^<!-- repository-only -->\r?\n[\s\S]*?^<!-- \/repository-only -->\r?\n(?:\r?\n)?/gm;
+/** Any comment line that names repository-only, so a marker written slightly wrong is refused, not shipped. */
+const MARKER_LINE = /^[ \t]*<!--[ \t]*\/?[ \t]*repository-only[ \t]*-->[ \t]*\r?$/m;
+
+const UTF8 = new TextDecoder('utf-8', { fatal: true });
 
 /**
  * Apple's text stays out of the plugin: the generated lookup table, and every page in
@@ -68,7 +79,7 @@ async function walk(base, rel) {
   return { files: parts.flatMap((p) => p.files), links: parts.flatMap((p) => p.links) };
 }
 
-/** The files the copy must hold, relative to the root. Throws on a missing path or a symlink. */
+/** The root files the copy is made from, relative to the root. Throws on a missing path or a symlink. */
 async function sourceFiles(root) {
   const parts = await Promise.all(MIRRORED.map((rel) => walk(root, rel)));
   const absent = MIRRORED.filter((_, i) => parts[i].files.length + parts[i].links.length === 0);
@@ -80,23 +91,91 @@ async function sourceFiles(root) {
   return files.filter((_, i) => !appleText[i]).sort();
 }
 
-/** Differences between SKILL_DIR and the root, as sorted posix paths relative to SKILL_DIR. */
-export async function diffMirror(root) {
-  const mirror = path.join(root, SKILL_DIR);
-  const [sources, copy] = await Promise.all([sourceFiles(root), walk(mirror, '.')]);
-  const inCopy = new Set(copy.files);
-  const inSources = new Set(sources);
-  const shared = sources.filter((rel) => inCopy.has(rel));
-  const same = await Promise.all(
-    shared.map(async (rel) => {
-      const [a, b] = await Promise.all([readFile(path.join(root, rel)), readFile(path.join(mirror, rel))]);
-      return a.equals(b);
+/** The text of a file the copy ships, other than an image. Throws unless it is UTF-8 without NUL bytes, as the directory requires. */
+function utf8Text(rel, bytes) {
+  try {
+    const text = UTF8.decode(bytes);
+    if (!text.includes('\0')) return text;
+  } catch {
+    // Not UTF-8: refused below.
+  }
+  throw new Error(`The plugin can ship only UTF-8 text without NUL bytes, and ${rel} is not. Keep it out of ${MIRRORED.join(', ')}.`);
+}
+
+/** A file the plugin directory refuses, as Markdown: a heading, a note, and the code in a fence, in the code's line endings. */
+function wrapAsMarkdown(rel, code) {
+  const name = path.posix.basename(rel);
+  const eol = code.includes('\r\n') ? '\r\n' : '\n';
+  const longestRun = Math.max(0, ...(code.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = '`'.repeat(Math.max(3, longestRun + 1));
+  const body = code.endsWith('\n') ? code : `${code}${eol}`;
+  return [
+    `# ${name}`,
+    '',
+    `The skill's \`${name}\`. Copy from the code block into the page you build.`,
+    '',
+    `${fence}${path.posix.extname(name).slice(1)}`,
+    `${body}${fence}`,
+    '',
+  ].join(eol);
+}
+
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Points Markdown at the wrapped files: assets/apple-style.css becomes assets/apple-style.css.md. A path
+ * that only contains a wrapped path (src/assets/apple-style.css) or extends it (assets/apple-style.css.map)
+ * stays as it is.
+ */
+function nameWrapped(text, wrapped) {
+  return wrapped.reduce((out, rel) => {
+    const wholePath = new RegExp(`(?<![\\w./-])${escapeRegExp(rel)}(?![\\w-]|\\.[\\w-])`, 'g');
+    return out.replace(wholePath, () => `${rel}.md`);
+  }, text);
+}
+
+/** Leaves out the text marked repository-only. Throws on a marker line without its partner. */
+function stripRepositoryOnly(rel, text) {
+  const out = text.replace(REPOSITORY_ONLY, '');
+  if (MARKER_LINE.test(out)) {
+    throw new Error(`${rel} has a repository-only marker line that is malformed or lacks its partner. Write each pair as the lines <!-- repository-only --> and <!-- /repository-only -->.`);
+  }
+  return out;
+}
+
+/** The copy as a map from paths relative to SKILL_DIR to their contents. */
+async function plannedCopy(root) {
+  const files = await sourceFiles(root);
+  const wrapped = files.filter((rel) => !ACCEPTED.test(rel));
+  const taken = wrapped.map((rel) => `${rel}.md`).filter((rel) => files.includes(rel));
+  if (taken.length) throw new Error(`The plugin cannot wrap code under a name a root file already has: ${taken.join(', ')}`);
+  const entries = await Promise.all(
+    files.map(async (rel) => {
+      const bytes = await readFile(path.join(root, rel));
+      if (IMAGE.test(rel)) return [rel, bytes];
+      const text = utf8Text(rel, bytes); // throws unless it is UTF-8 without NUL bytes
+      if (wrapped.includes(rel)) return [`${rel}.md`, Buffer.from(wrapAsMarkdown(rel, text))];
+      if (MARKDOWN.test(rel)) return [rel, Buffer.from(nameWrapped(stripRepositoryOnly(rel, text), wrapped))];
+      return [rel, bytes];
     }),
   );
+  return new Map(entries);
+}
+
+/** Differences between SKILL_DIR and what the root says it should hold, as sorted posix paths relative to SKILL_DIR. */
+export async function diffMirror(root) {
+  const mirror = path.join(root, SKILL_DIR);
+  const [planned, copy] = await Promise.all([plannedCopy(root), walk(mirror, '.')]);
+  const inCopy = new Set(copy.files);
+  const expected = [...planned.keys()].sort();
+  const shared = expected.filter((rel) => inCopy.has(rel));
+  const same = await Promise.all(
+    shared.map(async (rel) => planned.get(rel).equals(await readFile(path.join(mirror, rel)))),
+  );
   return {
-    missing: sources.filter((rel) => !inCopy.has(rel)),
+    missing: expected.filter((rel) => !inCopy.has(rel)),
     changed: shared.filter((_, i) => !same[i]),
-    extra: copy.files.filter((rel) => !inSources.has(rel)).sort(),
+    extra: copy.files.filter((rel) => !planned.has(rel)).sort(),
     links: [...copy.links].sort(),
   };
 }
@@ -115,18 +194,18 @@ async function assertRealParents(root) {
 
 /** Rewrite SKILL_DIR from the root. Returns the number of files written. */
 export async function syncMirror(root) {
-  const files = await sourceFiles(root);
+  const planned = await plannedCopy(root);
   await assertRealParents(root);
   const mirror = path.join(root, SKILL_DIR);
   await rm(mirror, { recursive: true, force: true });
   await Promise.all(
-    files.map(async (rel) => {
+    [...planned].map(async ([rel, bytes]) => {
       const target = path.join(mirror, rel);
       await mkdir(path.dirname(target), { recursive: true });
-      await copyFile(path.join(root, rel), target);
+      await writeFile(target, bytes);
     }),
   );
-  return files.length;
+  return planned.size;
 }
 
 const LIMIT = 10;
