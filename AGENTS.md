@@ -52,7 +52,7 @@ Claude Code and Codex plugin from `skills/apple-design/`, a generated copy of th
 | `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
 | `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin manifest and marketplace. The manifest and `README.md` become the Claude plugin directory listing | Yes |
-| `.claude-plugin/icon.png` | Directory listing icon, 1024 px | Yes, but the directory keeps the icon from the first submission |
+| `.claude-plugin/icon.png` | Directory listing icon, 1024 px | Yes, but the directory takes the listing icon only once, when the plugin is first saved or submitted in its portal |
 | `.codex-plugin/`, `.agents/plugins/marketplace.json` | Codex plugin manifest, listing logo, and marketplace | Yes |
 | `skills/apple-design/` | The plugins' copy of `SKILL.md`, `references/`, `assets/`, and the scripts the skill names | No, run `node scripts/sync-plugin.mjs` |
 | `scripts/sync-plugin.mjs`, `scripts/sync-plugin.test.mjs` | Writes and checks the plugins' copy, and its tests | Yes |
@@ -85,13 +85,16 @@ What the script does:
 - Prunes generated files for pages Apple removed. Curated files are never pruned, and a run
   that would prune more than a tenth of the files stops and asks for `--force-prune`.
 
-After running it: review `git diff --stat`, spot-check a changed file, run
-`node scripts/sync-plugin.mjs`, run the checks below, raise `version` (see "Releasing the
-plugin"), refresh `liquid-glass.md` if a page it links to changed, and, if pages were added or removed,
-update the page counts in `README.md`, `SKILL.md`, and this file, and add or remove the page in
-the "Every page, by Apple's section" table in `SKILL.md`. A new "Designing for" page has
-no platform metadata: if its `Platforms covered` line doesn't name a platform, add its slug to
-`DESIGNING_FOR_COVERAGE` in the script.
+After running it:
+
+1. Review `git diff --stat` and spot-check a changed file.
+2. Refresh `liquid-glass.md` if a page it links to changed. If pages were added or removed,
+   update the page counts in `README.md`, `SKILL.md`, and this file, and add or remove the page
+   in the "Every page, by Apple's section" table in `SKILL.md`. A new "Designing for" page has
+   no platform metadata: if its `Platforms covered` line doesn't name a platform, add its slug
+   to `DESIGNING_FOR_COVERAGE` in the script.
+3. Run `node scripts/sync-plugin.mjs`, then the checks below.
+4. Raise `version` (see "Releasing the plugin").
 
 ## Releasing the plugin
 
@@ -117,7 +120,7 @@ node scripts/sync-plugin.mjs --check                                   # must re
 claude plugin validate . --profile directory --strict                  # must pass (needs Claude Code)
 ```
 
-Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root, and `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` inside the copy, so a path the skill names but the copy lacks fails the tests.
+Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root, and `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` inside the copy, so a file the skill names but the copy lacks fails the tests. Bare folder names such as `evals/` are not checked.
 
 ## Conventions
 

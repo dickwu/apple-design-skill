@@ -83,9 +83,22 @@ export async function diffMirror(root) {
   };
 }
 
+/** Throws when a folder above SKILL_DIR is a symlink, so the rewrite never deletes outside the repository. */
+async function assertRealParents(root) {
+  // Folders between the root and SKILL_DIR. rm would follow any of them that is a symlink.
+  const parents = path.posix
+    .dirname(SKILL_DIR)
+    .split('/')
+    .map((_, i, parts) => parts.slice(0, i + 1).join('/'));
+  const stats = await Promise.all(parents.map((rel) => lstat(path.join(root, rel)).catch(() => null)));
+  const linked = parents.filter((_, i) => stats[i]?.isSymbolicLink());
+  if (linked.length) throw new Error(`Refusing to rewrite ${SKILL_DIR} through a symlink: ${linked.join(', ')}`);
+}
+
 /** Rewrite SKILL_DIR from the root. Returns the number of files written. */
 export async function syncMirror(root) {
   const files = await sourceFiles(root);
+  await assertRealParents(root);
   const mirror = path.join(root, SKILL_DIR);
   await rm(mirror, { recursive: true, force: true });
   await Promise.all(
@@ -129,8 +142,16 @@ async function main(args) {
   return 1;
 }
 
-const isMain = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
+/** True when node runs this file directly, false when another module imports it. */
+function isMain() {
+  try {
+    return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
+
+if (isMain()) {
   main(process.argv.slice(2)).then(
     (code) => {
       process.exitCode = code;

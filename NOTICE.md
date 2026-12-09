@@ -23,7 +23,7 @@ This skill merges two works:
 | `SKILL.md` | Changed: description sentence, modes table, build mode, language and copy, two working rules, and a fallback for `references/hig/` |
 | `AGENTS.md` | Changed: file map rows and checks |
 | `references/cross-platform.md` | Changed: section on tokens per framework |
-| `README.md` | Changed: fork notice at the top |
+| `README.md` | Changed: a paragraph on these additions after the introduction |
 
 ## Apple's text
 
@@ -50,8 +50,4 @@ Whether publishing the full build is permitted is a question for a lawyer, not f
 
 ## Checks
 
-```bash
-node --test scripts/contrast.test.mjs
-node scripts/contrast.mjs assets/apple-style.css --tokens references/tokens.md
-node scripts/check-refs.mjs
-```
+Run the checks in `AGENTS.md`, under "Checks before finishing any change".

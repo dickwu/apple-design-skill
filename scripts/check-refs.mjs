@@ -44,7 +44,7 @@ const sources = [
 const higFiles = await listMarkdown(path.join(root, 'references/hig'));
 const hasHig = higFiles.length > 10;
 const problems = [];
-const skipped = [];
+const skipped = optional.filter((_, i) => !present[i]).map((p) => `${path.relative(root, p)} (ausente nesta pasta)`);
 let pathCount = 0;
 let citationCount = 0;
 
