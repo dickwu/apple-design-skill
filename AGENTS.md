@@ -123,7 +123,7 @@ claude plugin validate plugin --profile directory --strict             # must pa
 claude plugin validate . --strict                                      # the marketplace; must pass
 ```
 
-CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root. `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` on the copy, so a file the skill names but the copy lacks fails the tests; the scripts and Apple's pages, which the copy leaves out on purpose, are reported as skipped. The tests also fail when `plugin/` holds a file type the plugin directory refuses, a file that starts with `#!` or is not UTF-8 text, or more than 500 KiB of text, and when a `node`, `python`, or shell command line in a code block or code span names a file the plugin ships. Bare folder names such as `evals/` are not checked.
+CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root. `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` on the copy, so a file the skill names but the copy lacks fails the tests; the scripts and Apple's pages, which the copy leaves out on purpose, are reported as skipped. The tests also fail when `plugin/` holds a file type the plugin directory refuses, a file that starts with `#!` or is not UTF-8 text, or more than 500 KiB of text; when `plugin/.claude-plugin/plugin.json` has a field the directory does not accept from this repository's owner; and when a `node`, `python`, or shell command line in a code block or code span names a file the plugin ships. Bare folder names such as `evals/` are not checked.
 
 ## Conventions
 
@@ -150,6 +150,9 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   developer.apple.com when it needs a page. It holds real files, never symlinks: the directory
   refuses symlinks and Codex drops them on install. Edit the root, then run
   `node scripts/sync-plugin.mjs`.
+- The directory treats manifest fields the same way: it refused `network` in
+  `plugin/.claude-plugin/plugin.json`. Add a field there only once the directory accepts it from
+  this repository's owner; the tests list the fields it accepts.
 - Write `SKILL.md` and `references/` so they work without `scripts/`. Put text that only a
   repository install can use, such as a command that runs a script, between a
   `<!-- repository-only -->` line and a `<!-- /repository-only -->` line: the copy leaves it out,

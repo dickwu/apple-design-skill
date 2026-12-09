@@ -317,6 +317,27 @@ test('the committed plugin holds only file types the plugin directory accepts', 
   assert.ok(bytes <= 500 * 1024, `${bytes} bytes besides images; the directory allows 500 KiB`);
 });
 
+/**
+ * Top-level fields of the Claude manifest that the plugin directory accepts from a publisher that is not a Verified
+ * organization: the ones this plugin uses, which its check let through, and the five more its rules name. It refused
+ * network.
+ */
+const MANIFEST_FIELDS = new Set([
+  'name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license',
+  'keywords', 'icon', 'supportUrl', 'skills',
+  'categories', 'tags', 'contributors', '_comment', '$comment',
+]);
+
+test('the Claude manifest has only fields the plugin directory accepts', async () => {
+  const manifestPath = path.join(repoRoot, SKILL_DIR.split('/')[0], '.claude-plugin', 'plugin.json');
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  assert.deepEqual(
+    Object.keys(manifest).filter((field) => !MANIFEST_FIELDS.has(field)),
+    [],
+    'the directory takes other fields only from Verified organizations; confirm it accepts one before adding it here',
+  );
+});
+
 /** A command line of a shell or an interpreter, which the plugin directory reads for the files it names. */
 const COMMAND = /^(?:\$ )?(?:node|npx|python3?|bash|sh|zsh|deno|bun|ruby|perl)\s/;
 
