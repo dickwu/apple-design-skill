@@ -2,13 +2,15 @@
 /**
  * sync-plugin.mjs
  *
- * Writes the plugin's copy of the skill into skills/apple-design/: SKILL.md, references/,
- * assets/, and the scripts the skill names. The Claude plugin directory refuses symlinks in
- * the content a plugin loads, and Codex drops symlinks when it installs a plugin, so the copy
- * holds real files. The repository root stays the source of truth.
+ * Writes the plugin's copy of the skill into plugin/skills/apple-design/: SKILL.md, references/,
+ * assets/, and the scripts the skill names, without Apple's text (the generated guideline pages and
+ * references/hig-lookup.md), which the skill fetches with scripts/pull-hig.mjs on first use. The
+ * Claude plugin directory refuses symlinks in the content a plugin loads, and Codex drops symlinks
+ * when it installs a plugin, so the copy holds real files. The repository root stays the source
+ * of truth.
  *
  * Usage:
- *   node scripts/sync-plugin.mjs           # rewrite skills/apple-design/ from the root
+ *   node scripts/sync-plugin.mjs           # rewrite plugin/skills/apple-design/ from the root
  *   node scripts/sync-plugin.mjs --check   # list differences; exit 1 if there are any
  *
  * Requires Node 18 or newer. No dependencies.
@@ -20,7 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** The plugin's skill folder, relative to the repository root. */
-export const SKILL_DIR = 'skills/apple-design';
+export const SKILL_DIR = 'plugin/skills/apple-design';
 
 /** Paths copied from the root into SKILL_DIR. A directory is copied with everything in it. */
 export const MIRRORED = [
@@ -31,6 +33,20 @@ export const MIRRORED = [
   'scripts/contrast.mjs',
   'scripts/pull-hig.mjs',
 ];
+
+/**
+ * Apple's text stays out of the plugin: the generated lookup table, and every page in
+ * references/hig/ that opens with the generated header (a "> Source: <...>" line, then "> Section:").
+ */
+const APPLE_LOOKUP = 'references/hig-lookup.md';
+const GENERATED_HEADER = /^> Source: <[^>\n]*>\n> Section: /m;
+
+async function isAppleText(root, rel) {
+  if (rel === APPLE_LOOKUP) return true;
+  if (!rel.startsWith('references/hig/')) return false;
+  const head = (await readFile(path.join(root, rel), 'utf8')).slice(0, 1000);
+  return GENERATED_HEADER.test(head);
+}
 
 /** Finder metadata: never part of the skill, and the plugin directory blocks it. */
 const IGNORED = new Set(['.DS_Store']);
@@ -59,7 +75,9 @@ async function sourceFiles(root) {
   if (absent.length) throw new Error(`Missing from the repository root: ${absent.join(', ')}`);
   const links = parts.flatMap((p) => p.links);
   if (links.length) throw new Error(`The plugin cannot ship symlinks; replace these with files: ${links.join(', ')}`);
-  return parts.flatMap((p) => p.files).sort();
+  const files = parts.flatMap((p) => p.files);
+  const appleText = await Promise.all(files.map((rel) => isAppleText(root, rel)));
+  return files.filter((_, i) => !appleText[i]).sort();
 }
 
 /** Differences between SKILL_DIR and the root, as sorted posix paths relative to SKILL_DIR. */

@@ -18,7 +18,9 @@ async function withRepo(fn) {
   const files = {
     'SKILL.md': '# Skill\n',
     'references/tokens.md': '# Tokens\n',
-    'references/hig/buttons.md': '# Buttons\n',
+    'references/hig/buttons.md': '# Buttons\n\n> Source: <https://developer.apple.com/design/human-interface-guidelines/buttons>\n> Section: Components\n\nApple text.\n',
+    'references/hig/liquid-glass.md': '# Liquid Glass\n\n> Curated guide\n',
+    'references/hig-lookup.md': '# HIG reference lookup\n',
     'assets/apple-style.css': ':root {}\n',
     'scripts/check-refs.mjs': '// check-refs\n',
     'scripts/contrast.mjs': '// contrast\n',
@@ -49,6 +51,7 @@ async function listFiles(dir, rel = '') {
 }
 
 const clean = { missing: [], changed: [], extra: [], links: [] };
+const up = SKILL_DIR.split('/').map(() => '..').join('/');
 
 test('sync copies the skill files into the plugin folder and leaves the rest out', () =>
   withRepo(async (root) => {
@@ -56,13 +59,22 @@ test('sync copies the skill files into the plugin folder and leaves the rest out
     assert.deepEqual(await listFiles(path.join(root, SKILL_DIR)), [
       'SKILL.md',
       'assets/apple-style.css',
-      'references/hig/buttons.md',
+      'references/hig/liquid-glass.md',
       'references/tokens.md',
       'scripts/check-refs.mjs',
       'scripts/contrast.mjs',
       'scripts/pull-hig.mjs',
     ]);
-    assert.equal(await readFile(path.join(root, SKILL_DIR, 'references/hig/buttons.md'), 'utf8'), '# Buttons\n');
+    assert.equal(await readFile(path.join(root, SKILL_DIR, 'references/tokens.md'), 'utf8'), '# Tokens\n');
+  }));
+
+test("the copy leaves out Apple's generated pages and the lookup table, and the check accepts that", () =>
+  withRepo(async (root) => {
+    await syncMirror(root);
+    await assert.rejects(lstat(path.join(root, SKILL_DIR, 'references/hig/buttons.md')));
+    await assert.rejects(lstat(path.join(root, SKILL_DIR, 'references/hig-lookup.md')));
+    await writeFile(path.join(root, 'references/hig/menus.md'), '# Menus\n\n> Source: <https://example.com>\n> Section: Components\n');
+    assert.deepEqual(await diffMirror(root), clean);
   }));
 
 test('the check finds no differences right after a sync', () =>
@@ -81,8 +93,8 @@ test('the check reports a source edited after the sync, even at the same length'
 test('the check reports a page added to the sources', () =>
   withRepo(async (root) => {
     await syncMirror(root);
-    await writeFile(path.join(root, 'references/hig/menus.md'), '# Menus\n');
-    assert.deepEqual(await diffMirror(root), { ...clean, missing: ['references/hig/menus.md'] });
+    await writeFile(path.join(root, 'references/hig/guide.md'), '# A curated guide\n');
+    assert.deepEqual(await diffMirror(root), { ...clean, missing: ['references/hig/guide.md'] });
   }));
 
 test('the check reports a page left behind in the copy', () =>
@@ -95,7 +107,7 @@ test('the check reports a page left behind in the copy', () =>
 test('sync removes pages that left the sources', () =>
   withRepo(async (root) => {
     await syncMirror(root);
-    await unlink(path.join(root, 'references/hig/buttons.md'));
+    await unlink(path.join(root, 'references/tokens.md'));
     await syncMirror(root);
     assert.deepEqual(await diffMirror(root), clean);
   }));
@@ -104,15 +116,15 @@ test('the check flags a symlink in the copy even when it points at the same text
   withRepo(async (root) => {
     await syncMirror(root);
     await unlink(path.join(root, SKILL_DIR, 'SKILL.md'));
-    await symlink('../../SKILL.md', path.join(root, SKILL_DIR, 'SKILL.md'));
+    await symlink(`${up}/SKILL.md`, path.join(root, SKILL_DIR, 'SKILL.md'));
     assert.deepEqual((await diffMirror(root)).links, ['SKILL.md']);
   }));
 
 test('sync replaces the symlinked layout with real files', () =>
   withRepo(async (root) => {
     await mkdir(path.join(root, SKILL_DIR), { recursive: true });
-    await symlink('../../SKILL.md', path.join(root, SKILL_DIR, 'SKILL.md'));
-    await symlink('../../references', path.join(root, SKILL_DIR, 'references'));
+    await symlink(`${up}/SKILL.md`, path.join(root, SKILL_DIR, 'SKILL.md'));
+    await symlink(`${up}/references`, path.join(root, SKILL_DIR, 'references'));
     await syncMirror(root);
     assert.deepEqual(await diffMirror(root), clean);
     assert.ok((await lstat(path.join(root, SKILL_DIR, 'references'))).isDirectory());
@@ -135,15 +147,16 @@ test('sync refuses when a copied path is missing from the root and leaves the co
     assert.ok((await lstat(path.join(root, SKILL_DIR, 'SKILL.md'))).isFile());
   }));
 
-test('sync refuses to delete through a symlinked skills folder', () =>
+test('sync refuses to delete through a symlinked parent folder', () =>
   withRepo(async (root) => {
     const elsewhere = await mkdtemp(path.join(tmpdir(), 'sync-plugin-elsewhere-'));
+    const [top, ...rest] = SKILL_DIR.split('/');
     try {
-      await mkdir(path.join(elsewhere, 'apple-design'));
-      await writeFile(path.join(elsewhere, 'apple-design', 'keep.txt'), 'keep\n');
-      await symlink(elsewhere, path.join(root, 'skills'));
+      await mkdir(path.join(elsewhere, ...rest), { recursive: true });
+      await writeFile(path.join(elsewhere, ...rest, 'keep.txt'), 'keep\n');
+      await symlink(elsewhere, path.join(root, top));
       await assert.rejects(syncMirror(root), /symlink/i);
-      assert.equal(await readFile(path.join(elsewhere, 'apple-design', 'keep.txt'), 'utf8'), 'keep\n');
+      assert.equal(await readFile(path.join(elsewhere, ...rest, 'keep.txt'), 'utf8'), 'keep\n');
     } finally {
       await rm(elsewhere, { recursive: true, force: true });
     }
