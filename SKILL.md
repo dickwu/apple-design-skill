@@ -1,6 +1,6 @@
 ---
 name: apple-design
-description: Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple's Human Interface Guidelines. Evaluates accessibility, typography, color, layout, navigation, components, dark mode, Liquid Glass, and visual consistency. Supports screenshots, Figma designs, wireframes, and source code. Provides actionable design recommendations.
+description: Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple's Human Interface Guidelines. Evaluates accessibility, typography, color, layout, navigation, components, dark mode, Liquid Glass, and visual consistency. Supports screenshots, Figma designs, wireframes, and source code. Provides actionable design recommendations. It also builds new HTML and CSS screens in Apple's style and writes Brazilian Portuguese UI copy. Use it for review, audit, improvement, or creation of iOS, macOS, Liquid Glass, or HIG-style interfaces, including requests in Portuguese such as 'estilo Apple', 'estilo iOS', or 'revisar esta tela'.
 
 ---
 
@@ -15,6 +15,15 @@ The guidelines live in this skill as 123 Markdown pages pulled from developer.ap
 curated guide. They apply to native Apple apps and, as design principles, to Flutter, React Native,
 Tauri, and Electron. Translate vocabulary for the user's framework; never water down the principle.
 
+## Modes at a glance
+
+| When the user asks you to | Mode | Start with |
+| --- | --- | --- |
+| Review, audit, or critique a design or its code | Review | "Review process" below |
+| Improve, redesign, or make a design less generic | Improvement | "Design improvement mode" below |
+| Create a new screen or page for the web | Build | `references/web-build.md` |
+| Translate the guidance for a framework | Translation | `references/cross-platform.md` |
+
 ## The references
 
 Everything lives under `references/` relative to this skill's directory. Every guideline page is
@@ -28,6 +37,13 @@ named in the tables below, so open a page straight from the table that routes yo
 | `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, and code that blocks iPhone Duo adaptation, each with its citation and replacement |
 | `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
 | `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
+| `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the tokens in the stylesheet |
+| `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
+| `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
+| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens and components for light and dark mode, and a self-contained example screen |
+| `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies |
+| `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading |
+| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
 | `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews |
 
 Rules for using them:
@@ -39,6 +55,8 @@ Rules for using them:
   3 to 6 more for what is on screen.
 - **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
   say it is your judgment.
+
+**If `references/hig/` is missing**, some distributions do not bundle Apple's guideline text. Generate it with `node scripts/pull-hig.mjs`; that needs access to developer.apple.com. Until then, use `references/hig-lookup.md` for page titles only, and say that your citations are not checked against the page text.
 
 ### Always load
 
@@ -410,6 +428,16 @@ studio.
    floor: responsive down to the smallest supported width, visible keyboard focus on desktop,
    reduced motion and reduced transparency respected, the largest text size survivable.
 
+## Building a new screen
+
+Use this mode when the user asks you to create a screen, page, or app UI for the web in Apple's style. Read `references/web-build.md` first. It has the steps, the references to load for each kind of screen, the checks to run, and the delivery rules.
+
+Apply the review lenses to what you build. A new screen is held to the same guidelines as an existing one: cite the page for every decision that comes from Apple, and label your own choices as suggestions. Before you deliver, run `node scripts/contrast.mjs <stylesheet>.css --tokens references/tokens.md` and report the result.
+
+## Language and copy
+
+Write the review in the language the user writes in. This file stays in English so that it works across agents. Keep Apple's component names as the guidelines write them (in English). When the user writes in Portuguese, give a Portuguese gloss the first time you use a name. For Brazilian Portuguese interface copy, load `references/pt-br-copy.md`, and label each suggested Portuguese label as a suggestion, because the guidelines available here are in English.
+
 ## Working rules
 
 - **Numbers, not adjectives.** "12 px #AAAAAA on white, 2.3:1, below 4.5:1" beats "hard to read".
@@ -423,3 +451,5 @@ studio.
   it strong. Not every review needs twenty findings.
 - **Don't flatten the personality.** Guidelines exist to make apps usable, not identical. If your
   fixes would leave the design indistinguishable from a template, you have gone too far.
+- **Quote briefly.** Quote Apple's text in fewer than 15 words per quote, and paraphrase the rest. Do not paste whole passages from `references/hig/` into an answer; cite the file and heading instead.
+- **Name the source class.** When you repeat a number from `references/tokens.md`, say whether it is Apple text, computed, a skill suggestion, or not verifiable here.

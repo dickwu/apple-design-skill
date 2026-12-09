@@ -43,3 +43,22 @@ Desktop (Tauri, Electron):
   and multi-window layouts, right-click context menus, hover and pointer feedback, and settings
   under the app menu.
 - Prefer the platform's real materials and window chrome over a web imitation.
+
+## Tokens per framework
+
+The values in `tokens.md` are the same on every platform. What changes is where they live. Use the names below as a starting point, and check each one against the framework version you use, because these APIs change between releases.
+
+| Role | Flutter (Cupertino) | React Native | Tauri or Electron |
+| --- | --- | --- | --- |
+| System blue | `CupertinoColors.systemBlue` | `PlatformColor('systemBlue')` (iOS) | `--accent` in the stylesheet |
+| Primary label | `CupertinoColors.label` | `PlatformColor('label')` (iOS) | `--label` |
+| Grouped background | `CupertinoColors.systemGroupedBackground` | `PlatformColor('systemGroupedBackground')` (iOS) | `--bg-grouped` |
+| Light and dark | `CupertinoThemeData(brightness: ...)` | `useColorScheme()` | `prefers-color-scheme` in CSS; Electron `nativeTheme.shouldUseDarkColors` |
+| Text scaling | `MediaQuery.textScalerOf(context)` | `allowFontScaling` (true by default; do not turn it off) | `rem` units in CSS |
+
+Notes:
+
+- **Flutter with Material:** map the same roles to `ColorScheme` and `TextTheme`, and keep the point sizes from `tokens.md`.
+- **React Native:** the `PlatformColor` names above are iOS semantic colors. The system resolves them for light and dark mode. Android uses different names, so give Android its own palette.
+- **Tauri:** how the window reports its theme depends on the Tauri version. Check the current window API before you rely on it. The stylesheet approach works in every version.
+- **Electron:** `nativeTheme` emits an `updated` event when the appearance changes. Listen for it if the app paints its own background.

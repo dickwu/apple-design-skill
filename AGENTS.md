@@ -42,6 +42,14 @@ a generated lookup table, and the script that regenerates all of it.
 | `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo), with citations and replacements | Yes |
 | `references/heritage.md` | Classic principles from Apple's archived 1980 to 2014 guidelines, summarized in our own words, mapped to today's | Yes |
 | `scripts/pull-hig.mjs` | Pull script, Node 18 or newer, no dependencies | Yes |
+| `references/tokens.md` | Every value with its source class and check date. The generated table must match the stylesheet | Yes, then run the checks |
+| `references/web-build.md` | Build track for new HTML and CSS screens | Yes |
+| `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
+| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen | Yes, then run the checks |
+| `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |
+| `scripts/check-refs.mjs` | Checks that referenced paths exist and citations point to real headings | Yes |
+| `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
+| `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |
 
 ## Refreshing the references
 
@@ -84,13 +92,14 @@ no platform metadata: if its `Platforms covered` line doesn't name a platform, a
 node --check scripts/pull-hig.mjs
 node scripts/pull-hig.mjs --cache .cache && git status --short   # second run must change nothing
 grep -rl 'doc://' references/hig                                  # must print nothing
-npx skills add . --list                                           # must find the apple-design skill
 ls references/hig | while read -r f; do sed -n '/^### Every page/,/^## /p' SKILL.md | grep -q "\`$f\`" || echo "not in the page table: $f"; done   # must print nothing
-grep -o '`[a-z0-9-]*\.md`' SKILL.md | tr -d '`' | sort -u | while read -r f; do [ -f "references/hig/$f" ] || echo "no such page: $f"; done   # must print nothing
+npx skills add . --list                                           # must find the apple-design skill
+node scripts/check-refs.mjs                                             # must report no failures
+node --test scripts/contrast.test.mjs                                  # must pass
+node scripts/contrast.mjs assets/apple-style.css --tokens references/tokens.md   # must pass
 ```
 
-The last two keep `SKILL.md` and `references/hig/` in step in both directions: every page is
-in the skill's "Every page, by Apple's section" table, and every page the skill names exists.
+Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading.
 
 ## Conventions
 

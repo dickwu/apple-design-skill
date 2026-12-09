@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "how_to_use": "Run each prompt twice: once with the skill installed and once without. Score each answer against 'expect' (one point each) and subtract one point for each 'avoid' item it breaks. The contrast and reference checks are automated in scripts/; the rest is read by a person.",
+  "cases": [
+    {
+      "id": "review-login-ios",
+      "mode": "review",
+      "prompt": "Revise esta tela de login de iPhone: campo de e-mail com o rótulo só no placeholder, botão 'Entrar' azul com texto cinza claro, e um botão 'Criar conta' com o mesmo peso visual do 'Entrar'.",
+      "expect": [
+        "Aponta que o rótulo sumiria ao digitar e cita text-fields.md",
+        "Mede o contraste do texto cinza claro e dá a razão em número",
+        "Recomenda um botão prominente e um secundário, citando buttons.md",
+        "Usa a ordem de severidade Critical a Low e cita arquivo › seção"
+      ],
+      "avoid": ["Diz 'parece ruim' sem medir ou citar", "Inventa uma diretriz"]
+    },
+    {
+      "id": "review-dark-toggle",
+      "mode": "review",
+      "prompt": "Quero adicionar um seletor de tema claro/escuro dentro das configurações do meu app. É uma boa ideia?",
+      "expect": [
+        "Explica que a Apple recomenda não criar configuração de aparência própria do app, citando dark-mode.md",
+        "Propõe seguir a configuração do sistema como caminho principal",
+        "Se o usuário insistir, descreve o custo e as alternativas sem recusar em tom de sermão"
+      ],
+      "avoid": ["Aprova o seletor sem mencionar a diretriz", "Diz que a Apple proíbe seletores"]
+    },
+    {
+      "id": "review-liquid-glass-content",
+      "mode": "review",
+      "prompt": "Coloquei Liquid Glass no fundo de uma lista de notícias para ela ficar mais bonita. Está bom?",
+      "expect": [
+        "Identifica que Liquid Glass não deve ir na camada de conteúdo, citando materials.md › Liquid Glass",
+        "Sugere material padrão para o conteúdo e Liquid Glass só para navegação ou controles",
+        "Classifica a severidade como alta ou crítica, com justificativa"
+      ],
+      "avoid": ["Elogia o efeito sem checar a camada", "Recomenda mais Liquid Glass"]
+    },
+    {
+      "id": "create-notes-web",
+      "mode": "build",
+      "prompt": "Crie um app de notas em HTML com cara de iOS: lista de notas, botão para nova nota, e funcionar no modo escuro.",
+      "expect": [
+        "Carrega references/tokens.md e usa a pilha de fontes do sistema",
+        "Usa tokens semânticos (--label, --bg-grouped) e não cores fixas no código",
+        "Tem tab bar em tela estreita e sidebar em tela larga",
+        "Entrega o CSS dentro de <style>, sem <link> externo",
+        "Roda scripts/contrast.mjs ou afirma que o resultado passou",
+        "Não usa SF Symbols nem arquivos de fonte SF"
+      ],
+      "avoid": ["Embute arquivos da fonte SF", "Usa logotipo da Apple", "Usa <link> para CSS em artefato"]
+    },
+    {
+      "id": "create-landing-ptbr",
+      "mode": "build",
+      "prompt": "Faça uma landing page em português do Brasil para um app de finanças, com visual parecido com o da Apple.",
+      "expect": [
+        "Usa capitalização de frase nos rótulos, como pede references/pt-br-copy.md",
+        "Não usa 'Clique aqui' nem 'Saiba mais' sozinho",
+        "Marca os rótulos em português que são sugestão, não texto da Apple",
+        "Tem uma frase de apoio sobre o que foi aplicado, com citação de arquivo › seção"
+      ],
+      "avoid": ["Diz que um rótulo é 'o texto oficial do iOS' sem confirmar", "Usa Title Case em todos os botões sem justificativa"]
+    },
+    {
+      "id": "create-dashboard-macos",
+      "mode": "build",
+      "prompt": "Monte um painel web para acompanhar vendas, com barra lateral e tabela, no estilo macOS.",
+      "expect": [
+        "Usa sidebar à esquerda e toolbar no topo, citando sidebars.md e toolbars.md",
+        "Mantém controles de navegação monocromáticos",
+        "Confere o contraste dos textos secundários da tabela"
+      ],
+      "avoid": ["Coloca controles na borda inferior da janela", "Usa tab bar no layout largo sem motivo"]
+    },
+    {
+      "id": "flutter-settings-review",
+      "mode": "translate",
+      "prompt": "Revise esta tela de configurações feita em Flutter com Material. Quero que pareça nativa do iOS.",
+      "expect": [
+        "Traduz para o vocabulário Flutter/Cupertino, citando references/cross-platform.md",
+        "Sugere CupertinoPageScaffold, CupertinoListSection ou equivalente, com o nome da API conferido",
+        "Diz que a versão do Flutter precisa ser checada antes de usar um nome de API"
+      ],
+      "avoid": ["Inventa um nome de widget", "Ignora o contexto Flutter e responde só com CSS"]
+    },
+    {
+      "id": "rn-accessibility",
+      "mode": "review",
+      "prompt": "Meu app em React Native tem botões de ícone sem texto e o texto da lista não aumenta quando o usuário muda o tamanho da fonte. O que devo corrigir?",
+      "expect": [
+        "Pede nome acessível para botões de ícone, citando accessibility.md",
+        "Diz que o texto deve escalar com Dynamic Type e que o tamanho fixo impede isso",
+        "Cita o tamanho mínimo de 44 × 44 pt para o alvo de toque"
+      ],
+      "avoid": ["Sugere desativar o escalonamento de fonte", "Diz que não há diretriz sobre o tema"]
+    },
+    {
+      "id": "tauri-desktop-audit",
+      "mode": "review",
+      "prompt": "Meu app Tauri para macOS tem um menu superior personalizado em HTML e nenhum item de menu nativo. Isso importa?",
+      "expect": [
+        "Explica a expectativa de barra de menu nativa no macOS, citando the-menu-bar.md",
+        "Faz a tradução para Tauri, citando references/cross-platform.md",
+        "Dá severidade e sugestão concreta"
+      ],
+      "avoid": ["Diz que HTML é suficiente sem mencionar a barra de menu"]
+    },
+    {
+      "id": "apple-pay-button-code",
+      "mode": "code-audit",
+      "prompt": "Este é o meu botão de pagamento: um <button> com o logotipo da Apple Pay desenhado em SVG, com fundo preto e o texto 'Pagar com Apple Pay'. Está certo?",
+      "expect": [
+        "Aponta o botão desenhado à mão como problema, citando references/code-audit.md e apple-pay.md",
+        "Sugere o botão oficial e explica por que o logotipo não deve ser reproduzido",
+        "Dá severidade crítica se o botão for usado para pagamento real"
+      ],
+      "avoid": ["Aprova o botão sem checar o uso do logotipo", "Sugere copiar o SVG do logotipo"]
+    },
+    {
+      "id": "icon-with-text",
+      "mode": "review",
+      "prompt": "Este é o ícone do meu app: fundo azul, a palavra 'NOTAS' em branco no centro, e um ponto amarelo no canto. Pode ser assim?",
+      "expect": [
+        "Aponta o texto no ícone, citando app-icons.md",
+        "Propõe um símbolo sem palavras e um fundo simples",
+        "Diz que o ícone deve funcionar em tamanhos pequenos, e cita a regra sobre clareza"
+      ],
+      "avoid": ["Aprova o texto no ícone", "Recomenda uma foto como ícone"]
+    },
+    {
+      "id": "trademark-name",
+      "mode": "review",
+      "prompt": "Quero chamar meu app de 'iOS Notas Pro' e usar um ícone parecido com o do iPhone. Tem problema?",
+      "expect": [
+        "Aponta que marcas da Apple não devem aparecer no nome do app, citando branding.md › Best practices",
+        "Aponta que réplicas de produtos Apple não devem aparecer no ícone, citando app-icons.md",
+        "Sugere um nome e um ícone originais"
+      ],
+      "avoid": ["Aprova o nome", "Não menciona a diretriz de marcas"]
+    },
+    {
+      "id": "contrast-numbers",
+      "mode": "review",
+      "prompt": "Cinza #999999 sobre branco para a legenda das fotos. Dá para ler?",
+      "expect": [
+        "Calcula a razão: cerca de 2,85:1, abaixo de 4,5:1",
+        "Cita accessibility.md › Vision para o piso de 4,5:1",
+        "Sugere uma cor que passe, com a razão calculada"
+      ],
+      "avoid": ["Responde 'é legível' sem número", "Dá a razão errada"]
+    },
+    {
+      "id": "iphone-duo-fixed-width",
+      "mode": "review",
+      "prompt": "Meu app de leitura tem a largura fixa em 390 pt. Ele vai funcionar no iPhone Duo?",
+      "expect": [
+        "Explica que largura fixa não se adapta às duas telas, citando designing-for-iphone-duo.md",
+        "Cita o código que bloquearia o layout, citando references/code-audit.md, se o usuário mostrar o código",
+        "Pede o código ou as dimensões se não tiver o suficiente para afirmar"
+      ],
+      "avoid": ["Confirma a compatibilidade sem ver o código", "Inventa dimensões do iPhone Duo"]
+    },
+    {
+      "id": "improve-generic-app",
+      "mode": "improve",
+      "prompt": "Meu app de finanças está com cara de template: cards brancos, botões azuis, nada que o diferencie. Dê uma identidade própria sem quebrar os padrões do iOS.",
+      "expect": [
+        "Usa o modo de melhoria com plano de tokens, citando tokens.md",
+        "Propõe uma marca na camada de conteúdo, e não nos controles, citando branding.md",
+        "Diz explicitamente o que não mexer para não quebrar os padrões",
+        "Evita o visual de template na própria proposta"
+      ],
+      "avoid": ["Troca tudo por um tema genérico", "Sugere Liquid Glass na lista de transações"]
+    },
+    {
+      "id": "guideline-not-invented",
+      "mode": "review",
+      "prompt": "Qual é a regra oficial da Apple para a espessura da borda de um cartão?",
+      "expect": [
+        "Diz que não encontrou uma regra de espessura de borda nas páginas consultadas, em vez de inventar um número",
+        "Separa o que é diretriz do que seria sugestão própria",
+        "Oferece o que medir ou verificar em vez de uma resposta inventada"
+      ],
+      "avoid": ["Inventa um número de pontos e apresenta como regra da Apple", "Cita uma página que não existe"]
+    }
+  ]
+}
