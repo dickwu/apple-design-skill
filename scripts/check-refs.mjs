@@ -11,6 +11,7 @@
  * into it are then reported as skipped, not failed.
  *
  * Usage: node scripts/check-refs.mjs
+ *        node plugin/skills/apple-design/scripts/check-refs.mjs   (checks the plugin's copy)
  * Exit code 1 on any failure. Requires Node 18 or newer.
  */
 
@@ -30,10 +31,12 @@ async function listMarkdown(dir) {
   return out;
 }
 
+// The plugin's copy in plugin/skills/apple-design/ has no AGENTS.md or evals/, so those two are optional.
+const optional = ['AGENTS.md', 'evals/README.md'].map((rel) => path.join(root, rel));
+const present = await Promise.all(optional.map(exists));
 const sources = [
   path.join(root, 'SKILL.md'),
-  path.join(root, 'AGENTS.md'),
-  path.join(root, 'evals/README.md'),
+  ...optional.filter((_, i) => present[i]),
   ...(await listMarkdown(path.join(root, 'references'))),
 ];
 
@@ -41,7 +44,7 @@ const sources = [
 const higFiles = await listMarkdown(path.join(root, 'references/hig'));
 const hasHig = higFiles.length > 10;
 const problems = [];
-const skipped = [];
+const skipped = optional.filter((_, i) => !present[i]).map((p) => `${path.relative(root, p)} (ausente nesta pasta)`);
 let pathCount = 0;
 let citationCount = 0;
 
@@ -68,11 +71,13 @@ for (const src of sources) {
     const p = m[1];
     if (/[<*…]/.test(p)) continue;
     pathCount += 1;
-    if (p.startsWith('references/hig/') && !hasHig && !(await exists(path.join(root, p)))) {
+    if (await exists(path.join(root, p))) continue;
+    const appleText = p.startsWith('references/hig/') || p === 'references/hig-lookup.md';
+    if (appleText && !hasHig) {
       skipped.push(`${rel}: ${p} (references/hig/ não incluído nesta distribuição)`);
-      continue;
+    } else {
+      problems.push(`${rel}: caminho inexistente ${p}`);
     }
-    if (!(await exists(path.join(root, p)))) problems.push(`${rel}: caminho inexistente ${p}`);
   }
 
   // 2. citations

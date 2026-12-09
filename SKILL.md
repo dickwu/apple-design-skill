@@ -56,7 +56,7 @@ Rules for using them:
 - **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
   say it is your judgment.
 
-**If `references/hig/` is missing**, some distributions do not bundle Apple's guideline text. Generate it with `node scripts/pull-hig.mjs`; that needs access to developer.apple.com. Until then, use `references/hig-lookup.md` for page titles only, and say that your citations are not checked against the page text.
+**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), ask the user, then run `node scripts/pull-hig.mjs` in this skill's folder once. It fetches Apple's pages from developer.apple.com, about 170 requests, and writes them and `references/hig-lookup.md` here. Until then, use the page table below for page names, and say that your citations are not checked against the page text.
 
 ### Always load
 

@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "apple-design",
-      "source": "./",
+      "source": "./plugin",
       "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
       "category": "productivity",
       "keywords": [

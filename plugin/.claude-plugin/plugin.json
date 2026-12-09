@@ -1,5 +1,7 @@
 {
   "name": "apple-design",
+  "displayName": "Apple Design",
+  "version": "1.0.0",
   "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
   "author": {
     "name": "dickwu",
@@ -22,5 +24,7 @@
     "swiftui",
     "agent-skills"
   ],
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/dickwu/apple-design-skill/issues",
   "skills": "./skills/"
 }
