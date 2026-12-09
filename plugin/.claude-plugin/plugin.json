@@ -1,7 +1,7 @@
 {
   "name": "apple-design",
   "displayName": "Apple Design",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
   "author": {
     "name": "dickwu",
@@ -26,10 +26,5 @@
   ],
   "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/dickwu/apple-design-skill/issues",
-  "network": {
-    "hosts": [
-      "developer.apple.com"
-    ]
-  },
   "skills": "./skills/"
 }
