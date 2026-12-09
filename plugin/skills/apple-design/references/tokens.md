@@ -7,7 +7,7 @@ Every value this skill gives you, with where it comes from. Check this file befo
 | Class | Meaning | What to do |
 | --- | --- | --- |
 | **Apple text** | Stated in a page under `references/hig/`. Cite it as `file.md › Heading`. | Treat it as the rule. |
-| **Computed** | Calculated from the values in this file by `scripts/contrast.mjs`. | Re-run the script after any change. |
+| **Computed** | Calculated from the values in this file, by `scripts/contrast.mjs` in a repository install or with the steps in `web-build.md › Verify`. | Recompute after any change. |
 | **Skill suggestion** | Chosen by this skill. Apple gives no number. | Label it as a suggestion when you use it. |
 | **Not verifiable here** | Apple publishes the value as an image, or outside the pages in this repository. | Check Apple Design Resources before you ship. |
 
@@ -58,7 +58,7 @@ Rules:
 | Semantic names such as `systemBlue`, `label`, `separator` | `color.md › Specifications › System colors` | Apple text (names) |
 | Hex and RGB values for system colors | Not in the page text; Apple publishes them as images | Not verifiable here |
 
-The palette in `assets/apple-style.css` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values.
+The palette in `assets/apple-style.css.md` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values.
 
 ## Liquid Glass and materials
 
@@ -69,9 +69,9 @@ The palette in `assets/apple-style.css` uses the semantic names above with value
 | Standard materials for the content layer: ultra-thin, thin, regular (default), thick | `materials.md › Standard materials` | Apple text |
 | Concentric margins between rounded shapes and the container edge | `live-activities.md › Creating Live Activity layouts` | Apple text, stated for Live Activities; applying it to web radii is a skill suggestion |
 
-## Tokens in `assets/apple-style.css`
+## Tokens in `assets/apple-style.css.md`
 
-The table is generated from the stylesheet. `scripts/contrast.mjs --tokens` fails if any value here differs from the CSS.
+The table is generated from the stylesheet and matches it value for value; in a repository install, `scripts/contrast.mjs --tokens` fails if they differ.
 
 | Token | Claro | Escuro | Source class | Checked | Note |
 | --- | --- | --- | --- | --- | --- |

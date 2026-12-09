@@ -18,7 +18,7 @@ Use this file when the user asks you to create a screen, page, or app UI for the
    - Layout and adaptation: `layout.md`
    - Text and accessibility: `typography.md`, `accessibility.md`, `writing.md`
    - If the UI is in Brazilian Portuguese, also `pt-br-copy.md`.
-3. **Plan the tokens.** Start from `assets/apple-style.css`. Change the accent only if the product needs its own brand color, and then run the contrast check again. Keep the semantic names (`--label`, `--bg-grouped`) so the design still reads as Apple's system.
+3. **Plan the tokens.** Start from `assets/apple-style.css.md`. Change the accent only if the product needs its own brand color, and then run the contrast check again. Keep the semantic names (`--label`, `--bg-grouped`) so the design still reads as Apple's system.
 4. **Build two layers.** The content layer uses standard backgrounds and standard materials. Navigation and controls float above it, and only they may use Liquid Glass (`materials.md › Liquid Glass`).
 5. **Use system patterns before custom ones.** On narrow layouts, a bottom tab bar. On wide layouts, a sidebar on the left and a toolbar at the top. Grouped lists for settings. One or two prominent buttons per view. A segmented control for a choice between two to five equal options.
 6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. The example switches at 900 px; that number is a skill suggestion (see `tokens.md`). Respect safe areas, and let text scale with `rem`.
@@ -28,15 +28,14 @@ Use this file when the user asks you to create a screen, page, or app UI for the
 
 ## Verify
 
-Run these before you call the work done. Each one takes seconds.
+Run these before you call the work done.
 
-```bash
-node scripts/contrast.mjs <your-stylesheet>.css --tokens references/tokens.md
-node scripts/check-refs.mjs
-```
-
-- The contrast script must pass. If a text pair fails, change the color, not the size. This skill uses 4.5:1 for all text, which is stricter than Apple's floor for large and bold text (3:1, `accessibility.md › Vision`).
-- For a single pair, use `node scripts/contrast.mjs --fg "#hex" --bg "#hex"`.
+- Every text pair must reach 4.5:1 in both color schemes. If a pair fails, change the color, not the size. This skill uses 4.5:1 for all text, which is stricter than Apple's floor for large and bold text (3:1, `accessibility.md › Vision`).
+- Without the contrast script (the plugin has none), compute each ratio yourself, with a few lines of your own code if you can run any. Check every text color against each background it sits on:
+  1. Blend a semi-transparent color onto the color beneath it, per channel: `a × fg + (1 − a) × bg`. Repeat for stacked layers, down to an opaque background. The stylesheet's `--label-2` and `--placeholder` are semi-transparent.
+  2. Linearize each blended channel v, from 0 to 255: `c = v / 255`, then `c ≤ 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4`.
+  3. Relative luminance, from the linearized channels: `L = 0.2126 R + 0.7152 G + 0.0722 B`.
+  4. Ratio: `(L1 + 0.05) / (L2 + 0.05)`, with L1 the lighter color. Report each pair with its ratio.
 - Every interactive element must have a hit area of at least 44 × 44 px on iOS-like layouts.
 - The page must not load fonts, icons, or images from outside the file, unless the user asked for them.
 - If you can open the page in a browser, check both color schemes and both widths, and look at the console for errors.
@@ -44,7 +43,7 @@ node scripts/check-refs.mjs
 ## Delivery
 
 - In an artifact, put the whole stylesheet inside one `<style>` tag. Artifacts cannot use `<link>` to a local file.
-- Use `assets/exemplo.html` as the starting point when the screen is similar to its tab bar, list, and segmented control. It is self-contained.
+- Use `assets/exemplo.html.md` as the starting point when the screen is similar to its tab bar, list, and segmented control. It is self-contained.
 - In two or three sentences, say what you applied. Cite the guideline page for each decision that comes from Apple, in the form `file.md › Heading`. Label your own choices as suggestions.
 
 ## Rules of thumb for what you build

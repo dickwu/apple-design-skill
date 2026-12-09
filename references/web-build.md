@@ -28,15 +28,24 @@ Use this file when the user asks you to create a screen, page, or app UI for the
 
 ## Verify
 
-Run these before you call the work done. Each one takes seconds.
+Run these before you call the work done.
+
+<!-- repository-only -->
+In a repository install, the scripts take seconds, and the contrast script must pass:
 
 ```bash
 node scripts/contrast.mjs <your-stylesheet>.css --tokens references/tokens.md
+node scripts/contrast.mjs --fg "#hex" --bg "#hex"   # a single pair
 node scripts/check-refs.mjs
 ```
+<!-- /repository-only -->
 
-- The contrast script must pass. If a text pair fails, change the color, not the size. This skill uses 4.5:1 for all text, which is stricter than Apple's floor for large and bold text (3:1, `accessibility.md › Vision`).
-- For a single pair, use `node scripts/contrast.mjs --fg "#hex" --bg "#hex"`.
+- Every text pair must reach 4.5:1 in both color schemes. If a pair fails, change the color, not the size. This skill uses 4.5:1 for all text, which is stricter than Apple's floor for large and bold text (3:1, `accessibility.md › Vision`).
+- Without the contrast script (the plugin has none), compute each ratio yourself, with a few lines of your own code if you can run any. Check every text color against each background it sits on:
+  1. Blend a semi-transparent color onto the color beneath it, per channel: `a × fg + (1 − a) × bg`. Repeat for stacked layers, down to an opaque background. The stylesheet's `--label-2` and `--placeholder` are semi-transparent.
+  2. Linearize each blended channel v, from 0 to 255: `c = v / 255`, then `c ≤ 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4`.
+  3. Relative luminance, from the linearized channels: `L = 0.2126 R + 0.7152 G + 0.0722 B`.
+  4. Ratio: `(L1 + 0.05) / (L2 + 0.05)`, with L1 the lighter color. Report each pair with its ratio.
 - Every interactive element must have a hit area of at least 44 × 44 px on iOS-like layouts.
 - The page must not load fonts, icons, or images from outside the file, unless the user asked for them.
 - If you can open the page in a browser, check both color schemes and both widths, and look at the console for errors.

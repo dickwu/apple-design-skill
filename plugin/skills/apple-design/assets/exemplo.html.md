@@ -1,3 +1,8 @@
+# exemplo.html
+
+The skill's `exemplo.html`. Copy from the code block into the page you build.
+
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -658,3 +663,4 @@ button.list-row { cursor: pointer; }
 </script>
 </body>
 </html>
+```

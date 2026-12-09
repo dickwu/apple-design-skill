@@ -1,3 +1,8 @@
+# apple-style.css
+
+The skill's `apple-style.css`. Copy from the code block into the page you build.
+
+```css
 /*
  * Apple-style tokens and components for web output.
  * Values marked as suggestions are the skill's own; references/tokens.md lists every value and its source.
@@ -499,3 +504,4 @@ button.list-row { cursor: pointer; }
   overflow: hidden; clip: rect(0, 0, 0, 0);
   white-space: nowrap; border: 0;
 }
+```

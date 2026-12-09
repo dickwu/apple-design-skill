@@ -8,7 +8,7 @@ Apple Design Skill: a design-review skill (`SKILL.md`) backed by 123 pages of Ap
 Interface Guidelines pulled from developer.apple.com into `references/hig/`, one curated guide,
 a generated lookup table, and the script that regenerates all of it. The same skill ships as a
 Claude Code and Codex plugin from `plugin/`, whose skill folder is a generated copy of the root
-without Apple's text.
+in Markdown only, without Apple's text or the scripts.
 
 ## Running a design review
 
@@ -50,13 +50,13 @@ without Apple's text.
 | `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
 | `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen | Yes, then run the checks |
 | `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |
-| `scripts/check-refs.mjs` | Checks that referenced paths exist and citations point to real headings | Yes |
+| `scripts/check-refs.mjs`, `scripts/check-refs.test.mjs` | Checks that referenced paths exist and citations point to real headings, in the root or in the folder it is given, and its tests | Yes |
 | `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
 | `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |
 | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json` | Claude Code marketplace and plugin manifest. The manifest and `README.md` become the Claude plugin directory listing; submit with plugin path `plugin` | Yes |
 | `plugin/.claude-plugin/icon.png` | Directory listing icon, 1024 px | Yes, but the directory takes the listing icon only once, when the plugin is first saved or submitted in its portal |
 | `plugin/.codex-plugin/`, `.agents/plugins/marketplace.json` | Codex plugin manifest, listing logo, and marketplace | Yes |
-| `plugin/skills/apple-design/` | The plugins' copy of `SKILL.md`, `references/`, `assets/`, and the scripts the skill names, without Apple's generated pages and `references/hig-lookup.md` | No, run `node scripts/sync-plugin.mjs` |
+| `plugin/skills/apple-design/` | The plugins' copy of `SKILL.md`, `references/`, and `assets/` in Markdown only: no scripts, no text marked repository-only, none of Apple's generated pages or `references/hig-lookup.md`, and the stylesheet and example page as code samples in `apple-style.css.md` and `exemplo.html.md` | No, run `node scripts/sync-plugin.mjs` |
 | `scripts/sync-plugin.mjs`, `scripts/sync-plugin.test.mjs` | Writes and checks the plugins' copy, and its tests | Yes |
 
 ## Refreshing the references
@@ -123,7 +123,7 @@ claude plugin validate plugin --profile directory --strict             # must pa
 claude plugin validate . --strict                                      # the marketplace; must pass
 ```
 
-CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root, and `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` inside the copy, so a file the skill names but the copy lacks fails the tests. Bare folder names such as `evals/` are not checked.
+CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root. `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` on the copy, so a file the skill names but the copy lacks fails the tests; the scripts and Apple's pages, which the copy leaves out on purpose, are reported as skipped. The tests also fail when `plugin/` holds a file type the plugin directory refuses, a file that starts with `#!` or is not UTF-8 text, or more than 500 KiB of text, and when a `node`, `python`, or shell command line in a code block or code span names a file the plugin ships. Bare folder names such as `evals/` are not checked.
 
 ## Conventions
 
@@ -141,12 +141,20 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
 - A hand-written file in `references/hig/` must be registered in `CURATED_FILES` and must not
   start with the generated header (a `> Source: <...>` line followed by `> Section:`). Open it
   with `> Curated guide` as `liquid-glass.md` does, so prune can never mistake it for output.
-- `plugin/skills/apple-design/` holds real files, never symlinks: the Claude plugin directory
-  refuses symlinks and Codex drops them on install. It leaves out Apple's text (every page in
-  `references/hig/` that opens with the generated header, and `references/hig-lookup.md`), which
-  the skill downloads with `scripts/pull-hig.mjs` on first use. Edit the root, then run
+- `plugin/` holds only Markdown, text, JSON, YAML, and images: the Claude plugin directory accepts
+  scripts and other code only from Verified organizations, and this repository's owner is not one.
+  So `plugin/skills/apple-design/` leaves out `scripts/`, and any other file it copies, such as
+  the stylesheet, becomes a Markdown code sample (`apple-style.css.md`) that the copy's Markdown
+  names instead; the sync refuses a file that is not UTF-8 text. It also leaves out Apple's text (every page in `references/hig/` that opens
+  with the generated header, and `references/hig-lookup.md`), which the skill reads from
+  developer.apple.com when it needs a page. It holds real files, never symlinks: the directory
+  refuses symlinks and Codex drops them on install. Edit the root, then run
   `node scripts/sync-plugin.mjs`.
-  When the skill starts naming a file outside `references/` and `assets/`, add it to
-  `MIRRORED` in that script.
+- Write `SKILL.md` and `references/` so they work without `scripts/`. Put text that only a
+  repository install can use, such as a command that runs a script, between a
+  `<!-- repository-only -->` line and a `<!-- /repository-only -->` line: the copy leaves it out,
+  so no command in the plugin names a file the plugin ships. Next to it, say what to do without
+  the script, as `web-build.md › Verify` does. When the skill starts naming a file outside
+  `references/` and `assets/`, add it to `MIRRORED` in that script, unless it is a script.
 - Commit generated changes separately from hand-written changes.
 - Do not commit `.cache/`, `.omc/`, or other local state.
