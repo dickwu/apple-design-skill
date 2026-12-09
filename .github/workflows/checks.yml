@@ -1,0 +1,39 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Script syntax
+        run: for f in scripts/*.mjs; do node --check "$f"; done
+      - name: Script tests
+        run: node --test scripts/*.test.mjs
+      - name: Plugin copy matches the root
+        run: node scripts/sync-plugin.mjs --check
+      - name: Paths and citations
+        run: node scripts/check-refs.mjs
+      - name: Contrast and token table
+        run: node scripts/contrast.mjs assets/apple-style.css --tokens references/tokens.md
+      - name: No doc:// links in the generated pages
+        run: "! grep -rl 'doc://' references/hig"
+      - name: Every page is in the SKILL.md page table
+        run: |
+          table=$(sed -n '/^### Every page/,/^## /p' SKILL.md)
+          missing=""
+          for page in references/hig/*.md; do
+            name=$(basename "$page")
+            grep -qF "\`$name\`" <<< "$table" || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then echo "Not in the page table:$missing"; exit 1; fi

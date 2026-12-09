@@ -37,6 +37,7 @@ without Apple's text.
 | `.cursorrules` | Entry point for Cursor | Yes |
 | `GEMINI.md` | Entry point for Antigravity | Yes |
 | `.github/FUNDING.yml` | GitHub Sponsors button configuration | Yes |
+| `.github/workflows/checks.yml` | CI: runs the offline checks below on every pull request and push to `main`. `main` merges only when its `checks` job passes | Yes |
 | `references/hig-lookup.md` | Generated table of every page with Apple's summary and change date, plus an omitted-pages list | No, re-run the script |
 | `references/hig/*.md` | 123 generated pages in Apple's wording | No, re-run the script |
 | `references/hig/liquid-glass.md` | Curated Liquid Glass guide; the script never touches it | Yes |
@@ -122,7 +123,7 @@ claude plugin validate plugin --profile directory --strict             # must pa
 claude plugin validate . --strict                                      # the marketplace; must pass
 ```
 
-Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root, and `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` inside the copy, so a file the skill names but the copy lacks fails the tests. Bare folder names such as `evals/` are not checked.
+CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root, and `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` inside the copy, so a file the skill names but the copy lacks fails the tests. Bare folder names such as `evals/` are not checked.
 
 ## Conventions
 
