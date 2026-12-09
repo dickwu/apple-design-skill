@@ -12,7 +12,8 @@ a design honest against the platform. The second keeps it from looking like ever
 review you write carries both.
 
 The guidelines live in this skill as 123 Markdown pages pulled from developer.apple.com, plus one
-curated guide. They apply to native Apple apps and, as design principles, to Flutter, React Native,
+curated guide; the plugin carries only the guide and reads the pages from Apple's site as it needs
+them. They apply to native Apple apps and, as design principles, to Flutter, React Native,
 Tauri, and Electron. Translate vocabulary for the user's framework; never water down the principle.
 
 ## Modes at a glance
@@ -26,8 +27,9 @@ Tauri, and Electron. Translate vocabulary for the user's framework; never water 
 
 ## The references
 
-Everything lives under `references/` relative to this skill's directory. Every guideline page is
-named in the tables below, so open a page straight from the table that routes you to it.
+Everything lives under `references/` relative to this skill's directory; the plugin reads the HIG
+pages from Apple's site instead (see below). Every guideline page is named in the tables below, so
+open a page straight from the table that routes you to it.
 
 | Path | What it is |
 | --- | --- |
@@ -40,11 +42,11 @@ named in the tables below, so open a page straight from the table that routes yo
 | `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the tokens in the stylesheet |
 | `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
 | `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
-| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens and components for light and dark mode, and a self-contained example screen |
-| `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies |
-| `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading |
-| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
-| `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews |
+| `assets/apple-style.css.md`, `assets/exemplo.html.md` | Web tokens and components for light and dark mode, and a self-contained example screen |
+| `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies. Not in the plugin |
+| `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading. Not in the plugin |
+| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill. Not in the plugin |
+| `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews, and not in the plugin |
 
 Rules for using them:
 
@@ -56,7 +58,7 @@ Rules for using them:
 - **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
   say it is your judgment.
 
-**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), ask the user, then run `node scripts/pull-hig.mjs` in this skill's folder once. It fetches Apple's pages from developer.apple.com, about 170 requests, and writes them and `references/hig-lookup.md` here. Until then, use the page table below for page names, and say that your citations are not checked against the page text.
+**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), read each page you need from Apple's site. Fetch `https://developer.apple.com/tutorials/data/design/human-interface-guidelines/<page>.json`, where `<page>` is the file name without `.md`: `buttons.json` for `buttons.md`. Fetch a review's pages in parallel when your tools allow. The JSON holds the page's text; the page's web address gives a fetch tool only an empty shell. Its platform headings are Apple's own (`iOS, iPadOS`, `macOS`), not the device classes above; cite them as `buttons.md › <Heading>` all the same, and skip the sections for tvOS, visionOS, and watchOS. If the fetch tool cuts a long page short, ask it for the section you need. To find the pages that cover a term, pick likely ones from the tables below and fetch them. `references/hig-lookup.md` is missing too, so fetch a page to see what it covers. If you cannot fetch a page, use the page table below for page names, and say that your citations are not checked against the page text.
 
 ### Always load
 
@@ -110,8 +112,6 @@ Apple's page titles.
 | Inputs | `apple-pencil-and-scribble.md`, `focus-and-selection.md`, `game-controls.md`, `gestures.md`, `gyro-and-accelerometer.md`, `keyboards.md`, `pointing-devices.md` |
 | Technologies | `airplay.md`, `app-clips.md`, `apple-in-app-purchase.md`, `apple-pay.md`, `augmented-reality.md`, `generative-ai.md`, `icloud.md`, `machine-learning.md`, `maps.md`, `nfc.md`, `sign-in-with-apple.md`, `siri.md`, `voiceover.md` |
 | Curated | `liquid-glass.md` |
-
-To find which pages mention a term, search the folder: `grep -ril "size class" references/hig`.
 
 ## Apple's design principles
 
@@ -432,7 +432,7 @@ studio.
 
 Use this mode when the user asks you to create a screen, page, or app UI for the web in Apple's style. Read `references/web-build.md` first. It has the steps, the references to load for each kind of screen, the checks to run, and the delivery rules.
 
-Apply the review lenses to what you build. A new screen is held to the same guidelines as an existing one: cite the page for every decision that comes from Apple, and label your own choices as suggestions. Before you deliver, run `node scripts/contrast.mjs <stylesheet>.css --tokens references/tokens.md` and report the result.
+Apply the review lenses to what you build. A new screen is held to the same guidelines as an existing one: cite the page for every decision that comes from Apple, and label your own choices as suggestions. Before you deliver, run the contrast check in `web-build.md › Verify` and report the result.
 
 ## Language and copy
 
