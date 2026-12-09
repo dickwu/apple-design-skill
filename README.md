@@ -161,8 +161,12 @@ apple-design-skill/
 ├── AGENTS.md                    # Operating manual for agents and contributors
 ├── .cursorrules                 # Cursor entry point
 ├── GEMINI.md                    # Antigravity entry point
+├── .claude-plugin/              # Claude Code plugin manifest, marketplace, and listing icon
+├── .codex-plugin/               # Codex plugin manifest
+├── skills/apple-design/         # The plugins' copy of the skill, written by scripts/sync-plugin.mjs
 ├── scripts/
-│   └── pull-hig.mjs             # Re-pulls the guidelines from developer.apple.com
+│   ├── pull-hig.mjs             # Re-pulls the guidelines from developer.apple.com
+│   └── sync-plugin.mjs          # Copies the skill into skills/apple-design/ for the plugins
 └── references/
     ├── hig-lookup.md            # Generated index with Apple's summaries, change dates, and omitted pages
     ├── cross-platform.md        # Apple's names in Flutter, React Native, Tauri, Electron terms
@@ -193,6 +197,23 @@ source, relabels platform headings by device class (phone, tablet, mobile, deskt
 the sections that apply only to tvOS, visionOS, or watchOS. The 35 pages Apple publishes for other platforms or Apple-only
 services are listed, with the reason, at the end of `references/hig-lookup.md`.
 
+## What it runs, sends, and fetches
+
+The skill is Markdown that your agent reads: `SKILL.md` and the files under `references/`. It
+adds no hooks, commands, or MCP servers, collects nothing, and sends nothing anywhere. Three Node
+scripts ship with it. They need no packages, and an agent runs one only when a task calls for it:
+
+| Script | When it runs | What it touches |
+| --- | --- | --- |
+| `scripts/contrast.mjs` | Build mode, before a new web screen is delivered | Reads the stylesheet it is given and `references/tokens.md`. Writes nothing, no network |
+| `scripts/check-refs.mjs` | When someone checks the skill's own paths and citations | Reads the skill's files. Writes nothing, no network |
+| `scripts/pull-hig.mjs` | When a maintainer refreshes the guidelines, or if `references/hig/` is missing | Fetches Apple's public guideline pages from developer.apple.com and writes `references/` |
+
+The repository also holds maintainer tools that the plugins never run. `scripts/sync-plugin.mjs`
+copies the skill into `skills/apple-design/` for the plugins. `evals/run_evals.py` sends the
+evaluation prompts, `SKILL.md`, and the reference files the model asks for to the Anthropic API,
+using the maintainer's own `ANTHROPIC_API_KEY`.
+
 ## Keeping the references current
 
 Apple revises the HIG several times a year. To pull the latest version:
@@ -206,6 +227,8 @@ renders each page from the same JSON Apple's site uses, writes `references/hig/*
 `references/hig-lookup.md`, and removes pages Apple has retired. Pass `--cache <dir>` to keep the
 raw JSON for instant re-runs, and `--no-prune` to keep files the crawl no longer finds. Running the
 script twice produces identical output, so a clean `git status` after a second run is the test.
+Then run `node scripts/sync-plugin.mjs` so the plugins' copy in `skills/apple-design/` matches,
+and raise `version` in `.claude-plugin/plugin.json` so installed copies update.
 
 `AGENTS.md` lists the checks to run before committing a refresh.
 
