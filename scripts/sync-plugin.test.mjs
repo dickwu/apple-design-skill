@@ -338,6 +338,15 @@ test('the Claude manifest has only fields the plugin directory accepts', async (
   );
 });
 
+test('the display names say who makes the plugin', async () => {
+  const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
+  const manifest = async (rel) => JSON.parse(await readFile(path.join(pluginDir, rel), 'utf8'));
+  const claude = (await manifest('.claude-plugin/plugin.json')).displayName;
+  const codex = (await manifest('.codex-plugin/plugin.json')).interface.displayName;
+  assert.equal(codex, claude, 'Claude and Codex show the same name');
+  assert.match(claude, /\bunofficial\b|\bby \S/i, "the directory flags Apple's name unless the display name adds Unofficial or the maker");
+});
+
 /** A command line of a shell or an interpreter, which the plugin directory reads for the files it names. */
 const COMMAND = /^(?:\$ )?(?:node|npx|python3?|bash|sh|zsh|deno|bun|ruby|perl)\s/;
 

@@ -24,7 +24,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Apple Design",
+    "displayName": "Apple Design by lifefarmer",
     "shortDescription": "HIG-grounded UI/UX design reviews",
     "longDescription": "An AI design reviewer grounded in Apple's Human Interface Guidelines. Audits and improves mobile and desktop UI—including two-display iPhone Duo layouts—against 123 HIG pages pulled from developer.apple.com. Translates Apple's vocabulary for Flutter, React Native, Tauri, Electron, SwiftUI, UIKit, and AppKit, and applies a design-craft lens so the result feels at home on the platform without looking like a template. Covers accessibility, typography, color, layout, navigation, dark mode, Liquid Glass, Apple Pay checkouts, app icons, widgets, and Live Activities.",
     "category": "Productivity",
