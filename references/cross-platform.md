@@ -23,7 +23,7 @@ The references use Apple's names. Speak the user's framework.
 | Liquid Glass | BackdropFilter blur | backdrop-filter, system vibrancy | Translucent functional layer over content |
 | VoiceOver | TalkBack, Semantics, accessibilityLabel | ARIA, screen reader | Screen reader support |
 | Safe area | SafeArea, insets | Title bar and window chrome | Content never hides under system UI |
-| Size classes (compact, regular) | Width and height breakpoints: LayoutBuilder, MediaQuery.sizeOf, useWindowDimensions | CSS media and container queries | Layout keyed to the space available, not to the device |
+| Size classes (compact, regular) | Width and height breakpoints: `LayoutBuilder`, `MediaQuery.sizeOf`, `useWindowDimensions` | CSS media and container queries | Layout keyed to the space available, not to the device |
 | Menu bar, Dock menu | | Native app menu, tray menu | Every command reachable from a menu |
 | Widget, Live Activity | A native WidgetKit or ActivityKit extension that the app feeds data to | | Glanceable system surface outside the app; its views are SwiftUI, so the framework supplies data, not drawing |
 
@@ -53,7 +53,7 @@ The values in `tokens.md` are the same on every platform. What changes is where 
 | System blue | `CupertinoColors.systemBlue` | `PlatformColor('systemBlue')` (iOS) | `--accent` in the stylesheet |
 | Primary label | `CupertinoColors.label` | `PlatformColor('label')` (iOS) | `--label` |
 | Grouped background | `CupertinoColors.systemGroupedBackground` | `PlatformColor('systemGroupedBackground')` (iOS) | `--bg-grouped` |
-| Light and dark | `CupertinoThemeData(brightness: ...)` | `useColorScheme()` | `prefers-color-scheme` in CSS; Electron `nativeTheme.shouldUseDarkColors` |
+| Light and dark | `CupertinoThemeData(brightness: ...)` | `useColorScheme()` | `prefers-color-scheme` in CSS; in Electron, `shouldUseDarkColors` on `nativeTheme` |
 | Text scaling | `MediaQuery.textScalerOf(context)` | `allowFontScaling` (true by default; do not turn it off) | `rem` units in CSS |
 
 Notes:
