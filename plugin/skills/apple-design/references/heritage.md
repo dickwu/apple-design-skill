@@ -39,7 +39,7 @@ cause is usually one of these.
 ## The classic principles
 
 Each principle below lists the editions that stated it, what it asks of a design, the 2026
-principle it lives on in (`design-principles.md`), and the question to ask in a review.
+principle it lives on in (`design-principles`), and the question to ask in a review.
 
 ### Metaphors and mental models
 
@@ -59,7 +59,7 @@ about the task, build on it, and extend it, without treating it as a blueprint.
 shows immediately. On touch (2014 iOS) this becomes gestures on the content itself rather than
 separate controls beside it.
 
-- **Lives on in:** Agency › Stay out of the way; `gestures.md`, `drag-and-drop.md`.
+- **Lives on in:** Agency › Stay out of the way; `gestures`, `drag-and-drop`.
 - **Ask:** Can people act on the thing itself, or only through a form about the thing? Does the
   result appear on the object, at once?
 
@@ -71,7 +71,7 @@ an action from a visible list (explicit), or drag an object onto something that 
 action (implied). Implied actions only work when people recognize both objects and can predict
 the result before letting go.
 
-- **Lives on in:** Familiarity; `menus.md`, `context-menus.md`, `the-menu-bar.md`.
+- **Lives on in:** Familiarity; `menus`, `context-menus`, `the-menu-bar`.
 - **Ask:** Does every gesture or drag have an explicit, visible equivalent? Is the outcome of an
   implied action previewed before it is committed?
 
@@ -89,7 +89,7 @@ consistency checklist:
 The 2014 OS X edition adds the counterweight: consistency doesn't mean copying other apps, only
 not forcing people to relearn something for no reason except being different.
 
-- **Lives on in:** Familiarity › Keep visuals and interactions consistent; `branding.md`.
+- **Lives on in:** Familiarity › Keep visuals and interactions consistent; `branding`.
 - **Ask:** All four questions. A failure on question 2 is usually a finding; on question 4 it is
   usually the biggest one.
 
@@ -126,8 +126,8 @@ cause, remains the best test for error copy. The 2014 OS X edition frames feedba
 continuous conversation, and uses animation to show where things go (a window minimizing into
 the Dock).
 
-- **Lives on in:** Familiarity › Provide clear feedback; `feedback.md`, `loading.md`,
-  `writing.md`.
+- **Lives on in:** Familiarity › Provide clear feedback; `feedback`, `loading`,
+  `writing`.
 - **Ask:** After each tap or click, what changes within a tenth of a second? Does every error
   name the cause and the fix?
 
@@ -139,7 +139,7 @@ sign the design is wrong, because clear options and timely feedback make errors 
 OS X edition adds deferring the commit: let people edit freely and write the change only when
 they choose.
 
-- **Lives on in:** Agency › Help people recover from mistakes; `undo-and-redo.md`, `alerts.md`.
+- **Lives on in:** Agency › Help people recover from mistakes; `undo-and-redo`, `alerts`.
 - **Ask:** Count the confirmation dialogs. Each one that guards an undoable action is a finding;
   undo is the better answer.
 
@@ -150,7 +150,7 @@ elements that stay where they were put. Commands that are unavailable are dimmed
 so the layout doesn't shift and people learn what exists. Arrangements people make persist until
 they change them.
 
-- **Lives on in:** Flexibility › Preserve a person's context; `menus.md`, `layout.md`.
+- **Lives on in:** Flexibility › Preserve a person's context; `menus`, `layout`.
 - **Ask:** Do menus, toolbars, or tabs change shape depending on state? Does the app remember
   window positions, scroll positions, and sort orders?
 
@@ -180,7 +180,7 @@ acceptable ones, and the list is still a good test:
 Any mode needs a clear indicator near the affected object and an easy way out. NeXTSTEP (1993)
 puts it as: freely chosen, easy to leave, visually apparent, user in control.
 
-- **Lives on in:** Agency › Give people the freedom to explore; `modality.md`.
+- **Lives on in:** Agency › Give people the freedom to explore; `modality`.
 - **Ask:** Which states change what the same tap or key does? Is each visibly marked, and is the
   exit one step away?
 
@@ -205,7 +205,7 @@ motion explain the hierarchy. The redesign method that came with it is still use
 interface to its core function, then restore details and embellishments with care, never
 gratuitously.
 
-- **Lives on in:** Simplicity, Craft; `materials.md`, `liquid-glass.md` (the same idea,
+- **Lives on in:** Simplicity, Craft; `materials`, `liquid-glass.md` (the same idea,
   rebuilt as a functional glass layer over content).
 - **Ask:** Remove every embellishment in your head. Which ones earn their way back?
 
@@ -239,13 +239,13 @@ look dated, and the current page explains what replaced it.
 
 | Then | Now | Current page |
 | --- | --- | --- |
-| Realistic textures, bevels, and gradients to make controls look physical (Aqua 2001 to iOS 6) | Content first; controls recede, depth comes from layers and motion | `materials.md`, `liquid-glass.md` |
-| Put the most important information and controls at the top (2011 iOS) | Important controls mid-screen or lower for reach; bars may move with the device | `layout.md`, `designing-for-iphone-duo.md` |
-| The mouse is the primary input; the keyboard is for text (1993) | Every input counts: touch, pointer, keyboard, voice, Pencil | `design-principles.md` › Flexibility, `keyboards.md` |
-| An alert box is the standard warning (1992) | Feedback lives in the interface; alerts are rare and undo replaces most confirmations | `alerts.md`, `feedback.md` |
-| Hide the file system on iOS (2011 iOS) | A Files app and document browsers exist; follow file management guidance | `file-management.md` |
-| A launch image that mimics the first screen, fixed screen sizes, fixed orientations | Launch screens, size classes, and layouts keyed to available space | `launching.md`, `layout.md` |
-| One look per era (Platinum, Aqua, brushed metal, iOS 7 flat) | Light and dark appearances, increased contrast, system materials | `dark-mode.md`, `color.md` |
+| Realistic textures, bevels, and gradients to make controls look physical (Aqua 2001 to iOS 6) | Content first; controls recede, depth comes from layers and motion | `materials`, `liquid-glass.md` |
+| Put the most important information and controls at the top (2011 iOS) | Important controls mid-screen or lower for reach; bars may move with the device | `layout`, `designing-for-iphone-duo` |
+| The mouse is the primary input; the keyboard is for text (1993) | Every input counts: touch, pointer, keyboard, voice, Pencil | `design-principles` › Flexibility, `keyboards` |
+| An alert box is the standard warning (1992) | Feedback lives in the interface; alerts are rare and undo replaces most confirmations | `alerts`, `feedback` |
+| Hide the file system on iOS (2011 iOS) | A Files app and document browsers exist; follow file management guidance | `file-management` |
+| A launch image that mimics the first screen, fixed screen sizes, fixed orientations | Launch screens, size classes, and layouts keyed to available space | `launching`, `layout` |
+| One look per era (Platinum, Aqua, brushed metal, iOS 7 flat) | Light and dark appearances, increased contrast, system materials | `dark-mode`, `color` |
 
 ## Retro and heritage-inspired designs
 
@@ -257,7 +257,7 @@ the current platform underneath it.
    panels (1993); Aqua's glossy controls (2000 to 2002); the brushed-metal windows the 2004 to
    2009 Mac editions reserved for certain apps; the textured realism of early iOS (2008 to 2012).
 2. **Borrow identity, not behavior.** Era colors, type, iconography, and one signature element
-   can carry the look (`branding.md`). Navigation, controls, and gestures stay current, with
+   can carry the look (`branding`). Navigation, controls, and gestures stay current, with
    familiar sizing, placement, and behavior.
 3. **Keep the modern floor.** Dynamic Type or text scaling, 4.5:1 contrast, 44 pt touch targets
    on mobile, dark mode, reduced motion, and screen reader labels all still apply. A 1-bit

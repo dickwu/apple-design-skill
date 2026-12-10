@@ -54,7 +54,7 @@ node scripts/check-refs.mjs
 
 - In an artifact, put the whole stylesheet inside one `<style>` tag. Artifacts cannot use `<link>` to a local file.
 - Use `assets/exemplo.html` as the starting point when the screen is similar to its tab bar, list, and segmented control. It is self-contained.
-- In two or three sentences, say what you applied. Cite the guideline page for each decision that comes from Apple, in the form `file.md › Heading`. Label your own choices as suggestions.
+- In two or three sentences, say what you applied. Cite the guideline page for each decision that comes from Apple, in the form `buttons.md › Style`. Label your own choices as suggestions.
 
 ## Rules of thumb for what you build
 

@@ -170,8 +170,9 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   matches words, and it names only some of the files it flags. Addresses can stay in the README and
   in the link fields of `plugin/.claude-plugin/plugin.json`, so the Codex manifest has none. The
   directory's policy also lets a plugin fetch only from addresses its publisher controls, so the
-  skill doesn't send the plugin to Apple's site. Reword such text, or put it between the
-  repository-only markers.
+  skill doesn't send the plugin to Apple's site. The check also reads a name that ends in `.md` as
+  an address, so the sync writes a page the copy leaves out as `buttons`, not `buttons.md`. Reword
+  such text, or put it between the repository-only markers.
 - Write `SKILL.md` and `references/` so they work without `scripts/`. Put text that only a
   repository install can use, such as a command that runs a script, between a
   `<!-- repository-only -->` line and a `<!-- /repository-only -->` line: the copy leaves it out,
