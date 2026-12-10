@@ -338,13 +338,21 @@ test('the Claude manifest has only fields the plugin directory accepts', async (
   );
 });
 
-test('the display names say who makes the plugin', async () => {
+test("the display names name the plugin's author as its maker", async () => {
   const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
   const manifest = async (rel) => JSON.parse(await readFile(path.join(pluginDir, rel), 'utf8'));
-  const claude = (await manifest('.claude-plugin/plugin.json')).displayName;
-  const codex = (await manifest('.codex-plugin/plugin.json')).interface.displayName;
-  assert.equal(codex, claude, 'Claude and Codex show the same name');
-  assert.match(claude, /\bunofficial\b|\bby \S/i, "the directory flags Apple's name unless the display name adds Unofficial or the maker");
+  const claude = await manifest('.claude-plugin/plugin.json');
+  const codex = await manifest('.codex-plugin/plugin.json');
+  const maker = claude.author.name;
+  assert.deepEqual(
+    [codex.interface.displayName, codex.author.name, codex.interface.developerName],
+    [claude.displayName, maker, maker],
+    'Claude and Codex show the same name and maker',
+  );
+  assert.ok(
+    /\bunofficial\b/i.test(claude.displayName) || claude.displayName.endsWith(` by ${maker}`),
+    `the directory flags Apple's name unless the display name adds Unofficial or the author, ${maker}`,
+  );
 });
 
 /** A command line of a shell or an interpreter, which the plugin directory reads for the files it names. */
