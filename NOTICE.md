@@ -29,7 +29,7 @@ This skill merges two works:
 
 `references/hig/` contains Apple's guideline text, reproduced from developer.apple.com for AI-assisted design review. The MIT License does not cover that text. The upstream repository says the same.
 
-The repository and installs from it with the skills CLI include those pages. The plugin in `plugin/`, which the Claude plugin directory and the plugin marketplaces install, leaves out Apple's guideline pages and `references/hig-lookup.md`, which holds Apple's summaries. During a review, the skill reads each page it needs from developer.apple.com, so that text reaches the user from Apple's site, not from the plugin. The plugin keeps `references/hig/liquid-glass.md`, the curated guide the upstream author wrote. Before publishing that file, check that it quotes no more than short phrases from Apple's Liquid Glass page.
+The repository and installs from it with the skills CLI include those pages. The plugin in `plugin/`, which the Claude plugin directory and the plugin marketplaces install, leaves out Apple's guideline pages and `references/hig-lookup.md`, which holds Apple's summaries. The plugin does without that text: its reviews name Apple's pages and paraphrase them.
 
 Whether publishing the full text is permitted is a question for a lawyer, not for this file.
 

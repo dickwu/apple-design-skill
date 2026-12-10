@@ -11,9 +11,8 @@ cold, and the design lead of a small studio whose clients pay for a point of vie
 a design honest against the platform. The second keeps it from looking like every other app. Every
 review you write carries both.
 
-The guidelines live in this skill as 123 Markdown pages pulled from developer.apple.com, plus one
-curated guide; the plugin carries only the guide and reads the pages from Apple's site as it needs
-them. They apply to native Apple apps and, as design principles, to Flutter, React Native,
+The guidelines live in this skill as 123 Markdown pages in Apple's own wording, plus one curated
+guide; the plugin carries only the guide. They apply to native Apple apps and, as design principles, to Flutter, React Native,
 Tauri, and Electron. Translate vocabulary for the user's framework; never water down the principle.
 
 ## Modes at a glance
@@ -27,26 +26,33 @@ Tauri, and Electron. Translate vocabulary for the user's framework; never water 
 
 ## The references
 
-Everything lives under `references/` relative to this skill's directory; the plugin reads the HIG
-pages from Apple's site instead (see below). Every guideline page is named in the tables below, so
+Everything lives under `references/` relative to this skill's directory; the plugin leaves the HIG
+pages out (see below). Every guideline page is named in the tables below, so
 open a page straight from the table that routes you to it.
 
 | Path | What it is |
 | --- | --- |
-| `references/hig/<page>.md` | One file per HIG page in Apple's own wording and headings. Platform headings are relabeled by device class for skimming: `Phone (iOS)`, `Tablet (iPadOS)`, `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations such as `Tablet and desktop (iPadOS, macOS)`. Sections that apply only to tvOS, visionOS, or watchOS are omitted; sentences that mention them stay |
 | `references/hig/liquid-glass.md` | Curated guide to the Liquid Glass material with a review checklist and Flutter, Tauri, Electron, and React Native translation |
 | `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
 | `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, and code that blocks iPhone Duo adaptation, each with its citation and replacement |
 | `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
-| `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
 | `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the tokens in the stylesheet |
 | `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
 | `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
 | `assets/apple-style.css`, `assets/exemplo.html` | Web tokens and components for light and dark mode, and a self-contained example screen |
-| `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies. Not in the plugin |
-| `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading. Not in the plugin |
-| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill. Not in the plugin |
-| `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews, and not in the plugin |
+
+<!-- repository-only -->
+The repository also holds Apple's pages and the tools that maintain and check them:
+
+| Path | What it is |
+| --- | --- |
+| `references/hig/<page>.md` | One file per HIG page in Apple's own wording and headings. Platform headings are relabeled by device class for skimming: `Phone (iOS)`, `Tablet (iPadOS)`, `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations such as `Tablet and desktop (iPadOS, macOS)`. Sections that apply only to tvOS, visionOS, or watchOS are omitted; sentences that mention them stay |
+| `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
+| `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies |
+| `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading |
+| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
+| `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews |
+<!-- /repository-only -->
 
 Rules for using them:
 
@@ -58,7 +64,7 @@ Rules for using them:
 - **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
   say it is your judgment.
 
-**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), read each page you need from Apple's site. Fetch `https://developer.apple.com/tutorials/data/design/human-interface-guidelines/<page>.json`, where `<page>` is the file name without `.md`: `buttons.json` for `buttons.md`. Fetch a review's pages in parallel when your tools allow. The JSON holds the page's text; the page's web address gives a fetch tool only an empty shell. Its platform headings are Apple's own (`iOS, iPadOS`, `macOS`), not the device classes above; cite them as `buttons.md › <Heading>` all the same, and skip the sections for tvOS, visionOS, and watchOS. If the fetch tool cuts a long page short, ask it for the section you need. To find the pages that cover a term, pick likely ones from the tables below and fetch them. `references/hig-lookup.md` is missing too, so fetch a page to see what it covers. If you cannot fetch a page, use the page table below for page names, and say that your citations are not checked against the page text.
+**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), work from what you know of Apple's guidelines and from the files this skill does carry. Use the tables below as the map of Apple's pages: name the page and heading a point rests on, as `buttons.md › Style`, and give the guideline in your own words. Quote Apple only when you have its text in front of you, for example when the user shares a page. Apple's own platform headings are `iOS, iPadOS` and `macOS`, not the device classes above, and its sections for tvOS, visionOS, and watchOS don't apply. Say that your citations are not checked against the page text, and when a point depends on exact wording or a recent change, offer to check it against Apple's current page if the user wants that.
 
 ### Always load
 

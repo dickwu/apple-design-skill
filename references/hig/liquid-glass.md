@@ -1,8 +1,11 @@
 # Liquid Glass
 
-> Curated guide, maintained by hand. Distilled from Apple's [Materials](materials.md) page (Apple's last change 2025-09-09), the Liquid Glass section of [Color](color.md) (2025-12-16), the control-layer and brand-color guidance in [Layout](layout.md) and [Branding](branding.md) (both 2026-09-09), and the component pages that adopt the material. The pull script never overwrites this file; refresh it when those pages change.
-> Sources: <https://developer.apple.com/design/human-interface-guidelines/materials>, <https://developer.apple.com/design/human-interface-guidelines/color>, <https://developer.apple.com/design/human-interface-guidelines/layout>, and <https://developer.apple.com/design/human-interface-guidelines/branding>
+> Curated guide, maintained by hand. Distilled from Apple's [Materials](materials.md) page (Apple's last change 2025-09-09), the Liquid Glass section of [Color](color.md) (2025-12-16), the control-layer and brand-color guidance in [Layout](layout.md) and [Branding](branding.md) (both 2026-09-09), and the component pages that adopt the material.
 > Platforms covered: iOS, iPadOS, macOS, with a translation section for Flutter, Tauri, Electron, and React Native
+
+<!-- repository-only -->
+> Maintainers: the pull script never overwrites this file; refresh it when those pages change. Sources: <https://developer.apple.com/design/human-interface-guidelines/materials>, <https://developer.apple.com/design/human-interface-guidelines/color>, <https://developer.apple.com/design/human-interface-guidelines/layout>, and <https://developer.apple.com/design/human-interface-guidelines/branding>
+<!-- /repository-only -->
 
 Liquid Glass is the dynamic, translucent material Apple introduced in 2025 for the layer of controls and navigation that floats above an app's content. Use this guide whenever a design uses glass, blur, or frosted surfaces, whether it ships on Apple platforms or imitates the look elsewhere.
 
@@ -98,9 +101,9 @@ Properties to replicate:
 
 - Standard bars, sheets, popovers, and controls adopt the material on their own. Reach for the APIs below only for custom controls, and apply the rules above to them.
 - SwiftUI: `glassEffect(_:in:)` with `Glass.regular` or `.clear`, `.tint(_:)` for a prominent action, and `.interactive()` for controls that respond to touch; `GlassEffectContainer` groups nearby glass shapes so they blend and morph together; `.buttonStyle(.glass)` and `.buttonStyle(.glassProminent)` for buttons.
-- UIKit: `UIGlassEffect` and `UIGlassContainerEffect` in a `UIVisualEffectView`; `UIButton.Configuration.glass()` and `.prominentGlass()`.
+- UIKit: `UIGlassEffect` and `UIGlassContainerEffect` in a `UIVisualEffectView`; the `glass()` and `prominentGlass()` configurations of `UIButton`.
 - AppKit: `NSGlassEffectView` and `NSGlassEffectContainerView`.
-- `UIDesignRequiresCompatibility` in `Info.plist` runs the app in a compatibility mode with the previous design. Apple documents it as temporary, and the system ignores it when you build for iOS, iPadOS, Mac Catalyst, or macOS 27 or later.
+- The `UIDesignRequiresCompatibility` key in the app's information property list runs the app in a compatibility mode with the previous design. Apple documents it as temporary, and the system ignores it when you build for iOS, iPadOS, Mac Catalyst, or macOS 27 or later.
 - `references/code-audit.md` lists the code patterns that signal misuse.
 
 ### Flutter
@@ -112,14 +115,14 @@ Properties to replicate:
 
 ### Tauri and Electron
 
-- Prefer real system materials over CSS imitation. Electron exposes the `vibrancy` window option on macOS and `backgroundMaterial` on Windows. Tauri apps use the `window-vibrancy` crate, which applies NSVisualEffectView materials on macOS and Mica or Acrylic on Windows. The native window material responds to Reduce Transparency on its own; glass drawn with CSS inside the webview does not, so it needs the manual path below.
+- Prefer real system materials over CSS imitation. Electron exposes the `vibrancy` window option on macOS and `backgroundMaterial` on Windows. Tauri apps use the Tauri team's `window-vibrancy` library, which applies NSVisualEffectView materials on macOS and Mica or Acrylic on Windows. The native window material responds to Reduce Transparency on its own; glass drawn with CSS inside the webview does not, so it needs the manual path below.
 - Inside the webview, approximate glass with `backdrop-filter: blur(24px) saturate(1.4)` plus the `-webkit-` prefix, a translucent `background`, and a one-pixel translucent border.
 - Respond to `prefers-color-scheme`, `prefers-contrast: more`, and `prefers-reduced-motion` by switching to opaque fills and dropping morph animations. `prefers-reduced-transparency` is Chromium-only: it works in Electron everywhere and in Tauri on Windows, but not in Tauri's WebKit webview on macOS or Linux. There, read the setting natively (on macOS, `NSWorkspace`'s `accessibilityDisplayShouldReduceTransparency`) and pass it to the page, or use the native window material, which already responds to it.
 - `backdrop-filter` over animating content is expensive. Keep glass regions few and small, which is also Apple's rule.
 
 ### React Native
 
-- Use `BlurView` from `expo-blur` (with `intensity` and `tint`) or from `@react-native-community/blur` (with `blurType` and `blurAmount`) for the functional layer, and layer a translucent view on top for the fill and border.
+- Use a `BlurView`, either Expo's (with `intensity` and `tint`) or the React Native community's (with `blurType` and `blurAmount`), for the functional layer, and layer a translucent view on top for the fill and border.
 - Read `AccessibilityInfo.isReduceTransparencyEnabled()` and `isReduceMotionEnabled()` on iOS and switch to opaque, static bars when either is on.
 - On Android, blur is costly and inconsistent across versions, and the platform's own design language does not use glass. Prefer an opaque or lightly translucent bar there rather than imitating iOS.
 

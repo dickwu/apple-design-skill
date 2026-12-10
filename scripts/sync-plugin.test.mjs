@@ -168,6 +168,15 @@ test('sync refuses a file whose wrapped name another file already has', () =>
     await assert.rejects(syncMirror(root), /assets\/apple-style\.css\.md/);
   }));
 
+test('a link to a page the copy leaves out becomes its text', () =>
+  withRepo(async (root) => {
+    const guide = '# Liquid Glass\n\n> Curated guide\n\nSee [Buttons](buttons.md#style) and [Tokens](../tokens.md).\n';
+    await writeFile(path.join(root, 'references/hig/liquid-glass.md'), guide);
+    await syncMirror(root);
+    const copy = await readFile(path.join(root, SKILL_DIR, 'references/hig/liquid-glass.md'), 'utf8');
+    assert.match(copy, /See Buttons and \[Tokens\]\(\.\.\/tokens\.md\)\./);
+  }));
+
 test("the copy leaves out Apple's generated pages and the lookup table, and the check accepts that", () =>
   withRepo(async (root) => {
     await syncMirror(root);
@@ -381,6 +390,61 @@ test('the icon only draws, which is all the plugin directory takes in an SVG', a
   assert.ok(Buffer.byteLength(svg) <= 256 * 1024, 'the directory takes an SVG of at most 256 KiB');
 });
 
+/**
+ * Text the plugin directory takes out of a plugin whose publisher is not a Verified organization: web addresses,
+ * commands, and the names that go with them. Its check matches words and names only some of the files, so these
+ * patterns are the kinds it listed, as far as they have turned up here.
+ */
+const DIRECTORY_TAKES_OUT = [
+  [/\bhttps?:\/\/|\bwww\./i, 'a web address'],
+  [/\b[a-z0-9-]+\.(?:com|org|net|io|dev|app)\b/i, 'a bare domain'],
+  [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, 'an email address'],
+  [/@[\w-]+\/[\w-]+/, 'a scoped package name'],
+  [/\b(?:un)?install|\bdownload/i, 'an install or download step'],
+  [/\b(?:npm|npx|pnpm|yarn|pip3?|brew|cargo|crate)\b/, 'a package manager'],
+  [/`(?:grep|rg|curl|wget|git|node|sudo)\b/, 'a shell command'],
+  [/\$\{?[A-Z_]{2,}/, 'a variable'],
+  [/&#x?[0-9a-f]+;|\\u[0-9a-f]{4}/i, 'a character code'],
+  [/\.mcp\.json|\.env\b|Info\.plist|\.gitattributes|\b(?:CLAUDE|AGENTS)\.md\b/, 'a settings or agent file'],
+];
+
+/** The plugin's text files as [path, text], without what the directory lets stay: the manifest's link fields and the SVG namespace. */
+async function pluginTexts(pluginDir) {
+  const files = (await listFiles(pluginDir)).filter((rel) => path.posix.basename(rel) !== '.DS_Store');
+  return Promise.all(files.map(async (rel) => {
+    const text = await readFile(path.join(pluginDir, rel), 'utf8');
+    if (rel === '.claude-plugin/plugin.json') {
+      const { homepage, repository, supportUrl, author: { url, ...author }, ...rest } = JSON.parse(text);
+      return [rel, JSON.stringify({ ...rest, author }, null, 2)];
+    }
+    return [rel, /\.svg$/i.test(rel) ? text.replace('xmlns="http://www.w3.org/2000/svg"', '') : text];
+  }));
+}
+
+test('no text in the plugin holds what the plugin directory takes out', async () => {
+  const texts = await pluginTexts(path.join(repoRoot, SKILL_DIR.split('/')[0]));
+  const found = texts.flatMap(([rel, text]) =>
+    text.split('\n').flatMap((line, i) =>
+      DIRECTORY_TAKES_OUT.filter(([pattern]) => pattern.test(line)).map(([, what]) => `${rel}:${i + 1} has ${what}`),
+    ),
+  );
+  assert.deepEqual(found, [], 'web addresses can stay only in the README and in the link fields of plugin.json');
+});
+
+test("every link in the plugin's Markdown leads to a file the plugin ships", async () => {
+  const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
+  const files = await listFiles(pluginDir);
+  const dead = [];
+  for (const rel of files.filter((f) => /\.md$/i.test(f))) {
+    const text = await readFile(path.join(pluginDir, rel), 'utf8');
+    for (const [, target] of text.matchAll(/\]\(([^)\s#][^)\s]*)\)/g)) {
+      const file = path.posix.join(path.posix.dirname(rel), target.split('#')[0]);
+      if (!files.includes(file)) dead.push(`${rel} links to ${target}`);
+    }
+  }
+  assert.deepEqual(dead, [], "a link the copy can't follow is a web address or a page the copy leaves out");
+});
+
 /** A command line of a shell or an interpreter, which the plugin directory reads for the files it names. */
 const COMMAND = /^(?:\$ )?(?:node|npx|python3?|bash|sh|zsh|deno|bun|ruby|perl)\s/;
 
@@ -409,5 +473,6 @@ test('check-refs passes on the committed plugin folder and names what the copy l
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /AGENTS\.md/);
   assert.match(result.stdout, /evals\/README\.md/);
-  assert.match(result.stdout, /scripts\/contrast\.mjs/);
+  assert.match(result.stdout, /buttons\.md \(citação para o HIG, não incluído\)/);
+  assert.doesNotMatch(result.stdout, /scripts\//, 'the copy names no script');
 });

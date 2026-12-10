@@ -14,7 +14,7 @@ it. Every rule cites the guideline page it comes from; open that page before you
    `WKWebView`, Flutter's `url_launcher` or `webview_flutter`, or React Native's
    `react-native-webview` or `expo-web-browser` is part of the app under review, even when it
    lives in another repository. Ask for that repository if you don't have it.
-2. **Search, then read.** The patterns below are starting points for `grep` or `rg`. A match is
+2. **Search, then read.** The patterns below are starting points for a text search. A match is
    a lead, not a finding: open the file and confirm what it renders.
 3. **Report in the `SKILL.md` format**, citing the guideline as usual and adding `path:line` for
    each finding. Mark anything you inferred without running the app as unverified.
@@ -31,9 +31,9 @@ because they block release.
 
 | Pattern | Why it matters |
 | --- | --- |
-| The Apple logo glyph `U+F8FF` (`\uF8FF`, `&#xF8FF;`, or the raw character), an SVG path traced from the Apple logo, or an Apple logo image from any symbol set, next to the word "Pay" | `apple-pay.md › Referring to Apple Pay`: "Never use the Apple logo to represent the name Apple in text." Apple's own table marks "Purchase with  Pay" as wrong. Beside "Pay" inside a black pill, it is a rebuilt Apple Pay button |
+| The Apple logo glyph `U+F8FF` (as an escape sequence, an HTML entity, or the raw character), an SVG path traced from the Apple logo, or an Apple logo image from any symbol set, next to the word "Pay" | `apple-pay.md › Referring to Apple Pay`: "Never use the Apple logo to represent the name Apple in text." Apple's own table marks "Purchase with  Pay" as wrong. Beside "Pay" inside a black pill, it is a rebuilt Apple Pay button |
 | Icon-library glyphs: `fa-apple-pay`, `fa-cc-apple-pay`, `faApplePay`, `faCcApplePay`, `siApplepay`, `apple-pay` in icon-name props | `apple-pay.md › Apple Pay mark`: "Use only the artwork provided by Apple." Third-party redraws are not Apple's artwork |
-| An image asset named like `apple_pay`, `applepay`, or `apple-pay` (`.png`, `.svg`, `.pdf`, `.webp`) | Compare it with the files in Apple's download from the Apple Pay Marketing Guidelines page. Anything recolored, cropped, re-exported, or redrawn fails `apple-pay.md › Apple Pay mark` |
+| An image asset named like `apple_pay`, `applepay`, or `apple-pay` (`.png`, `.svg`, `.pdf`, `.webp`) | Compare it with Apple's official artwork from the Apple Pay Marketing Guidelines. Anything recolored, cropped, re-exported, or redrawn fails `apple-pay.md › Apple Pay mark` |
 | CSS or style props applied to that mark: `width` without `height` only, `border-radius`, `aspect-ratio`, `object-fit: cover`, `filter`, `box-shadow`, `transform`, animations, a removed border | `apple-pay.md › Apple Pay mark`: "no alterations other than height"; no shadows, glows, flips, rotation, or animation |
 | A styled button or tappable view whose label is "Apple Pay", "Pay", or the Apple glyph, built from `<button>`, `<div>`, `TouchableOpacity`, `Pressable`, `ElevatedButton`, `GestureDetector`, `InkWell`, `Button` with a custom label, or `UIButton` | `apple-pay.md › Using Apple Pay buttons`: "Don't create custom Apple Pay button designs or try to replicate the Apple-provided ones." A custom button may start Apple Pay only if it doesn't show "Apple Pay" or the logo (`apple-pay.md › Offering Apple Pay`) |
 | A text-only "Apple Pay" option in a list where cards or other wallets show logos | `apple-pay.md › Referring to Apple Pay`: text-only is allowed "only when all payment options have text-only descriptions." Otherwise use Apple's mark |
@@ -47,14 +47,14 @@ because they block release.
 | --- | --- | --- |
 | SwiftUI | `PayWithApplePayButton` | Set the label and style through its initializer and `payWithApplePayButtonStyle` |
 | UIKit, AppKit | `PKPaymentButton(paymentButtonType:paymentButtonStyle:)` | Only `cornerRadius` and size are yours to change |
-| Web | `<apple-pay-button>` from Apple's `https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js`, or `-webkit-appearance: -apple-pay-button` with `-apple-pay-button-type` and `-apple-pay-button-style` | Size the element only through `--apple-pay-button-width`, `--apple-pay-button-height`, `--apple-pay-button-border-radius`, `--apple-pay-button-padding`, and `--apple-pay-button-box-sizing`. Put nothing inside it and add no background |
+| Web | `<apple-pay-button>` from Apple's Apple Pay JavaScript SDK (`apple-pay-sdk.js`), or `-webkit-appearance: -apple-pay-button` with `-apple-pay-button-type` and `-apple-pay-button-style` | Size the element only through `--apple-pay-button-width`, `--apple-pay-button-height`, `--apple-pay-button-border-radius`, `--apple-pay-button-padding`, and `--apple-pay-button-box-sizing`. Put nothing inside it and add no background |
 | Flutter | `ApplePayButton` from the `pay` package, or your payment SDK's native Apple Pay button | It renders the native PassKit button through a `UiKitView` platform view |
-| React Native | Your payment SDK's native button, for example `PlatformPayButton` from `@stripe/stripe-react-native` | Stripe documents it as "the platform-specific native wallet pay button". Avoid wrappers that draw the button in JavaScript |
+| React Native | Your payment SDK's native button, for example `PlatformPayButton` from Stripe's React Native SDK | Stripe documents it as "the platform-specific native wallet pay button". Avoid wrappers that draw the button in JavaScript |
 
 For the mark, ship Apple's file unchanged, set only its height, keep that height at least that of
 the other payment marks, and leave clear space of a tenth of its height (`apple-pay.md › Apple Pay
 mark`). In a repository that normalizes line endings, mark the SVG as binary
-(`*.svg binary` in `.gitattributes`) so the file stays byte-for-byte identical to Apple's.
+in the repository's Git attributes so the file stays byte-for-byte identical to Apple's.
 
 **Guard it with a test.** A test that fails on the Apple glyph, on icon-library Apple Pay glyphs,
 on styling applied to the mark, and when the official button element disappears keeps a redrawn
@@ -73,7 +73,7 @@ for:
 | Tinted glass, `.buttonStyle(.glassProminent)`, or `UIButton.Configuration.prominentGlass()` on more than one or two actions per view | Color budget. `liquid-glass.md › Color on glass` |
 | A solid or semi-opaque background painted under a toolbar or tab bar, such as `toolbarBackground(_:for:)` with an opaque color, an opaque `UIBarAppearance` background, or a full-width colored view behind the bar | Replaces the material and the scroll edge effect. `liquid-glass.md › Review checklist`, item 6 |
 | A hand-built tab bar or toolbar (an `HStack` pinned to the bottom, a custom `UIView` bar) where `TabView`, `UITabBarController`, `.toolbar`, or `UIToolbar` would do | Misses the system material, its adaptations, and the iPhone Duo side placement below |
-| `UIDesignRequiresCompatibility` set to `YES` in `Info.plist` | The app runs in a compatibility mode that shows the previous design. Apple's documentation says to use the key temporarily and that the system ignores it when you build for iOS, iPadOS, Mac Catalyst, or macOS 27 or later. Flag it as High when the project builds with those SDKs, because the redesign it was postponing is already live |
+| `UIDesignRequiresCompatibility` set to `YES` in the app's information property list | The app runs in a compatibility mode that shows the previous design. Apple's documentation says to use the key temporarily and that the system ignores it when you build for iOS, iPadOS, Mac Catalyst, or macOS 27 or later. Flag it as High when the project builds with those SDKs, because the redesign it was postponing is already live |
 | No branch on `accessibilityReduceTransparency` (SwiftUI) or `UIAccessibility.isReduceTransparencyEnabled` (UIKit) around custom glass or blur | Accessibility states. `liquid-glass.md › Review checklist`, item 5 |
 | Flutter `BackdropFilter`, React Native `BlurView`, or CSS `backdrop-filter` imitating glass | Apply the same rules, then the stack's section in `liquid-glass.md › Cross-platform translation` |
 
