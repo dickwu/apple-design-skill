@@ -1,20 +1,20 @@
 # Copy in Brazilian Portuguese
 
-Use this file when the interface, a review, or a suggested label is in Portuguese. For English copy, use `writing.md`.
+Use this file when the interface, a review, or a suggested label is in Portuguese. For English copy, use `writing`.
 
 ## What is Apple's and what is ours
 
 | Topic | Source |
 | --- | --- |
-| Clear, short, action-first labels; no "Click here"; say what the action does | `writing.md › Best practices` (Apple text, in English) |
-| Title-style capitalization for button labels, and starting them with a verb | `buttons.md › Content` (Apple text, in English) |
+| Clear, short, action-first labels; no "Click here"; say what the action does | `writing › Best practices` (Apple text, in English) |
+| Title-style capitalization for button labels, and starting them with a verb | `buttons › Content` (Apple text, in English) |
 | Sentence case for Portuguese labels | **This skill's decision.** The guidelines available here are in English and say nothing about Portuguese. |
 | Portuguese label strings in the table below | **Skill suggestions.** Confirm each one against the iOS interface in Portuguese on a device before you ship. |
 
 ## Capitalization
 
 - Buttons, alert titles, labels, and headings in Portuguese: sentence case. Only the first word and proper nouns start with a capital.
-- Apple's English buttons use title case (`buttons.md › Content`). Do not translate that rule literally; keep one convention per element type.
+- Apple's English buttons use title case (`buttons › Content`). Do not translate that rule literally; keep one convention per element type.
 - Examples: "Adicionar ao carrinho", "Configurações de privacidade", "Você tem novas mensagens".
 
 ## Button and system labels
@@ -44,7 +44,7 @@ Use this file when the interface, a review, or a suggested label is in Portugues
 - Keep one term per action across the whole product. If the delete action is "Excluir" on one screen, it is "Excluir" on every screen.
 - Use "seu" and "sua" only when they add meaning. "Favoritos" is clearer than "Seus favoritos" as a list heading.
 - Error messages say what happened and what the person can do: "Não foi possível salvar. Verifique sua conexão e tente novamente." Do not blame the person.
-- Placeholder text in a field is a hint, not a label. Keep a visible label above the field, as `text-fields.md` requires for English.
+- Placeholder text in a field is a hint, not a label. Keep a visible label above the field, as `text-fields` requires for English.
 - Keep sentences short. If a label needs a sentence to explain it, the label is probably too vague.
 
 ## Examples

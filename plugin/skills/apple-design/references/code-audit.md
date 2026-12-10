@@ -24,22 +24,22 @@ it. Every rule cites the guideline page it comes from; open that page before you
 App Store Review Guideline 4.9 requires apps that use Apple Pay to use its branding and interface
 elements as described in the Apple Pay Marketing Guidelines and the Human Interface Guidelines. A
 hand-drawn button or mark is a common rejection, and a convincing recreation is still a
-recreation. Load `hig/apple-pay.md` for every check below. Findings here are **Critical**,
+recreation. Load `apple-pay` for every check below. Findings here are **Critical**,
 because they block release.
 
 ### What to search for
 
 | Pattern | Why it matters |
 | --- | --- |
-| The Apple logo glyph `U+F8FF` (as an escape sequence, an HTML entity, or the raw character), an SVG path traced from the Apple logo, or an Apple logo image from any symbol set, next to the word "Pay" | `apple-pay.md › Referring to Apple Pay`: "Never use the Apple logo to represent the name Apple in text." Apple's own table marks "Purchase with  Pay" as wrong. Beside "Pay" inside a black pill, it is a rebuilt Apple Pay button |
-| Icon-library glyphs: `fa-apple-pay`, `fa-cc-apple-pay`, `faApplePay`, `faCcApplePay`, `siApplepay`, `apple-pay` in icon-name props | `apple-pay.md › Apple Pay mark`: "Use only the artwork provided by Apple." Third-party redraws are not Apple's artwork |
-| An image asset named like `apple_pay`, `applepay`, or `apple-pay` (`.png`, `.svg`, `.pdf`, `.webp`) | Compare it with Apple's official artwork from the Apple Pay Marketing Guidelines. Anything recolored, cropped, re-exported, or redrawn fails `apple-pay.md › Apple Pay mark` |
-| CSS or style props applied to that mark: `width` without `height` only, `border-radius`, `aspect-ratio`, `object-fit: cover`, `filter`, `box-shadow`, `transform`, animations, a removed border | `apple-pay.md › Apple Pay mark`: "no alterations other than height"; no shadows, glows, flips, rotation, or animation |
-| A styled button or tappable view whose label is "Apple Pay", "Pay", or the Apple glyph, built from `<button>`, `<div>`, `TouchableOpacity`, `Pressable`, `ElevatedButton`, `GestureDetector`, `InkWell`, `Button` with a custom label, or `UIButton` | `apple-pay.md › Using Apple Pay buttons`: "Don't create custom Apple Pay button designs or try to replicate the Apple-provided ones." A custom button may start Apple Pay only if it doesn't show "Apple Pay" or the logo (`apple-pay.md › Offering Apple Pay`) |
-| A text-only "Apple Pay" option in a list where cards or other wallets show logos | `apple-pay.md › Referring to Apple Pay`: text-only is allowed "only when all payment options have text-only descriptions." Otherwise use Apple's mark |
-| "ApplePay", "Apple pay", "APPLE PAY", or a translated or transliterated name, such as "أبل باي" or "آبل باي" in Arabic copy | `apple-pay.md › Referring to Apple Pay`: two words, capital A and P, and "Don't translate Apple Pay or any other Apple trademark" |
-| Code that hides the Apple Pay button or greys it out because an option such as size or color hasn't been chosen yet | `apple-pay.md › Offering Apple Pay`: "Don't hide an Apple Pay button or make it appear unavailable." Explain the problem after the tap instead. Hiding it on devices that can't pay is correct (`Offer Apple Pay on all devices and browsers that support it`) |
-| An Apple Pay button smaller than other payment buttons or below the fold, or below 100 by 30 pt (140 by 30 pt for typed buttons such as Buy) | `apple-pay.md › Button size and position` |
+| The Apple logo glyph `U+F8FF` (as an escape sequence, an HTML entity, or the raw character), an SVG path traced from the Apple logo, or an Apple logo image from any symbol set, next to the word "Pay" | `apple-pay › Referring to Apple Pay`: "Never use the Apple logo to represent the name Apple in text." Apple's own table marks "Purchase with  Pay" as wrong. Beside "Pay" inside a black pill, it is a rebuilt Apple Pay button |
+| Icon-library glyphs: `fa-apple-pay`, `fa-cc-apple-pay`, `faApplePay`, `faCcApplePay`, `siApplepay`, `apple-pay` in icon-name props | `apple-pay › Apple Pay mark`: "Use only the artwork provided by Apple." Third-party redraws are not Apple's artwork |
+| An image asset named like `apple_pay`, `applepay`, or `apple-pay` (`.png`, `.svg`, `.pdf`, `.webp`) | Compare it with Apple's official artwork from the Apple Pay Marketing Guidelines. Anything recolored, cropped, re-exported, or redrawn fails `apple-pay › Apple Pay mark` |
+| CSS or style props applied to that mark: `width` without `height` only, `border-radius`, `aspect-ratio`, `object-fit: cover`, `filter`, `box-shadow`, `transform`, animations, a removed border | `apple-pay › Apple Pay mark`: "no alterations other than height"; no shadows, glows, flips, rotation, or animation |
+| A styled button or tappable view whose label is "Apple Pay", "Pay", or the Apple glyph, built from `<button>`, `<div>`, `TouchableOpacity`, `Pressable`, `ElevatedButton`, `GestureDetector`, `InkWell`, `Button` with a custom label, or `UIButton` | `apple-pay › Using Apple Pay buttons`: "Don't create custom Apple Pay button designs or try to replicate the Apple-provided ones." A custom button may start Apple Pay only if it doesn't show "Apple Pay" or the logo (`apple-pay › Offering Apple Pay`) |
+| A text-only "Apple Pay" option in a list where cards or other wallets show logos | `apple-pay › Referring to Apple Pay`: text-only is allowed "only when all payment options have text-only descriptions." Otherwise use Apple's mark |
+| "ApplePay", "Apple pay", "APPLE PAY", or a translated or transliterated name, such as "أبل باي" or "آبل باي" in Arabic copy | `apple-pay › Referring to Apple Pay`: two words, capital A and P, and "Don't translate Apple Pay or any other Apple trademark" |
+| Code that hides the Apple Pay button or greys it out because an option such as size or color hasn't been chosen yet | `apple-pay › Offering Apple Pay`: "Don't hide an Apple Pay button or make it appear unavailable." Explain the problem after the tap instead. Hiding it on devices that can't pay is correct (`Offer Apple Pay on all devices and browsers that support it`) |
+| An Apple Pay button smaller than other payment buttons or below the fold, or below 100 by 30 pt (140 by 30 pt for typed buttons such as Buy) | `apple-pay › Button size and position` |
 
 ### What replaces it
 
@@ -52,7 +52,7 @@ because they block release.
 | React Native | Your payment SDK's native button, for example `PlatformPayButton` from Stripe's React Native SDK | Stripe documents it as "the platform-specific native wallet pay button". Avoid wrappers that draw the button in JavaScript |
 
 For the mark, ship Apple's file unchanged, set only its height, keep that height at least that of
-the other payment marks, and leave clear space of a tenth of its height (`apple-pay.md › Apple Pay
+the other payment marks, and leave clear space of a tenth of its height (`apple-pay › Apple Pay
 mark`). In a repository that normalizes line endings, mark the SVG as binary
 in the repository's Git attributes so the file stays byte-for-byte identical to Apple's.
 
@@ -82,23 +82,23 @@ custom imitation over tuning it.
 
 ## iPhone Duo readiness in code
 
-Load `hig/designing-for-iphone-duo.md`. Apple's premise: "If your app uses standard system
+Load `designing-for-iphone-duo`. Apple's premise: "If your app uses standard system
 components and you've designed it to support resizing, it automatically adapts to the device's
 poses with little adjustment required." The audit looks for code that breaks either half.
 
 | Pattern | Finding |
 | --- | --- |
-| Fixed widths or sizes: `.frame(width: 390)`, constants like `screenWidth = 393`, `UIScreen.main.bounds` (the screen, not the window; Apple's documentation discourages `UIScreen.main`), `MediaQuery.of(context).size` used to pick a device type, `Dimensions.get('screen')` | `designing-for-iphone-duo.md › Best practices`: "Avoid fixed widths and display-specific dependencies." Use size classes (`horizontalSizeClass`, `traitCollection`), layout margins, and safe area insets, or the window size (`LayoutBuilder`, `MediaQuery.sizeOf`, `useWindowDimensions`) |
-| Layout chosen by device model or idiom, such as `userInterfaceIdiom == .phone` deciding single versus split layout | The outer and inner displays are the same iPhone at different sizes. Branch on size class instead (`designing-for-iphone-duo.md › Device poses`) |
-| Custom bars drawn by Flutter, React Native, or a webview: `BottomNavigationBar`, `CupertinoTabBar`, a bottom-tab navigator, a fixed-position footer | System bars move to the side on iPhone Duo; custom ones stay where the code puts them. Flag as High and check whether the framework version adapts them (`designing-for-iphone-duo.md › Vertical controls`) |
-| Code that moves bars off the system placement, such as manual side placement or re-pinning to the bottom | `designing-for-iphone-duo.md › Vertical controls`: "In general, don't override the default bar placement." |
-| Manual spacers between toolbar items (`Spacer()`, `.fixedSpace`, fixed `SizedBox` widths) | Use `ToolbarItemGroup` or `UIBarButtonItemGroup` (`designing-for-iphone-duo.md › Vertical controls`) |
-| Toolbar items with a symbol and no title: `Image(systemName:)` alone, or `UIBarButtonItem(image:)` without a title | Give both, for example with `Label` (`designing-for-iphone-duo.md › Vertical controls`) |
-| An app-owned overflow menu behind an ellipsis | Move the actions into `ToolbarOverflowMenu` or `additionalOverflowItems`, and keep the ellipsis for overflow (`designing-for-iphone-duo.md › Vertical controls`) |
+| Fixed widths or sizes: `.frame(width: 390)`, constants like `screenWidth = 393`, `UIScreen.main.bounds` (the screen, not the window; Apple's documentation discourages `UIScreen.main`), `MediaQuery.of(context).size` used to pick a device type, `Dimensions.get('screen')` | `designing-for-iphone-duo › Best practices`: "Avoid fixed widths and display-specific dependencies." Use size classes (`horizontalSizeClass`, `traitCollection`), layout margins, and safe area insets, or the window size (`LayoutBuilder`, `MediaQuery.sizeOf`, `useWindowDimensions`) |
+| Layout chosen by device model or idiom, such as `userInterfaceIdiom == .phone` deciding single versus split layout | The outer and inner displays are the same iPhone at different sizes. Branch on size class instead (`designing-for-iphone-duo › Device poses`) |
+| Custom bars drawn by Flutter, React Native, or a webview: `BottomNavigationBar`, `CupertinoTabBar`, a bottom-tab navigator, a fixed-position footer | System bars move to the side on iPhone Duo; custom ones stay where the code puts them. Flag as High and check whether the framework version adapts them (`designing-for-iphone-duo › Vertical controls`) |
+| Code that moves bars off the system placement, such as manual side placement or re-pinning to the bottom | `designing-for-iphone-duo › Vertical controls`: "In general, don't override the default bar placement." |
+| Manual spacers between toolbar items (`Spacer()`, `.fixedSpace`, fixed `SizedBox` widths) | Use `ToolbarItemGroup` or `UIBarButtonItemGroup` (`designing-for-iphone-duo › Vertical controls`) |
+| Toolbar items with a symbol and no title: `Image(systemName:)` alone, or `UIBarButtonItem(image:)` without a title | Give both, for example with `Label` (`designing-for-iphone-duo › Vertical controls`) |
+| An app-owned overflow menu behind an ellipsis | Move the actions into `ToolbarOverflowMenu` or `additionalOverflowItems`, and keep the ellipsis for overflow (`designing-for-iphone-duo › Vertical controls`) |
 | Several toolbar items and no `ToolbarItemVisibilityPriority` or `UIBarButtonItemVisibilityPriority` | Frequent actions may overflow first. Low unless the screen is task-oriented |
-| Custom overlays, floating buttons, or grids with an odd column count on the inner display, and no `ReservedRegion` or `UIView.ReservedRegion` handling | Content can sit under the fold or the camera. `designing-for-iphone-duo.md › Reserved regions` |
-| Two panes in an `HStack`, `VStack`, or `ZStack` that a size change should rearrange | Consider `ArrangementView` or `UIArrangementViewController`, with navigation outside it (`designing-for-iphone-duo.md › Arrangement views`) |
-| A game that locks orientation and letterboxes | `designing-for-iphone-duo.md › Best practices`, "Make your game playable in every device pose" |
+| Custom overlays, floating buttons, or grids with an odd column count on the inner display, and no `ReservedRegion` or `UIView.ReservedRegion` handling | Content can sit under the fold or the camera. `designing-for-iphone-duo › Reserved regions` |
+| Two panes in an `HStack`, `VStack`, or `ZStack` that a size change should rearrange | Consider `ArrangementView` or `UIArrangementViewController`, with navigation outside it (`designing-for-iphone-duo › Arrangement views`) |
+| A game that locks orientation and letterboxes | `designing-for-iphone-duo › Best practices`, "Make your game playable in every device pose" |
 
 Recommend checking the result in Xcode's Device Hub across the outer display, the inner display,
 a partial fold, and Split View. Code review can't confirm those states on its own.

@@ -44,45 +44,45 @@ open a page straight from the table that routes you to it.
 Rules for using them:
 
 - **Read before you cite.** Open the file and quote the guideline. Do not review from memory;
-  Apple changed 15 pages in June 2026, rewrote `layout.md` in September, and updated
-  `widgets.md` and `live-activities.md` in October.
+  Apple changed 15 pages in June 2026, rewrote `layout` in September, and updated
+  `widgets` and `live-activities` in October.
 - **Load about 8 to 12 files per review**, never the whole directory: the always-load set, then
   3 to 6 more for what is on screen.
-- **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
+- **Cite file and heading**, for example `buttons › Style`. If no reference covers a point,
   say it is your judgment.
 
-**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), work from what you know of Apple's guidelines and from the files this skill does carry. Use the tables below as the map of Apple's pages: name the page and heading a point rests on, as `buttons.md › Style`, and give the guideline in your own words. Quote Apple only when you have its text in front of you, for example when the user shares a page. Apple's own platform headings are `iOS, iPadOS` and `macOS`, not the device classes above, and its sections for tvOS, visionOS, and watchOS don't apply. Say that your citations are not checked against the page text, and when a point depends on exact wording or a recent change, offer to check it against Apple's current page if the user wants that.
+**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), work from what you know of Apple's guidelines and from the files this skill does carry. Use the tables below as the map of Apple's pages: name the page and heading a point rests on, as `buttons › Style`, and give the guideline in your own words. Quote Apple only when you have its text in front of you, for example when the user shares a page. Apple's own platform headings are `iOS, iPadOS` and `macOS`, not the device classes above, and its sections for tvOS, visionOS, and watchOS don't apply. Say that your citations are not checked against the page text, and when a point depends on exact wording or a recent change, offer to check it against Apple's current page if the user wants that.
 
 ### Always load
 
-`accessibility.md`, `layout.md`, `typography.md`, `color.md`, plus `designing-for-ios.md` or
-`designing-for-macos.md` (or both) for the platform in front of you. Unless the app is SwiftUI,
+`accessibility`, `layout`, `typography`, `color`, plus `designing-for-ios` or
+`designing-for-macos` (or both) for the platform in front of you. Unless the app is SwiftUI,
 UIKit, or AppKit, also load `references/cross-platform.md` to translate Apple's terms for it.
 
 ### Load by what is on screen
 
 | The design shows | Load |
 | --- | --- |
-| Tabs, sidebar, split view, back navigation | `tab-bars.md`, `sidebars.md`, `split-views.md`, `toolbars.md` |
-| Buttons, menus, actions | `buttons.md`, `menus.md`, `context-menus.md`, `pop-up-buttons.md`, `pull-down-buttons.md` |
-| Sheets, dialogs, popovers, alerts | `modality.md`, `sheets.md`, `alerts.md`, `action-sheets.md`, `popovers.md` |
-| Forms, text entry, pickers | `entering-data.md`, `text-fields.md`, `pickers.md`, `toggles.md`, `virtual-keyboards.md` |
-| Lists, tables, collections, cards | `lists-and-tables.md`, `collections.md`, `labels.md`, `scroll-views.md` |
-| Search | `searching.md`, `search-fields.md` |
-| Glass, blur, translucent bars | `liquid-glass.md`, `materials.md` |
-| Dark appearance | `dark-mode.md` |
-| Icons, symbols, app icon | `icons.md`, `sf-symbols.md`, `app-icons.md` |
-| Motion, transitions, haptics | `motion.md`, `playing-haptics.md` |
-| Loading, progress, errors, empty states | `loading.md`, `feedback.md`, `progress-indicators.md`, `writing.md` |
-| First run, sign-in, permissions | `onboarding.md`, `launching.md`, `managing-accounts.md`, `privacy.md`, `sign-in-with-apple.md` |
-| Settings | `settings.md` |
-| Windows, menu bar, keyboard, pointer (desktop) | `windows.md`, `the-menu-bar.md`, `keyboards.md`, `pointing-devices.md`, `focus-and-selection.md` |
-| iPhone Duo: two displays, a fold, bars on the side | `designing-for-iphone-duo.md`, `split-views.md`, `toolbars.md`, `tab-bars.md` |
-| Notifications, widgets, live activities | `notifications.md`, `managing-notifications.md`, `widgets.md`, `live-activities.md` |
-| Charts | `charting-data.md`, `charts.md` |
-| Checkout, payment options, Apple Pay | `apple-pay.md`, `buttons.md` |
-| AI features | `generative-ai.md`, `machine-learning.md` |
-| Brand expression | `branding.md`, `design-principles.md` |
+| Tabs, sidebar, split view, back navigation | `tab-bars`, `sidebars`, `split-views`, `toolbars` |
+| Buttons, menus, actions | `buttons`, `menus`, `context-menus`, `pop-up-buttons`, `pull-down-buttons` |
+| Sheets, dialogs, popovers, alerts | `modality`, `sheets`, `alerts`, `action-sheets`, `popovers` |
+| Forms, text entry, pickers | `entering-data`, `text-fields`, `pickers`, `toggles`, `virtual-keyboards` |
+| Lists, tables, collections, cards | `lists-and-tables`, `collections`, `labels`, `scroll-views` |
+| Search | `searching`, `search-fields` |
+| Glass, blur, translucent bars | `liquid-glass.md`, `materials` |
+| Dark appearance | `dark-mode` |
+| Icons, symbols, app icon | `icons`, `sf-symbols`, `app-icons` |
+| Motion, transitions, haptics | `motion`, `playing-haptics` |
+| Loading, progress, errors, empty states | `loading`, `feedback`, `progress-indicators`, `writing` |
+| First run, sign-in, permissions | `onboarding`, `launching`, `managing-accounts`, `privacy`, `sign-in-with-apple` |
+| Settings | `settings` |
+| Windows, menu bar, keyboard, pointer (desktop) | `windows`, `the-menu-bar`, `keyboards`, `pointing-devices`, `focus-and-selection` |
+| iPhone Duo: two displays, a fold, bars on the side | `designing-for-iphone-duo`, `split-views`, `toolbars`, `tab-bars` |
+| Notifications, widgets, live activities | `notifications`, `managing-notifications`, `widgets`, `live-activities` |
+| Charts | `charting-data`, `charts` |
+| Checkout, payment options, Apple Pay | `apple-pay`, `buttons` |
+| AI features | `generative-ai`, `machine-learning` |
+| Brand expression | `branding`, `design-principles` |
 
 ### Every page, by Apple's section
 
@@ -91,24 +91,24 @@ Apple's page titles.
 
 | Section | Files in `references/hig/` |
 | --- | --- |
-| Getting started | `design-principles.md`, `designing-for-ios.md`, `designing-for-ipados.md`, `designing-for-macos.md`, `designing-for-games.md`, `designing-for-iphone-duo.md` |
-| Foundations | `accessibility.md`, `app-icons.md`, `branding.md`, `color.md`, `dark-mode.md`, `icons.md`, `images.md`, `inclusion.md`, `layout.md`, `materials.md`, `motion.md`, `privacy.md`, `right-to-left.md`, `sf-symbols.md`, `typography.md`, `writing.md` |
-| Patterns | `charting-data.md`, `collaboration-and-sharing.md`, `drag-and-drop.md`, `entering-data.md`, `feedback.md`, `file-management.md`, `going-full-screen.md`, `launching.md`, `live-viewing-apps.md`, `loading.md`, `managing-accounts.md`, `managing-notifications.md`, `modality.md`, `multitasking.md`, `offering-help.md`, `onboarding.md`, `playing-audio.md`, `playing-haptics.md`, `playing-video.md`, `printing.md`, `ratings-and-reviews.md`, `searching.md`, `settings.md`, `undo-and-redo.md` |
-| Components › Content | `charts.md`, `image-views.md`, `text-views.md`, `web-views.md` |
-| Components › Layout and organization | `boxes.md`, `collections.md`, `column-views.md`, `disclosure-controls.md`, `labels.md`, `lists-and-tables.md`, `outline-views.md`, `split-views.md`, `tab-views.md` |
-| Components › Menus and actions | `activity-views.md` (the share sheet), `buttons.md`, `context-menus.md`, `dock-menus.md`, `edit-menus.md`, `home-screen-quick-actions.md`, `menus.md`, `pop-up-buttons.md`, `pull-down-buttons.md`, `the-menu-bar.md`, `toolbars.md` |
-| Components › Navigation and search | `path-controls.md`, `search-fields.md`, `sidebars.md`, `tab-bars.md`, `token-fields.md` |
-| Components › Presentation | `action-sheets.md`, `alerts.md`, `page-controls.md`, `panels.md`, `popovers.md`, `scroll-views.md`, `sheets.md`, `windows.md` |
-| Components › Selection and input | `color-wells.md`, `combo-boxes.md`, `image-wells.md`, `pickers.md`, `segmented-controls.md`, `sliders.md`, `steppers.md`, `text-fields.md`, `toggles.md`, `virtual-keyboards.md` |
-| Components › Status | `gauges.md`, `progress-indicators.md`, `rating-indicators.md` |
-| Components › System experiences | `app-shortcuts.md`, `controls.md` (Control Center, Lock Screen, and Action button controls), `live-activities.md`, `notifications.md`, `snippets.md` (Siri and App Shortcut results and confirmations), `status-bars.md`, `widgets.md` |
-| Inputs | `apple-pencil-and-scribble.md`, `focus-and-selection.md`, `game-controls.md`, `gestures.md`, `gyro-and-accelerometer.md`, `keyboards.md`, `pointing-devices.md` |
-| Technologies | `airplay.md`, `app-clips.md`, `apple-in-app-purchase.md`, `apple-pay.md`, `augmented-reality.md`, `generative-ai.md`, `icloud.md`, `machine-learning.md`, `maps.md`, `nfc.md`, `sign-in-with-apple.md`, `siri.md`, `voiceover.md` |
+| Getting started | `design-principles`, `designing-for-ios`, `designing-for-ipados`, `designing-for-macos`, `designing-for-games`, `designing-for-iphone-duo` |
+| Foundations | `accessibility`, `app-icons`, `branding`, `color`, `dark-mode`, `icons`, `images`, `inclusion`, `layout`, `materials`, `motion`, `privacy`, `right-to-left`, `sf-symbols`, `typography`, `writing` |
+| Patterns | `charting-data`, `collaboration-and-sharing`, `drag-and-drop`, `entering-data`, `feedback`, `file-management`, `going-full-screen`, `launching`, `live-viewing-apps`, `loading`, `managing-accounts`, `managing-notifications`, `modality`, `multitasking`, `offering-help`, `onboarding`, `playing-audio`, `playing-haptics`, `playing-video`, `printing`, `ratings-and-reviews`, `searching`, `settings`, `undo-and-redo` |
+| Components › Content | `charts`, `image-views`, `text-views`, `web-views` |
+| Components › Layout and organization | `boxes`, `collections`, `column-views`, `disclosure-controls`, `labels`, `lists-and-tables`, `outline-views`, `split-views`, `tab-views` |
+| Components › Menus and actions | `activity-views` (the share sheet), `buttons`, `context-menus`, `dock-menus`, `edit-menus`, `home-screen-quick-actions`, `menus`, `pop-up-buttons`, `pull-down-buttons`, `the-menu-bar`, `toolbars` |
+| Components › Navigation and search | `path-controls`, `search-fields`, `sidebars`, `tab-bars`, `token-fields` |
+| Components › Presentation | `action-sheets`, `alerts`, `page-controls`, `panels`, `popovers`, `scroll-views`, `sheets`, `windows` |
+| Components › Selection and input | `color-wells`, `combo-boxes`, `image-wells`, `pickers`, `segmented-controls`, `sliders`, `steppers`, `text-fields`, `toggles`, `virtual-keyboards` |
+| Components › Status | `gauges`, `progress-indicators`, `rating-indicators` |
+| Components › System experiences | `app-shortcuts`, `controls` (Control Center, Lock Screen, and Action button controls), `live-activities`, `notifications`, `snippets` (Siri and App Shortcut results and confirmations), `status-bars`, `widgets` |
+| Inputs | `apple-pencil-and-scribble`, `focus-and-selection`, `game-controls`, `gestures`, `gyro-and-accelerometer`, `keyboards`, `pointing-devices` |
+| Technologies | `airplay`, `app-clips`, `apple-in-app-purchase`, `apple-pay`, `augmented-reality`, `generative-ai`, `icloud`, `machine-learning`, `maps`, `nfc`, `sign-in-with-apple`, `siri`, `voiceover` |
 | Curated | `liquid-glass.md` |
 
 ## Apple's design principles
 
-Apple reintroduced eight principles in June 2026 (`design-principles.md`). Use them as the first
+Apple reintroduced eight principles in June 2026 (`design-principles`). Use them as the first
 filter: a screen that breaks a principle has a bigger problem than any single guideline it breaks.
 
 | Principle | Apple's line | The question you ask |
@@ -169,7 +169,7 @@ files you actually opened.
 
 #### Lens 1: Accessibility (failures are Critical)
 
-Distilled from `accessibility.md`, `typography.md`, and `color.md`:
+Distilled from `accessibility`, `typography`, and `color`:
 
 - Text scales with the system setting and layouts survive the largest sizes with hierarchy intact.
 - Type sizes: mobile default 17 pt, minimum 11 pt; desktop default 13 pt, minimum 10 pt. Avoid
@@ -185,8 +185,8 @@ Distilled from `accessibility.md`, `typography.md`, and `color.md`:
 
 #### Lens 2: Platform conventions (failures are usually High)
 
-Mobile, distilled from `designing-for-ios.md`, `tab-bars.md`, `toolbars.md`, `sheets.md`,
-`search-fields.md`, `gestures.md`, `layout.md`, and `designing-for-iphone-duo.md`:
+Mobile, distilled from `designing-for-ios`, `tab-bars`, `toolbars`, `sheets`,
+`search-fields`, `gestures`, `layout`, and `designing-for-iphone-duo`:
 
 - Top-level navigation is a tab bar, or a tab bar that converts to a sidebar on tablet. Tabs
   navigate, they don't act. Few tabs, overflow into a More tab avoided, tabs never hidden or
@@ -201,8 +201,8 @@ Mobile, distilled from `designing-for-ios.md`, `tab-bars.md`, `toolbars.md`, `sh
 - Content respects safe areas and one-handed reach. Important controls sit mid-screen or lower.
   Swipe to go back and swipe actions on list rows work. iPhone Duo side bars follow system order.
 
-Desktop, distilled from `designing-for-macos.md`, `windows.md`, `the-menu-bar.md`, `sidebars.md`,
-`keyboards.md`, and `settings.md`:
+Desktop, distilled from `designing-for-macos`, `windows`, `the-menu-bar`, `sidebars`,
+`keyboards`, and `settings`:
 
 - Every command is reachable from the menu bar, including every toolbar item. Standard shortcuts
   are respected and custom ones are few.
@@ -219,7 +219,7 @@ Liquid Glass or any blur only on the floating functional layer, never in content
 
 #### Lens 3: Visual design and craft (findings are High or Medium)
 
-Rules, distilled from `color.md`, `typography.md`, `layout.md`, `icons.md`, `materials.md`, and `motion.md`:
+Rules, distilled from `color`, `typography`, `layout`, `icons`, `materials`, and `motion`:
 
 - One color means one thing. Colors work in light, dark, and increased contrast. Nothing is
   hard-coded to a system color value.
@@ -249,19 +249,19 @@ Then the craft lens, drawn from Apple's Craft and Delight principles and from st
   something true about the content.
 - **Is the boldness spent in one place?** One signature element, everything around it quiet.
   Apple says the same: branding defers to content, brand color is saved for primary actions and
-  status or moved into the content layer, and logos don't repeat (`branding.md`).
+  status or moved into the content layer, and logos don't repeat (`branding`).
 - **Remove one accessory.** Ask what can go without loss. If nothing can, say the design is
   already lean.
 
 The tension between "feels at home on the platform" and "couldn't be mistaken for anyone else" is
 real. Resolve it the way Apple does: familiar components carry navigation and controls, and a
-restyled one keeps familiar sizing, placement, and behavior (`branding.md`); identity lives in
+restyled one keeps familiar sizing, placement, and behavior (`branding`); identity lives in
 color, type, imagery, tone of voice, and a few defining moments.
 
 #### Lens 4: Interaction (findings are usually Medium)
 
-Distilled from `feedback.md`, `loading.md`, `modality.md`, `alerts.md`, `undo-and-redo.md`, and
-`entering-data.md`:
+Distilled from `feedback`, `loading`, `modality`, `alerts`, `undo-and-redo`, and
+`entering-data`:
 
 - Something appears immediately while loading, people can keep working, and progress is
   determinate when possible.
@@ -274,7 +274,7 @@ Distilled from `feedback.md`, `loading.md`, `modality.md`, `alerts.md`, `undo-an
 
 #### Lens 5: Content and writing (findings are usually Medium)
 
-Distilled from `writing.md`, plus the copy rules below:
+Distilled from `writing`, plus the copy rules below:
 
 - Every label says what happens: "Save changes", not "Submit". An action keeps its name through
   the whole flow: a "Publish" button produces "Published".
@@ -298,7 +298,7 @@ Name the design's thesis and the one thing it will be remembered by, or that it 
 ### Critical
 Must fix: accessibility failures, convention breaks that confuse people.
 - **What**: the problem, with numbers when you have them
-- **Why**: the principle, cited as `file.md › Heading` with a short quote
+- **Why**: the principle, cited by page and heading, as in `buttons › Style`, with a short quote
 - **Fix**: the concrete change, in the user's framework
 
 ### Improvements
@@ -335,54 +335,54 @@ and the craft lens found a point of view.
 
 Citation format:
 
-> `tab-bars.md › Best practices`: "Use a tab bar to support navigation, not to provide actions."
+> `tab-bars › Best practices`: "Use a tab bar to support navigation, not to provide actions."
 
 ## Specialized review modes
 
-- **App icon.** `app-icons.md`, `icons.md`. Layered composition, clear edges, centered content,
+- **App icon.** `app-icons`, `icons`. Layered composition, clear edges, centered content,
   filled overlapping shapes, no text unless essential, no UI replicas, dark and tinted variants
   built from the light icon.
-- **Accessibility audit.** `accessibility.md`, `voiceover.md`, `typography.md`, `color.md`,
-  `motion.md`. Walk every item in Lens 1, then screen reader order and labels, keyboard-only
+- **Accessibility audit.** `accessibility`, `voiceover`, `typography`, `color`,
+  `motion`. Walk every item in Lens 1, then screen reader order and labels, keyboard-only
   paths, Switch Control, captions, and haptic or visual doubles for audio cues.
-- **Dark mode.** `dark-mode.md`, `color.md`, `materials.md`. Semantic colors, softened whites,
+- **Dark mode.** `dark-mode`, `color`, `materials`. Semantic colors, softened whites,
   both appearances tested, icons and images checked, no app-level appearance toggle.
-- **Liquid Glass.** `liquid-glass.md`, `materials.md`, `color.md`, then the component pages in
+- **Liquid Glass.** `liquid-glass.md`, `materials`, `color`, then the component pages in
   play. Use the checklist in the curated guide, and `references/code-audit.md` when you have the
   code. Trigger on "Liquid Glass", "glassmorphism", "frosted", "blur", or any translucent bar.
-- **Apple Pay.** `apple-pay.md`, `buttons.md`, and `references/code-audit.md`. Any Apple Pay
+- **Apple Pay.** `apple-pay`, `buttons`, and `references/code-audit.md`. Any Apple Pay
   button not drawn by Apple's API, any mark not Apple's unaltered artwork, the Apple logo standing
   in for the word Apple, or a text-only Apple Pay option beside logos is Critical: App Store Review
   Guideline 4.9 rejects it. Include web checkouts the app opens.
 - **Code audit.** When given source code or a repository, follow `references/code-audit.md`:
   search, read each match, and cite `path:line` beside the guideline. It covers Apple Pay,
   Liquid Glass, and iPhone Duo in code; the lenses above still apply to the rest.
-- **Navigation structure.** `tab-bars.md`, `sidebars.md`, `split-views.md`, `toolbars.md`,
-  `searching.md`, `layout.md`. Map the hierarchy, count tabs and levels, check that every section
+- **Navigation structure.** `tab-bars`, `sidebars`, `split-views`, `toolbars`,
+  `searching`, `layout`. Map the hierarchy, count tabs and levels, check that every section
   is reachable, that the current location is always visible, and that tablet, desktop, and iPhone
   Duo widths convert sensibly.
-- **iPhone Duo.** `designing-for-iphone-duo.md`, `split-views.md`, `toolbars.md`, `tab-bars.md`.
+- **iPhone Duo.** `designing-for-iphone-duo`, `split-views`, `toolbars`, `tab-bars`.
   Walk the outer display, the inner display, a partial fold, and Split View through every rule on
   the page, starting with fixed widths where size classes belong, functions that differ between
   displays, bars pulled off the system's default placement, and essential content under a camera
   or across the fold. Apple's automatic adaptations cover standard components; custom ones,
   including bars and dialogs drawn by Flutter or in JavaScript, adapt only through the framework
   or your code. With the code in hand, run the iPhone Duo table in `references/code-audit.md`.
-- **Onboarding and permissions.** `onboarding.md`, `launching.md`, `managing-accounts.md`,
-  `privacy.md`. Launch instantly, teach through use, delay sign-in, ask for permission in context
+- **Onboarding and permissions.** `onboarding`, `launching`, `managing-accounts`,
+  `privacy`. Launch instantly, teach through use, delay sign-in, ask for permission in context
   with an honest purpose string, never advertise on launch.
-- **Forms and data entry.** `entering-data.md`, `text-fields.md`, `pickers.md`, `toggles.md`,
-  `virtual-keyboards.md`, `keyboards.md`. Right keyboard type, hints in fields, dynamic
+- **Forms and data entry.** `entering-data`, `text-fields`, `pickers`, `toggles`,
+  `virtual-keyboards`, `keyboards`. Right keyboard type, hints in fields, dynamic
   validation, sensible tab order, choices over typing.
-- **Generative AI UX.** `generative-ai.md`, `machine-learning.md`. Disclosure, expectations,
+- **Generative AI UX.** `generative-ai`, `machine-learning`. Disclosure, expectations,
   control, refine and revert, hallucination awareness, permission before irreversible actions,
   a graceful experience when the feature is off.
-- **Widgets and Live Activities.** `widgets.md`, `live-activities.md`, `notifications.md`.
+- **Widgets and Live Activities.** `widgets`, `live-activities`, `notifications`.
   Glanceable content that is not just a launcher, every rendering mode and appearance (full-color,
   accented, vibrant; light, dark, clear, tinted), a removable background for StandBy, CarPlay, and
   Apple HomeView, and every Live Activity presentation, with compact and minimal views that fit a
   28 pt circle when the Dynamic Island is limited in width, as on iPhone in landscape.
-- **Retro or heritage-inspired design.** `references/heritage.md`, `branding.md`, then the
+- **Retro or heritage-inspired design.** `references/heritage.md`, `branding`, then the
   always-load set. Trigger on "retro Mac", "classic Mac OS", "System 7", "Platinum", "Aqua",
   "skeuomorphic", "NeXTSTEP", or "old iOS look". The era is the brand layer; navigation,
   controls, and the accessibility floor stay current. Flag any superseded pattern from the
