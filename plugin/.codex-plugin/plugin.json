@@ -31,7 +31,7 @@
     "developerName": "lifefarmer",
     "websiteURL": "https://github.com/dickwu/apple-design-skill",
     "supportURL": "https://github.com/dickwu/apple-design-skill/issues",
-    "logo": "./.codex-plugin/assets/logo.jpg",
+    "logo": "./.claude-plugin/icon.png",
     "defaultPrompt": [
       "Review this screen against Apple's Human Interface Guidelines.",
       "Audit this app for accessibility issues using Apple's HIG.",

@@ -355,6 +355,15 @@ test("the display names name the plugin's author as its maker", async () => {
   );
 });
 
+test('the only image in the plugin is the listing icon, which Codex shows too', async () => {
+  const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
+  const manifest = async (rel) => JSON.parse(await readFile(path.join(pluginDir, rel), 'utf8'));
+  const icon = path.posix.normalize((await manifest('.claude-plugin/plugin.json')).icon);
+  const media = (await listFiles(pluginDir)).filter((rel) => /\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|eot)$/i.test(rel));
+  assert.deepEqual(media, [icon], "the directory's scan can't check images or fonts, and flags any the plugin doesn't need");
+  assert.equal(path.posix.normalize((await manifest('.codex-plugin/plugin.json')).interface.logo), icon, 'Codex shows the same icon');
+});
+
 /** A command line of a shell or an interpreter, which the plugin directory reads for the files it names. */
 const COMMAND = /^(?:\$ )?(?:node|npx|python3?|bash|sh|zsh|deno|bun|ruby|perl)\s/;
 
