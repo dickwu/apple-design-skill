@@ -315,7 +315,7 @@ Name the design's thesis and the one thing it will be remembered by, or that it 
 ### Critical
 Must fix: accessibility failures, convention breaks that confuse people.
 - **What**: the problem, with numbers when you have them
-- **Why**: the principle, cited as `file.md › Heading` with a short quote
+- **Why**: the principle, cited by page and heading, as in `buttons.md › Style`, with a short quote
 - **Fix**: the concrete change, in the user's framework
 
 ### Improvements

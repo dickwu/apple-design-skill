@@ -168,6 +168,15 @@ test('sync refuses a file whose wrapped name another file already has', () =>
     await assert.rejects(syncMirror(root), /assets\/apple-style\.css\.md/);
   }));
 
+test('the copy names a page it leaves out without the file extension', () =>
+  withRepo(async (root) => {
+    const skill = 'Cite `buttons.md › Style`. Load `hig/buttons.md` or `references/hig/buttons.md`, `references/tokens.md`, and `liquid-glass.md`.\n';
+    await writeFile(path.join(root, 'SKILL.md'), skill);
+    await syncMirror(root);
+    const copy = await readFile(path.join(root, SKILL_DIR, 'SKILL.md'), 'utf8');
+    assert.equal(copy, 'Cite `buttons › Style`. Load `buttons` or `buttons`, `references/tokens.md`, and `liquid-glass.md`.\n');
+  }));
+
 test('a link to a page the copy leaves out becomes its text', () =>
   withRepo(async (root) => {
     const guide = '# Liquid Glass\n\n> Curated guide\n\nSee [Buttons](buttons.md#style) and [Tokens](../tokens.md).\n';
@@ -431,6 +440,15 @@ test('no text in the plugin holds what the plugin directory takes out', async ()
   assert.deepEqual(found, [], 'web addresses can stay only in the README and in the link fields of plugin.json');
 });
 
+test('the plugin names no Markdown file that it leaves out', async () => {
+  const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
+  const files = await listFiles(pluginDir);
+  const shipped = new Set(files.map((rel) => path.posix.basename(rel)));
+  const texts = await Promise.all(files.filter((rel) => /\.md$/i.test(rel)).map((rel) => readFile(path.join(pluginDir, rel), 'utf8')));
+  const named = new Set(texts.flatMap((text) => text.match(/[\w<>-]+(?:\.[\w-]+)*\.md\b/g) ?? []));
+  assert.deepEqual([...named].filter((name) => !shipped.has(name)).sort(), [], 'the directory reads a name such as buttons.md as a web address');
+});
+
 test("every link in the plugin's Markdown leads to a file the plugin ships", async () => {
   const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
   const files = await listFiles(pluginDir);
@@ -473,6 +491,6 @@ test('check-refs passes on the committed plugin folder and names what the copy l
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /AGENTS\.md/);
   assert.match(result.stdout, /evals\/README\.md/);
-  assert.match(result.stdout, /buttons\.md \(citação para o HIG, não incluído\)/);
+  assert.doesNotMatch(result.stdout, /não incluído/, 'the copy cites no page as a file');
   assert.doesNotMatch(result.stdout, /scripts\//, 'the copy names no script');
 });

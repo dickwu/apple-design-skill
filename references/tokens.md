@@ -6,12 +6,12 @@ Every value this skill gives you, with where it comes from. Check this file befo
 
 | Class | Meaning | What to do |
 | --- | --- | --- |
-| **Apple text** | Stated in a page under `references/hig/`. Cite it as `file.md › Heading`. | Treat it as the rule. |
+| **Apple text** | Stated in a page under `references/hig/`. Cite it by page and heading, as in `buttons.md › Style`. | Treat it as the rule. |
 | **Computed** | Calculated from the values in this file with the steps in `web-build.md › Verify`. | Recompute after any change. |
 | **Skill suggestion** | Chosen by this skill. Apple gives no number. | Label it as a suggestion when you use it. |
 | **Not verifiable here** | Apple publishes the value as an image, or outside the pages in this repository. | Check Apple Design Resources before you ship. |
 
-Checked on 2026-12-04 against the HIG pages generated on 2026-10-28 (see `references/hig-lookup.md`).
+Checked on 2026-12-04 against the HIG pages generated on 2026-10-28.
 
 ## Type scale (iOS and iPadOS, default size)
 

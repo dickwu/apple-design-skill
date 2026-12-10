@@ -79,16 +79,19 @@ async function walk(base, rel) {
   return { files: parts.flatMap((p) => p.files), links: parts.flatMap((p) => p.links) };
 }
 
-/** The root files the copy is made from, relative to the root. Throws on a missing path or a symlink. */
+/** The root files the copy is made from, relative to the root, and the names of Apple's pages it leaves out. Throws on a missing path or a symlink. */
 async function sourceFiles(root) {
   const parts = await Promise.all(MIRRORED.map((rel) => walk(root, rel)));
   const absent = MIRRORED.filter((_, i) => parts[i].files.length + parts[i].links.length === 0);
   if (absent.length) throw new Error(`Missing from the repository root: ${absent.join(', ')}`);
   const links = parts.flatMap((p) => p.links);
   if (links.length) throw new Error(`The plugin cannot ship symlinks; replace these with files: ${links.join(', ')}`);
-  const files = parts.flatMap((p) => p.files);
-  const appleText = await Promise.all(files.map((rel) => isAppleText(root, rel)));
-  return files.filter((_, i) => !appleText[i]).sort();
+  const all = parts.flatMap((p) => p.files);
+  const appleText = await Promise.all(all.map((rel) => isAppleText(root, rel)));
+  return {
+    files: all.filter((_, i) => !appleText[i]).sort(),
+    pages: all.filter((rel, i) => appleText[i] && rel.startsWith('references/hig/')).map((rel) => path.posix.basename(rel, '.md')),
+  };
 }
 
 /** The text of a file the copy ships, other than an image. Throws unless it is UTF-8 without NUL bytes, as the directory requires. */
@@ -155,9 +158,19 @@ function unlinkLeftOut(rel, text, shipped) {
   });
 }
 
+/**
+ * In the copy a page it leaves out is Apple's page, not a file, so buttons.md becomes buttons, with or without the
+ * folder before it. The plugin directory reads a name that ends in .md as a web address.
+ */
+function namePages(text, pages) {
+  if (pages.length === 0) return text;
+  const named = new RegExp(`(?<![\\w./-])(?:(?:references/)?hig/)?(${pages.map(escapeRegExp).join('|')})\\.md(?![\\w-]|\\.[\\w-])`, 'g');
+  return text.replace(named, (_, page) => page);
+}
+
 /** The copy as a map from paths relative to SKILL_DIR to their contents. */
 async function plannedCopy(root) {
-  const files = await sourceFiles(root);
+  const { files, pages } = await sourceFiles(root);
   const wrapped = files.filter((rel) => !ACCEPTED.test(rel));
   const taken = wrapped.map((rel) => `${rel}.md`).filter((rel) => files.includes(rel));
   if (taken.length) throw new Error(`The plugin cannot wrap code under a name a root file already has: ${taken.join(', ')}`);
@@ -168,7 +181,12 @@ async function plannedCopy(root) {
       if (IMAGE.test(rel)) return [rel, bytes];
       const text = utf8Text(rel, bytes); // throws unless it is UTF-8 without NUL bytes
       if (wrapped.includes(rel)) return [`${rel}.md`, Buffer.from(wrapAsMarkdown(rel, text))];
-      if (MARKDOWN.test(rel)) return [rel, Buffer.from(unlinkLeftOut(rel, nameWrapped(stripRepositoryOnly(rel, text), wrapped), shipped))];
+      if (MARKDOWN.test(rel)) {
+        const kept = stripRepositoryOnly(rel, text);
+        const renamed = nameWrapped(kept, wrapped);
+        const unlinked = unlinkLeftOut(rel, renamed, shipped);
+        return [rel, Buffer.from(namePages(unlinked, pages))];
+      }
       return [rel, bytes];
     }),
   );
