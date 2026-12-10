@@ -449,6 +449,28 @@ test('the plugin names no Markdown file that it leaves out', async () => {
   assert.deepEqual([...named].filter((name) => !shipped.has(name)).sort(), [], 'the directory reads a name such as buttons.md as a web address');
 });
 
+/** Markdown without its code: fenced blocks, and code spans, which can run on to the next line of a paragraph. */
+function withoutCode(markdown) {
+  return markdown
+    .replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, '')
+    .split(/\n[ \t]*\n/)
+    .map((paragraph) => paragraph.replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, ''))
+    .join('\n\n');
+}
+
+test("outside code formatting, a dotted name in the plugin's Markdown is the name of one of its files", async () => {
+  const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
+  const files = await listFiles(pluginDir);
+  const own = new Set(files.map((rel) => path.posix.basename(rel)).flatMap((name) => [name, name.replace(/\.md$/i, '')]));
+  const found = [];
+  for (const rel of files.filter((f) => /\.md$/i.test(f))) {
+    const text = withoutCode(await readFile(path.join(pluginDir, rel), 'utf8'));
+    const dotted = text.match(/(?<![\w./-])[A-Za-z0-9][\w-]*(?:\.[A-Za-z][\w-]*)*\.[A-Za-z][\w-]+/g) ?? [];
+    found.push(...dotted.filter((name) => !own.has(name)).map((name) => `${rel}: ${name}`));
+  }
+  assert.deepEqual(found, [], 'the directory flags code that looks like a web address, such as window.top');
+});
+
 test("every link in the plugin's Markdown leads to a file the plugin ships", async () => {
   const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
   const files = await listFiles(pluginDir);
