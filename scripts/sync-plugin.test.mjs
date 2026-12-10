@@ -293,17 +293,19 @@ test('the committed plugin folder matches the repository root', async () => {
   assert.deepEqual(await diffMirror(repoRoot), clean, 'run node scripts/sync-plugin.mjs');
 });
 
-/** What the plugin directory accepts from a publisher that is not a Verified organization. */
-const ACCEPTED = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
-const IMAGE = /\.(png|jpe?g|gif|webp|ico)$/i;
+/**
+ * What the plugin directory takes from a publisher that is not a Verified organization, and can check. Its validation
+ * also takes PNG, JPEG, GIF, WebP, and ICO images, but its automated review can't check those or fonts, and refuses a
+ * version that has one. So the plugin's one picture is an SVG.
+ */
+const ACCEPTED = /\.(md|txt|json|ya?ml|svg)$/i;
 
 test('the committed plugin holds only file types the plugin directory accepts', async () => {
   const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
   const files = (await listFiles(pluginDir)).filter((rel) => path.posix.basename(rel) !== '.DS_Store');
-  assert.deepEqual(files.filter((rel) => !ACCEPTED.test(rel)), [], 'only Markdown, text, JSON, YAML, and images');
-  const texts = files.filter((rel) => !IMAGE.test(rel));
-  const contents = await Promise.all(texts.map((rel) => readFile(path.join(pluginDir, rel))));
-  assert.deepEqual(texts.filter((_, i) => contents[i].subarray(0, 2).toString() === '#!'), [], 'no file starts with #!');
+  assert.deepEqual(files.filter((rel) => !ACCEPTED.test(rel)), [], 'only Markdown, text, JSON, YAML, and SVG: no bitmap image or font');
+  const contents = await Promise.all(files.map((rel) => readFile(path.join(pluginDir, rel))));
+  assert.deepEqual(files.filter((_, i) => contents[i].subarray(0, 2).toString() === '#!'), [], 'no file starts with #!');
   const utf8 = new TextDecoder('utf-8', { fatal: true });
   const isText = (bytes) => {
     try {
@@ -312,9 +314,9 @@ test('the committed plugin holds only file types the plugin directory accepts', 
       return false;
     }
   };
-  assert.deepEqual(texts.filter((_, i) => !isText(contents[i])), [], 'every text file is UTF-8 without NUL bytes');
+  assert.deepEqual(files.filter((_, i) => !isText(contents[i])), [], 'every file is UTF-8 text without NUL bytes');
   const bytes = contents.reduce((sum, b) => sum + b.length, 0);
-  assert.ok(bytes <= 500 * 1024, `${bytes} bytes besides images; the directory allows 500 KiB`);
+  assert.ok(bytes <= 500 * 1024, `${bytes} bytes; the directory allows 500 KiB`);
 });
 
 /**
@@ -355,13 +357,28 @@ test("the display names name the plugin's author as its maker", async () => {
   );
 });
 
-test('the only image in the plugin is the listing icon, which Codex shows too', async () => {
+/** The elements of an SVG that only draws: shapes, text, gradients, and filters. The plugin directory takes no other SVG. */
+const SVG_DRAWS = /^(?:svg|defs|g|rect|circle|ellipse|line|polyline|polygon|path|text|tspan|linearGradient|radialGradient|stop|filter|fe(?!Image)[A-Z]\w*)$/;
+
+test("the plugin's one picture is its icon, an SVG, which is Codex's logo too", async () => {
   const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
   const manifest = async (rel) => JSON.parse(await readFile(path.join(pluginDir, rel), 'utf8'));
   const icon = path.posix.normalize((await manifest('.claude-plugin/plugin.json')).icon);
-  const media = (await listFiles(pluginDir)).filter((rel) => /\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|eot)$/i.test(rel));
-  assert.deepEqual(media, [icon], "the directory's scan can't check images or fonts, and flags any the plugin doesn't need");
+  const svgs = (await listFiles(pluginDir)).filter((rel) => /\.svg$/i.test(rel));
+  assert.deepEqual(svgs, [icon], "the directory's automated review can't check a bitmap image, so the icon is an SVG");
   assert.equal(path.posix.normalize((await manifest('.codex-plugin/plugin.json')).interface.logo), icon, 'Codex shows the same icon');
+});
+
+test('the icon only draws, which is all the plugin directory takes in an SVG', async () => {
+  const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
+  const { icon } = JSON.parse(await readFile(path.join(pluginDir, '.claude-plugin/plugin.json'), 'utf8'));
+  assert.match(icon, /\.svg$/i, 'the icon is an SVG');
+  const svg = await readFile(path.join(pluginDir, icon), 'utf8');
+  const elements = [...new Set([...svg.matchAll(/<([A-Za-z][\w:.-]*)/g)].map((m) => m[1]))];
+  assert.deepEqual(elements.filter((name) => !SVG_DRAWS.test(name)), [], 'only shapes, text, gradients, and filters');
+  assert.doesNotMatch(svg, /<[!?]/, 'no document type, comment, or processing instruction');
+  assert.doesNotMatch(svg, /\s(?:on\w+|(?:xlink:)?href)\s*=|data:|url\((?!#)/i, 'no script, link, or embedded image');
+  assert.ok(Buffer.byteLength(svg) <= 256 * 1024, 'the directory takes an SVG of at most 256 KiB');
 });
 
 /** A command line of a shell or an interpreter, which the plugin directory reads for the files it names. */
