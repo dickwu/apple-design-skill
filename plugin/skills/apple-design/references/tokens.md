@@ -7,7 +7,7 @@ Every value this skill gives you, with where it comes from. Check this file befo
 | Class | Meaning | What to do |
 | --- | --- | --- |
 | **Apple text** | Stated in a page under `references/hig/`. Cite it as `file.md › Heading`. | Treat it as the rule. |
-| **Computed** | Calculated from the values in this file, by `scripts/contrast.mjs` in a repository install or with the steps in `web-build.md › Verify`. | Recompute after any change. |
+| **Computed** | Calculated from the values in this file with the steps in `web-build.md › Verify`. | Recompute after any change. |
 | **Skill suggestion** | Chosen by this skill. Apple gives no number. | Label it as a suggestion when you use it. |
 | **Not verifiable here** | Apple publishes the value as an image, or outside the pages in this repository. | Check Apple Design Resources before you ship. |
 
@@ -71,7 +71,7 @@ The palette in `assets/apple-style.css.md` uses the semantic names above with va
 
 ## Tokens in `assets/apple-style.css.md`
 
-The table is generated from the stylesheet and matches it value for value; in a repository install, `scripts/contrast.mjs --tokens` fails if they differ.
+The table is generated from the stylesheet and matches it value for value.
 
 | Token | Claro | Escuro | Source class | Checked | Note |
 | --- | --- | --- | --- | --- | --- |
