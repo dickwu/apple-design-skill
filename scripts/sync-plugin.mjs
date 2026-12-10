@@ -8,7 +8,7 @@
  * ships as Markdown that holds its code in a fenced block (assets/apple-style.css.md), and the
  * Markdown in the copy names that file. The copy leaves out the scripts, text marked repository-only
  * (see REPOSITORY_ONLY), and Apple's text (the generated guideline pages and references/hig-lookup.md),
- * which the skill reads from developer.apple.com when it needs a page. The directory also refuses
+ * which the plugin does without: a link to a page the copy leaves out becomes its text. The directory also refuses
  * symlinks, and Codex drops them when it installs a plugin, so the copy holds real files. The
  * repository root stays the source of truth.
  *
@@ -143,19 +143,32 @@ function stripRepositoryOnly(rel, text) {
   return out;
 }
 
+/** Inline Markdown links, as [text](target). */
+const LINK = /\[([^\]\n]*)\]\(([^)\s]+)\)/g;
+
+/** A link to a file the copy leaves out, such as one of Apple's pages, becomes its text: the copy has nothing to open there. */
+function unlinkLeftOut(rel, text, shipped) {
+  return text.replace(LINK, (link, label, target) => {
+    if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target)) return link;
+    const file = path.posix.join(path.posix.dirname(rel), target.split('#')[0]);
+    return shipped.has(file) ? link : label;
+  });
+}
+
 /** The copy as a map from paths relative to SKILL_DIR to their contents. */
 async function plannedCopy(root) {
   const files = await sourceFiles(root);
   const wrapped = files.filter((rel) => !ACCEPTED.test(rel));
   const taken = wrapped.map((rel) => `${rel}.md`).filter((rel) => files.includes(rel));
   if (taken.length) throw new Error(`The plugin cannot wrap code under a name a root file already has: ${taken.join(', ')}`);
+  const shipped = new Set(files.map((rel) => (wrapped.includes(rel) ? `${rel}.md` : rel)));
   const entries = await Promise.all(
     files.map(async (rel) => {
       const bytes = await readFile(path.join(root, rel));
       if (IMAGE.test(rel)) return [rel, bytes];
       const text = utf8Text(rel, bytes); // throws unless it is UTF-8 without NUL bytes
       if (wrapped.includes(rel)) return [`${rel}.md`, Buffer.from(wrapAsMarkdown(rel, text))];
-      if (MARKDOWN.test(rel)) return [rel, Buffer.from(nameWrapped(stripRepositoryOnly(rel, text), wrapped))];
+      if (MARKDOWN.test(rel)) return [rel, Buffer.from(unlinkLeftOut(rel, nameWrapped(stripRepositoryOnly(rel, text), wrapped), shipped))];
       return [rel, bytes];
     }),
   );

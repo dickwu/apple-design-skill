@@ -33,9 +33,10 @@ npx skills update apple-design                            # pull the latest vers
 
 Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
 Add the marketplace, then install `apple-design@apple-design-skill`. The plugin holds only
-Markdown, JSON, and images: no scripts, and none of Apple's guideline text, which a review reads
-from developer.apple.com page by page (see "What it runs, sends, and fetches"). Install with the
-skills CLI or by hand to keep every page and the scripts on disk.
+Markdown, JSON, and an SVG icon: no scripts, and none of Apple's guideline text. It reviews from
+the curated references and from what the model knows of the guidelines, so it names Apple's pages
+and paraphrases them instead of quoting (see "What it runs, sends, and fetches"). Install with the
+skills CLI or by hand to keep every page and the scripts on disk, and to get Apple's own wording.
 
 ```bash
 # Codex
@@ -215,10 +216,10 @@ The skill is Markdown that your agent reads, `SKILL.md` and the files under `ref
 stylesheet and an example page under `assets/` for building web screens. It adds no hooks,
 commands, or MCP servers, collects nothing, and sends none of your data anywhere.
 
-The plugin ships no code to run. It holds only Markdown, JSON, and images, with the stylesheet and
-the example page as Markdown code samples, and it leaves out Apple's guideline pages. Its only
-network use: during a review, your agent reads each page it needs from developer.apple.com, one GET
-request per page, at `https://developer.apple.com/tutorials/data/design/human-interface-guidelines/<page>.json`.
+The plugin ships no code to run. It holds only Markdown, JSON, and an SVG icon, with the stylesheet
+and the example page as Markdown code samples, and it leaves out Apple's guideline pages. It makes
+no network requests: a review works from the curated references and from what the model knows of
+the guidelines, naming Apple's pages and paraphrasing them instead of quoting.
 In build mode, an agent that can run code may write a short contrast calculation of its own.
 
 An install with the skills CLI or by hand has every page on disk, plus three Node scripts. They
