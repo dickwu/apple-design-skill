@@ -280,10 +280,13 @@ async function main() {
   process.exitCode = failures ? 1 : 0;
 }
 
-/** True when node runs this file directly, false when another module imports it. */
+/**
+ * True when node runs this file directly, false when another module imports it. Both paths are
+ * resolved, because node resolves symlinks in the path it runs unless --preserve-symlinks-main is set.
+ */
 function isMain() {
   try {
-    return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
   } catch {
     return false;
   }

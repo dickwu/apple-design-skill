@@ -90,14 +90,17 @@ test('references/tokens.md bate com assets/apple-style.css', async () => {
   assert.deepEqual(problems, []);
 });
 
-test('roda pela linha de comando também quando chamado por um link simbólico', async () => {
+test('roda pela linha de comando também quando chamado por um link simbólico, com ou sem --preserve-symlinks-main', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'contrast-'));
   try {
     const link = path.join(dir, 'contrast.mjs');
     await symlink(path.join(here, 'contrast.mjs'), link);
-    const result = spawnSync(process.execPath, [link, '--fg', '#999999', '--bg', '#ffffff'], { encoding: 'utf8' });
-    assert.equal(result.status, 1, `stdout: ${result.stdout}\nstderr: ${result.stderr}`);
-    assert.match(result.stdout, /2\.85:1/);
+    for (const flags of [[], ['--preserve-symlinks-main']]) {
+      const result = spawnSync(process.execPath, [...flags, link, '--fg', '#999999', '--bg', '#ffffff'], { encoding: 'utf8' });
+      const how = flags.join(' ') || 'sem opções';
+      assert.equal(result.status, 1, `${how}\nstdout: ${result.stdout}\nstderr: ${result.stderr}`);
+      assert.match(result.stdout, /2\.85:1/, how);
+    }
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
