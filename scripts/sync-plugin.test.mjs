@@ -298,6 +298,24 @@ test('the command line exits 1 on differences or a bad argument, and 0 once sync
     assert.equal(run('--check').status, 0);
   }));
 
+test('the command line also runs through a symlinked folder, with or without --preserve-symlinks-main', () =>
+  withRepo(async (root) => {
+    await copyFile(syncScript, path.join(root, 'scripts/sync-plugin.mjs'));
+    const outside = await mkdtemp(path.join(tmpdir(), 'sync-plugin-link-'));
+    try {
+      const linked = path.join(outside, 'repo');
+      await symlink(root, linked);
+      for (const flags of [[], ['--preserve-symlinks-main']]) {
+        const run = spawnSync(process.execPath, [...flags, path.join(linked, 'scripts/sync-plugin.mjs'), '--check'], { encoding: 'utf8' });
+        const how = flags.join(' ') || 'no option';
+        assert.equal(run.status, 1, `${how}: a missing copy is a difference\n${run.stdout}${run.stderr}`);
+        assert.match(run.stdout, /is out of date/, how);
+      }
+    } finally {
+      await rm(outside, { recursive: true, force: true });
+    }
+  }));
+
 test('importing the module from standard input neither runs nor crashes it', () => {
   const run = spawnSync(process.execPath, ['--input-type=module', '-'], {
     input: `await import(${JSON.stringify(pathToFileURL(syncScript).href)});`,
