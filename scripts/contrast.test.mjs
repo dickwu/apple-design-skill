@@ -82,6 +82,17 @@ test('a folha do skill passa em todos os pares de texto, claro e escuro', async 
   }
 });
 
+test('sem --red-fill, como nas folhas feitas da versão anterior, o botão destrutivo é conferido com --red', async () => {
+  const css = await readFile(path.join(root, 'assets/apple-style.css'), 'utf8');
+  const v = themeVars(css.replace(/^\s*--red-fill:.*\n/gm, ''));
+  for (const [mode, vars] of [['claro', v.light], ['escuro', v.dark]]) {
+    assert.equal(vars['--red-fill'], undefined);
+    const pair = textPairs(vars).find((p) => p.name === 'branco / botão destrutivo');
+    assert.ok(pair, `${mode}: par não verificado`);
+    assert.deepEqual(pair.bg, composite(parseColor(vars['--red'])), mode);
+  }
+});
+
 test('references/tokens.md bate com assets/apple-style.css', async () => {
   const css = await readFile(path.join(root, 'assets/apple-style.css'), 'utf8');
   const md = await readFile(path.join(root, 'references/tokens.md'), 'utf8');
