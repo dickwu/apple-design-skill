@@ -42,7 +42,7 @@ in Markdown only, without Apple's text or the scripts.
 | `references/hig/*.md` | 123 generated pages in Apple's wording | No, re-run the script |
 | `references/hig/liquid-glass.md` | Curated Liquid Glass guide; the script never touches it | Yes |
 | `references/cross-platform.md` | Apple's vocabulary and conventions for Flutter, React Native, Tauri, and Electron | Yes |
-| `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo), with citations and replacements | Yes |
+| `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo, touch on a Mac), with citations and replacements | Yes |
 | `references/heritage.md` | Classic principles from Apple's archived 1980 to 2014 guidelines, summarized in our own words, mapped to today's | Yes |
 | `scripts/pull-hig.mjs`, `scripts/pull-hig.test.mjs` | Pull script, Node 18 or newer, no dependencies, and its tests, which need no network | Yes |
 | `references/tokens.md` | Every value with its source class and check date. The generated table must match the stylesheet | Yes, then run the checks |
