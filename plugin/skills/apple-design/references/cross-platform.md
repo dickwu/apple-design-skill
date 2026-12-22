@@ -42,8 +42,6 @@ Desktop (Tauri, Electron):
 - A native menu bar with every command, standard shortcuts, standard window controls, resizable
   and multi-window layouts, right-click context menus, hover and pointer feedback, and settings
   under the app menu.
-- Nothing essential behind hover alone. On a Mac with a touch display there is no hover, so offer the
-  same action on a tap or in a context menu (`pointing-devices › Touch support for hidden controls`).
 - Prefer the platform's real materials and window chrome over a web imitation.
 
 ## Tokens per framework

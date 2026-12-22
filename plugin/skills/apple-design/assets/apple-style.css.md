@@ -36,7 +36,7 @@ The skill's `apple-style.css`. Copy from the code block into the page you build.
   --segment-selected: #ffffff;
   --segment-track: rgba(118, 118, 128, 0.12);
 
-  /* Cores de sistema */
+  /* Cores de sistema (azul, vermelho e laranja com os valores da Apple de antes de junho de 2025) */
   --accent: #007aff;
   --accent-fill: #0071ec;   /* fundo de botão prominente com texto branco (>= 4,5:1) */
   --accent-text: #0062ce;   /* texto azul sobre claro e tinted (>= 4,5:1) */
