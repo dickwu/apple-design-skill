@@ -74,15 +74,12 @@ Derived from the rules above. Cite the linked page when you flag an issue.
 
 Apple ships the material inside its system frameworks. Other stacks can only approximate it. Apple publishes one number, the 35% dimming layer; every other value below is a practical starting point, not a specification.
 
-```text
-┌──────────────────────────────────────────┐
-│ Functional layer                          │  glass: backdrop blur, mild saturation boost,
-│ tab bar · toolbar · sidebar · sheet       │  translucent fill, hairline highlight, edge fade
-├──────────────────────────────────────────┤
-│ Content layer                             │  opaque surfaces or standard materials,
-│ text · images · lists · media             │  vibrant text colors, no glass
-└──────────────────────────────────────────┘
-```
+Draw two layers:
+
+| Layer | What it holds | How to draw it |
+| --- | --- | --- |
+| Functional, on top | Tab bar, toolbar, sidebar, sheet | Glass: backdrop blur, mild saturation boost, translucent fill, hairline highlight, edge fade |
+| Content, beneath | Text, images, lists, media | Opaque surfaces or standard materials, vibrant text colors, no glass |
 
 Properties to replicate:
 
