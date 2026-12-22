@@ -36,18 +36,18 @@ open a page straight from the table that routes you to it.
 | `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
 | `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, code that blocks iPhone Duo adaptation, and mouse handling that limits touch on a Mac, each with its citation and replacement |
 | `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
-| `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the tokens in the stylesheet |
-| `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
+| `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the color, spacing, and radius tokens for web pages |
+| `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, the size and color of each component, checks, and delivery |
 | `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
-| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens and components for light and dark mode, and a self-contained example screen |
 
 <!-- repository-only -->
-The repository also holds Apple's pages and the tools that maintain and check them:
+The repository also holds Apple's pages, a ready-made stylesheet, and the tools that maintain and check them:
 
 | Path | What it is |
 | --- | --- |
 | `references/hig/<page>.md` | One file per HIG page in Apple's own wording and headings. Platform headings are relabeled by device class for skimming: `Phone (iOS)`, `Tablet (iPadOS)`, `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations such as `Tablet and desktop (iPadOS, macOS)`. Sections that apply only to tvOS, visionOS, or watchOS are omitted; sentences that mention them stay |
 | `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
+| `assets/apple-style.css`, `assets/exemplo.html` | The web tokens and components as a stylesheet for light and dark mode, and a self-contained example screen |
 | `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies |
 | `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading |
 | `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
@@ -308,32 +308,21 @@ Distilled from `writing.md`, plus the copy rules below:
 
 ### Step 4: Write the report
 
-```text
-## Design review: <name>
+Open with a second-level heading: "Design review", then the name of the app or screen. Under it, give
+each of these sections a third-level heading, in this order:
 
-### Summary
-Two or three sentences. Overall rating: Excellent / Good / Needs work / Critical issues.
-Name the design's thesis and the one thing it will be remembered by, or that it lacks one.
-
-### Critical
-Must fix: accessibility failures, convention breaks that confuse people.
-- **What**: the problem, with numbers when you have them
-- **Why**: the principle, cited by page and heading, as in `buttons.md › Style`, with a short quote
-- **Fix**: the concrete change, in the user's framework
-
-### Improvements
-Should fix. Same format, each finding tagged High, Medium, or Low.
-
-### Craft notes
-Point of view, typography, signature element, restraint. Same format with tags, or a short
-paragraph when the design is strong.
-
-### What works
-Patterns to keep. Be specific so they survive the next iteration.
-
-### Platform notes
-Anything specific to mobile versus desktop, to iPhone Duo, or to the framework.
-```
+1. **Summary.** Two or three sentences. Overall rating: Excellent, Good, Needs work, or Critical
+   issues. Name the design's thesis and the one thing it will be remembered by, or that it lacks one.
+2. **Critical.** Must fix: accessibility failures, convention breaks that confuse people. Each finding
+   has three bullets:
+   - **What**: the problem, with numbers when you have them
+   - **Why**: the principle, cited by page and heading, as in `buttons.md › Style`, with a short quote
+   - **Fix**: the concrete change, in the user's framework
+3. **Improvements.** Should fix. Same format, each finding tagged High, Medium, or Low.
+4. **Craft notes.** Point of view, typography, signature element, restraint. Same format with tags, or
+   a short paragraph when the design is strong.
+5. **What works.** Patterns to keep. Be specific so they survive the next iteration.
+6. **Platform notes.** Anything specific to mobile versus desktop, to iPhone Duo, or to the framework.
 
 Include only the sections that have content; Summary always appears. A design with no Critical
 or High findings gets a short review: Summary, What works, and a few Improvements at most.
