@@ -160,7 +160,7 @@ export function textPairs(vars) {
   const white = { r: 255, g: 255, b: 255, a: 1 };
   const fillOnCell = composite(fill2, bgCell);
   const fillOnGrouped = composite(fill2, bgGrouped);
-  return [
+  const pairs = [
     { name: 'texto primário / fundo agrupado', fg: composite(label, bgGrouped), bg: bgGrouped },
     { name: 'texto secundário / célula', fg: composite(label2, bgCell), bg: bgCell },
     { name: 'texto secundário / fundo agrupado', fg: composite(label2, bgGrouped), bg: bgGrouped },
@@ -169,6 +169,11 @@ export function textPairs(vars) {
     { name: 'texto azul / botão tinted', fg: composite(accentText, fillOnCell), bg: fillOnCell },
     { name: 'texto azul / célula', fg: composite(accentText, bgCell), bg: bgCell },
   ];
+  // Optional: a stylesheet adapted from an earlier copy of this one doesn't define --red-fill.
+  if (vars['--red-fill']) {
+    pairs.push({ name: 'branco / botão destrutivo', fg: white, bg: composite(need(vars, '--red-fill'), white) });
+  }
+  return pairs;
 }
 
 /** Compares the token table in a Markdown file with the stylesheet. Returns mismatch strings. */
