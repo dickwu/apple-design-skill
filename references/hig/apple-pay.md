@@ -179,22 +179,22 @@ Use the buttons below to initiate payment. In some contexts, the system automati
 
 | Payment button type | Example usage |
 | --- | --- |
-| *image: button buy with* | An area in an app or website where people can make a purchase, such as a product detail page or shopping cart page. |
-| *image: button pay with* | An app or website that lets people pay bills or invoices, such as those for a utility — like cable or electricity — or a service like plumbing or car repair. |
-| *image: button check out with* | An app or website offering a shopping cart or purchase experience that includes other payment buttons that start with the text *Check Out*. |
-| *image: button continue with* | An app or website offering a shopping cart or purchase experience that includes other payment buttons that start with the text *Continue*. |
-| *image: button book with* | An app or website that helps people book flights, trips, or other experiences. |
-| *image: button donate with* | An app or website for an [approved nonprofit](https://developer.apple.com/support/apple-pay-nonprofits/) that lets people make donations. |
-| *image: button subscribe with* | An app or website that lets people purchase a subscription, such as a gym membership or a meal-kit delivery service. |
-| *image: button reload with* | An app or website that uses the term *Reload* to help people add money to a card, account, or payment system associated with a service, such as transit or a prepaid phone plan. |
-| *image: button add money with* | An app or website that uses the term *Add Money* to help people add money to a card, account, or payment system associated with a service, such as transit or a prepaid phone plan. |
-| *image: button top up with* | An app or website that uses the term *Top Up* to help people add money to a card, account, or payment system associated with a service, such as transit or a prepaid phone plan. |
-| *image: button order with* | An app or website that lets people place orders for items like meals or flowers. |
-| *image: button rent with* | An app or website that lets people rent items like cars or scooters. |
-| *image: button support with* | An app or website that uses the term *Support* to help people give money to projects, causes, organizations, and other entities. |
-| *image: button contribute with* | An app or website that uses the term *Contribute* to help people give money to projects, causes, organizations, and other entities. |
-| *image: button tip with* | An app or website that lets people tip for goods or services. |
-| *image: ap button* | An app or website that has stylistic reasons to use a button that can have a smaller minimum width or that doesn’t specify a call to action. If you choose a payment button type that isn’t supported on the version of the operating system your app or website is running in, the system may replace it with this button. |
+| *Buy with Apple Pay button* | An area in an app or website where people can make a purchase, such as a product detail page or shopping cart page. |
+| *Pay with Apple Pay button* | An app or website that lets people pay bills or invoices, such as those for a utility — like cable or electricity — or a service like plumbing or car repair. |
+| *Check Out with Apple Pay button* | An app or website offering a shopping cart or purchase experience that includes other payment buttons that start with the text *Check Out*. |
+| *Continue with Apple Pay button* | An app or website offering a shopping cart or purchase experience that includes other payment buttons that start with the text *Continue*. |
+| *Book with Apple Pay button* | An app or website that helps people book flights, trips, or other experiences. |
+| *Donate with Apple Pay button* | An app or website for an [approved nonprofit](https://developer.apple.com/support/apple-pay-nonprofits/) that lets people make donations. |
+| *Subscribe with Apple Pay button* | An app or website that lets people purchase a subscription, such as a gym membership or a meal-kit delivery service. |
+| *Reload with Apple Pay button* | An app or website that uses the term *Reload* to help people add money to a card, account, or payment system associated with a service, such as transit or a prepaid phone plan. |
+| *Add Money with Apple Pay button* | An app or website that uses the term *Add Money* to help people add money to a card, account, or payment system associated with a service, such as transit or a prepaid phone plan. |
+| *Top Up with Apple Pay button* | An app or website that uses the term *Top Up* to help people add money to a card, account, or payment system associated with a service, such as transit or a prepaid phone plan. |
+| *Order with Apple Pay button* | An app or website that lets people place orders for items like meals or flowers. |
+| *Rent with Apple Pay button* | An app or website that lets people rent items like cars or scooters. |
+| *Support with Apple Pay button* | An app or website that uses the term *Support* to help people give money to projects, causes, organizations, and other entities. |
+| *Contribute with Apple Pay button* | An app or website that uses the term *Contribute* to help people give money to projects, causes, organizations, and other entities. |
+| *Tip with Apple Pay button* | An app or website that lets people tip for goods or services. |
+| *Apple Pay button* | An app or website that has stylistic reasons to use a button that can have a smaller minimum width or that doesn’t specify a call to action. If you choose a payment button type that isn’t supported on the version of the operating system your app or website is running in, the system may replace it with this button. |
 
 #### Set Up Apple Pay button
 

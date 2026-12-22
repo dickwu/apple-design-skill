@@ -146,18 +146,18 @@ If people set their accent color setting to a value other than multicolor, the s
 
 | Name | SwiftUI API | Default (light) | Default (dark) | Increased contrast (light) | Increased contrast (dark) |
 | --- | --- | --- | --- | --- | --- |
-| Red | [red](https://developer.apple.com/documentation/swiftui/color/red) | *image: colors unified red light* | *image: colors unified red dark* | *image: colors unified accessible red light* | *image: colors unified accessible red dark* |
-| Orange | [orange](https://developer.apple.com/documentation/swiftui/color/orange) | *image: colors unified orange light* | *image: colors unified orange dark* | *image: colors unified accessible orange light* | *image: colors unified accessible orange dark* |
-| Yellow | [yellow](https://developer.apple.com/documentation/swiftui/color/yellow) | *image: colors unified yellow light* | *image: colors unified yellow dark* | *image: colors unified accessible yellow light* | *image: colors unified accessible yellow dark* |
-| Green | [green](https://developer.apple.com/documentation/swiftui/color/green) | *image: colors unified green light* | *image: colors unified green dark* | *image: colors unified accessible green light* | *image: colors unified accessible green dark* |
-| Mint | [mint](https://developer.apple.com/documentation/swiftui/color/mint) | *image: colors unified mint light* | *image: colors unified mint dark* | *image: colors unified accessible mint light* | *image: colors unified accessible mint dark* |
-| Teal | [teal](https://developer.apple.com/documentation/swiftui/color/teal) | *image: colors unified teal light* | *image: colors unified teal dark* | *image: colors unified accessible teal light* | *image: colors unified accessible teal dark* |
-| Cyan | [cyan](https://developer.apple.com/documentation/swiftui/color/cyan) | *image: colors unified cyan light* | *image: colors unified cyan dark* | *image: colors unified accessible cyan light* | *image: colors unified accessible cyan dark* |
-| Blue | [blue](https://developer.apple.com/documentation/swiftui/color/blue) | *image: colors unified blue light* | *image: colors unified blue dark* | *image: colors unified accessible blue light* | *image: colors unified accessible blue dark* |
-| Indigo | [indigo](https://developer.apple.com/documentation/swiftui/color/indigo) | *image: colors unified indigo light* | *image: colors unified indigo dark* | *image: colors unified accessible indigo light* | *image: colors unified accessible indigo dark* |
-| Purple | [purple](https://developer.apple.com/documentation/swiftui/color/purple) | *image: colors unified purple light* | *image: colors unified purple dark* | *image: colors unified accessible purple light* | *image: colors unified accessible purple dark* |
-| Pink | [pink](https://developer.apple.com/documentation/swiftui/color/pink) | *image: colors unified pink light* | *image: colors unified pink dark* | *image: colors unified accessible pink light* | *image: colors unified accessible pink dark* |
-| Brown | [brown](https://developer.apple.com/documentation/swiftui/color/brown) | *image: colors unified brown light* | *image: colors unified brown dark* | *image: colors unified accessible brown light* | *image: colors unified accessible brown dark* |
+| Red | [red](https://developer.apple.com/documentation/swiftui/color/red) | `#ff383c` (R-255,G-56,B-60) | `#ff4245` (R-255,G-66,B-69) | `#e9152d` (R-233,G-21,B-45) | `#ff6165` (R-255,G-97,B-101) |
+| Orange | [orange](https://developer.apple.com/documentation/swiftui/color/orange) | `#ff8d28` (R-255,G-141,B-40) | `#ff9230` (R-255,G-146,B-48) | `#c55300` (R-197,G-83,B-0) | `#ffa056` (R-255,G-160,B-86) |
+| Yellow | [yellow](https://developer.apple.com/documentation/swiftui/color/yellow) | `#ffcc00` (R-255,G-204,B-0) | `#ffd600` (R-255,G-214,B-0) | `#a16a00` (R-161,G-106,B-0) | `#fedf43` (R-254,G-223,B-67) |
+| Green | [green](https://developer.apple.com/documentation/swiftui/color/green) | `#34c759` (R-52,G-199,B-89) | `#30d158` (R-48,G-209,B-88) | `#008932` (R-0,G-137,B-50) | `#4ad968` (R-74,G-217,B-104) |
+| Mint | [mint](https://developer.apple.com/documentation/swiftui/color/mint) | `#00c8b3` (R-0,G-200,B-179) | `#00dac3` (R-0,G-218,B-195) | `#008575` (R-0,G-133,B-117) | `#54dfcb` (R-84,G-223,B-203) |
+| Teal | [teal](https://developer.apple.com/documentation/swiftui/color/teal) | `#00c3d0` (R-0,G-195,B-208) | `#00d2e0` (R-0,G-210,B-224) | `#008198` (R-0,G-129,B-152) | `#3bddec` (R-59,G-221,B-236) |
+| Cyan | [cyan](https://developer.apple.com/documentation/swiftui/color/cyan) | `#00c0e8` (R-0,G-192,B-232) | `#3cd3fe` (R-60,G-211,B-254) | `#007eae` (R-0,G-126,B-174) | `#6dd9ff` (R-109,G-217,B-255) |
+| Blue | [blue](https://developer.apple.com/documentation/swiftui/color/blue) | `#0088ff` (R-0,G-136,B-255) | `#0091ff` (R-0,G-145,B-255) | `#1e6ef4` (R-30,G-110,B-244) | `#5cb8ff` (R-92,G-184,B-255) |
+| Indigo | [indigo](https://developer.apple.com/documentation/swiftui/color/indigo) | `#6155f5` (R-97,G-85,B-245) | `#6d7cff` (R-109,G-124,B-255) | `#564ade` (R-86,G-74,B-222) | `#a7aaff` (R-167,G-170,B-255) |
+| Purple | [purple](https://developer.apple.com/documentation/swiftui/color/purple) | `#cb30e0` (R-203,G-48,B-224) | `#db34f2` (R-219,G-52,B-242) | `#b02fc2` (R-176,G-47,B-194) | `#ea8dff` (R-234,G-141,B-255) |
+| Pink | [pink](https://developer.apple.com/documentation/swiftui/color/pink) | `#ff2d55` (R-255,G-45,B-85) | `#ff375f` (R-255,G-55,B-95) | `#e7124d` (R-231,G-18,B-77) | `#ff8ac4` (R-255,G-138,B-196) |
+| Brown | [brown](https://developer.apple.com/documentation/swiftui/color/brown) | `#ac7f5e` (R-172,G-127,B-94) | `#b78a66` (R-183,G-138,B-102) | `#956d51` (R-149,G-109,B-81) | `#dba679` (R-219,G-166,B-121) |
 
 visionOS system colors use the default dark color values.
 
@@ -165,12 +165,12 @@ visionOS system colors use the default dark color values.
 
 | Name | UIKit API | Default (light) | Default (dark) | Increased contrast (light) | Increased contrast (dark) |
 | --- | --- | --- | --- | --- | --- |
-| Gray | [systemGray](https://developer.apple.com/documentation/uikit/uicolor/systemgray) | *image: ios default systemgray* | *image: ios default systemgraydark* | *image: ios accessible systemgray* | *image: ios accessible systemgraydark* |
-| Gray (2) | [systemGray2](https://developer.apple.com/documentation/uikit/uicolor/systemgray2) | *image: ios default systemgray2* | *image: ios default systemgray2dark* | *image: ios accessible systemgray2* | *image: ios accessible systemgray2dark* |
-| Gray (3) | [systemGray3](https://developer.apple.com/documentation/uikit/uicolor/systemgray3) | *image: ios default systemgray3* | *image: ios default systemgray3dark* | *image: ios accessible systemgray3* | *image: ios accessible systemgray3dark* |
-| Gray (4) | [systemGray4](https://developer.apple.com/documentation/uikit/uicolor/systemgray4) | *image: ios default systemgray4* | *image: ios default systemgray4dark* | *image: ios accessible systemgray4* | *image: ios accessible systemgray4dark* |
-| Gray (5) | [systemGray5](https://developer.apple.com/documentation/uikit/uicolor/systemgray5) | *image: ios default systemgray5* | *image: ios default systemgray5dark* | *image: ios accessible systemgray5* | *image: ios accessible systemgray5dark* |
-| Gray (6) | [systemGray6](https://developer.apple.com/documentation/uikit/uicolor/systemgray6) | *image: ios default systemgray6* | *image: ios default systemgray6dark* | *image: ios accessible systemgray6* | *image: ios accessible systemgray6dark* |
+| Gray | [systemGray](https://developer.apple.com/documentation/uikit/uicolor/systemgray) | `#8e8e93` (R-142,G-142,B-147) | `#8e8e93` (R-142,G-142,B-147) | `#6c6c70` (R-108,G-108,B-112) | `#aeaeb2` (R-174,G-174,B-178) |
+| Gray (2) | [systemGray2](https://developer.apple.com/documentation/uikit/uicolor/systemgray2) | `#aeaeb2` (R-174,G-174,B-178) | `#636366` (R-99,G-99,B-102) | `#8e8e93` (R-142,G-142,B-147) | `#7c7c80` (R-124,G-124,B-128) |
+| Gray (3) | [systemGray3](https://developer.apple.com/documentation/uikit/uicolor/systemgray3) | `#c7c7cc` (R-199,G-199,B-204) | `#48484a` (R-72,G-72,B-74) | `#aeaeb2` (R-174,G-174,B-178) | `#545456` (R-84,G-84,B-86) |
+| Gray (4) | [systemGray4](https://developer.apple.com/documentation/uikit/uicolor/systemgray4) | `#d1d1d6` (R-209,G-209,B-214) | `#3a3a3c` (R-58,G-58,B-60) | `#bcbcc0` (R-188,G-188,B-192) | `#444446` (R-68,G-68,B-70) |
+| Gray (5) | [systemGray5](https://developer.apple.com/documentation/uikit/uicolor/systemgray5) | `#e5e5ea` (R-229,G-229,B-234) | `#2c2c2e` (R-44,G-44,B-46) | `#d8d8dc` (R-216,G-216,B-220) | `#363638` (R-54,G-54,B-56) |
+| Gray (6) | [systemGray6](https://developer.apple.com/documentation/uikit/uicolor/systemgray6) | `#f2f2f7` (R-242,G-242,B-247) | `#1c1c1e` (R-28,G-28,B-30) | `#ebebf0` (R-235,G-235,B-240) | `#242426` (R-36,G-36,B-38) |
 
 In SwiftUI, the equivalent of `systemGray` is [gray](https://developer.apple.com/documentation/swiftui/color/gray).
 
