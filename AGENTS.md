@@ -50,6 +50,7 @@ in Markdown only, without Apple's text or the scripts.
 | `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
 | `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen | Yes, then run the checks |
 | `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |
+| `scripts/stylesheet.test.mjs` | Tests that the stylesheet's text scales, that its destructive button passes the contrast check, and that `assets/exemplo.html` holds the same stylesheet | Yes |
 | `scripts/check-refs.mjs`, `scripts/check-refs.test.mjs` | Checks that referenced paths exist and citations point to real headings, in the root or in the folder it is given, and its tests | Yes |
 | `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
 | `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |

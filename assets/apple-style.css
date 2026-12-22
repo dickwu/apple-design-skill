@@ -36,6 +36,7 @@
   --accent-fill: #0071ec;   /* fundo de botão prominente com texto branco (>= 4,5:1) */
   --accent-text: #0062ce;   /* texto azul sobre claro e tinted (>= 4,5:1) */
   --red: #ff3b30;
+  --red-fill: #de332a;      /* fundo de botão destrutivo com texto branco (>= 4,5:1) */
   --green: #34c759;
   --orange: #ff9500;
   --gray: #8e8e93;
@@ -58,7 +59,7 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* Tipografia (tamanho padrão do iOS, em rem) */
+  /* Tipografia (tamanho padrão do iOS, em rem; as entrelinhas também, para crescerem com o texto) */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: ui-serif, "New York", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -103,6 +104,7 @@
     --accent-fill: #0974df;
     --accent-text: #3f9eff;
     --red: #ff453a;
+    --red-fill: #d83b31;
     --green: #30d158;
     --orange: #ff9f0a;
     --gray: #8e8e93;
@@ -136,6 +138,7 @@
   --accent-fill: #0974df;
   --accent-text: #3f9eff;
   --red: #ff453a;
+  --red-fill: #d83b31;
   --green: #30d158;
   --orange: #ff9f0a;
   --glass-bg: rgba(30, 30, 32, 0.55);
@@ -155,7 +158,7 @@ body {
   margin: 0;
   font-family: var(--font);
   font-size: var(--text-body);
-  line-height: 22px;
+  line-height: 1.375rem;
   color: var(--label);
   background: var(--bg-grouped);
   -webkit-font-smoothing: antialiased;
@@ -163,17 +166,17 @@ body {
 }
 
 /* ---------- Estilos de texto ---------- */
-.t-large-title { font-size: var(--text-large-title); line-height: 41px; font-weight: 400; letter-spacing: -0.02em; }
-.t-title-1     { font-size: var(--text-title-1); line-height: 34px; font-weight: 400; letter-spacing: -0.02em; }
-.t-title-2     { font-size: var(--text-title-2); line-height: 28px; font-weight: 400; letter-spacing: -0.015em; }
-.t-title-3     { font-size: var(--text-title-3); line-height: 25px; font-weight: 400; letter-spacing: -0.01em; }
-.t-headline    { font-size: var(--text-headline); line-height: 22px; font-weight: 600; }
-.t-body        { font-size: var(--text-body); line-height: 22px; font-weight: 400; }
-.t-callout     { font-size: var(--text-callout); line-height: 21px; font-weight: 400; }
-.t-subhead     { font-size: var(--text-subhead); line-height: 20px; font-weight: 400; }
-.t-footnote    { font-size: var(--text-footnote); line-height: 18px; font-weight: 400; }
-.t-caption-1   { font-size: var(--text-caption-1); line-height: 16px; font-weight: 400; letter-spacing: 0.01em; }
-.t-caption-2   { font-size: var(--text-caption-2); line-height: 13px; font-weight: 400; letter-spacing: 0.02em; }
+.t-large-title { font-size: var(--text-large-title); line-height: 2.5625rem; font-weight: 400; letter-spacing: -0.02em; }
+.t-title-1     { font-size: var(--text-title-1); line-height: 2.125rem; font-weight: 400; letter-spacing: -0.02em; }
+.t-title-2     { font-size: var(--text-title-2); line-height: 1.75rem; font-weight: 400; letter-spacing: -0.015em; }
+.t-title-3     { font-size: var(--text-title-3); line-height: 1.5625rem; font-weight: 400; letter-spacing: -0.01em; }
+.t-headline    { font-size: var(--text-headline); line-height: 1.375rem; font-weight: 600; }
+.t-body        { font-size: var(--text-body); line-height: 1.375rem; font-weight: 400; }
+.t-callout     { font-size: var(--text-callout); line-height: 1.3125rem; font-weight: 400; }
+.t-subhead     { font-size: var(--text-subhead); line-height: 1.25rem; font-weight: 400; }
+.t-footnote    { font-size: var(--text-footnote); line-height: 1.125rem; font-weight: 400; }
+.t-caption-1   { font-size: var(--text-caption-1); line-height: 1rem; font-weight: 400; letter-spacing: 0.01em; }
+.t-caption-2   { font-size: var(--text-caption-2); line-height: 0.8125rem; font-weight: 400; letter-spacing: 0.02em; }
 .t-secondary   { color: var(--label-2); }
 .t-tertiary    { color: var(--label-3); }
 .t-accent      { color: var(--accent-text); }
@@ -305,15 +308,16 @@ body {
 .btn--prominent { background: var(--accent-fill); color: #ffffff; }
 .btn--tinted { background: var(--fill-2); color: var(--accent-text); }
 .btn--plain { background: none; color: var(--accent-text); font-weight: 400; padding: 0 var(--space-2); }
-.btn--destructive { background: var(--red); color: #ffffff; }
+.btn--destructive { background: var(--red-fill); color: #ffffff; }
 .btn--block { width: 100%; }
 
 /* Foco visível para navegação por teclado */
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 6px;
 }
+/* :where() não pesa na especificidade: quem já tem raio próprio o mantém ao receber foco */
+:where(:focus-visible) { border-radius: 6px; }
 
 /* ---------- Controle segmentado ---------- */
 .segmented {
@@ -405,6 +409,10 @@ body {
   width: 100%;
 }
 button.list-row { cursor: pointer; }
+/* A lista corta o que passa da borda, então o anel de foco fica por dentro da linha */
+.list-row:focus-visible { outline-offset: -3px; }
+.list-row:first-child:focus-visible { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+.list-row:last-child:focus-visible { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
 .list-row + .list-row::before {
   content: "";
   position: absolute;

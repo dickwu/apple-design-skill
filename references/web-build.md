@@ -21,7 +21,7 @@ Use this file when the user asks you to create a screen, page, or app UI for the
 3. **Plan the tokens.** Start from `assets/apple-style.css`. Change the accent only if the product needs its own brand color, and then run the contrast check again. Keep the semantic names (`--label`, `--bg-grouped`) so the design still reads as Apple's system.
 4. **Build two layers.** The content layer uses standard backgrounds and standard materials. Navigation and controls float above it, and only they may use Liquid Glass (`materials.md › Liquid Glass`).
 5. **Use system patterns before custom ones.** On narrow layouts, a bottom tab bar. On wide layouts, a sidebar on the left and a toolbar at the top. Grouped lists for settings. One or two prominent buttons per view. A segmented control for a choice between two to five equal options.
-6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. The example switches at 900 px; that number is a skill suggestion (see `tokens.md`). Respect safe areas, and let text scale with `rem`.
+6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. The example switches at 900 px; that number is a skill suggestion (see `tokens.md`). Respect safe areas, and let text and its line height scale with `rem`.
 7. **Keep motion short.** Sheets and transitions take 0.3 to 0.4 s. Everything must still work with reduced motion turned on.
 8. **Check before you deliver.** Run the checks in "Verify" below.
 9. **Deliver.** See "Delivery" below.

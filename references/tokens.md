@@ -33,7 +33,7 @@ Apple text: `typography.md › Specifications › iOS, iPadOS Dynamic Type sizes
 
 Rules:
 
-- Keep the point values when you adapt a design. Change only the conversion: 1 pt = 1 CSS px at the default size, and rem = px / 16.
+- Keep the point values when you adapt a design. Change only the conversion: 1 pt = 1 CSS px at the default size, and rem = px / 16. Convert the leading too: a line height in px stays the same when the reader enlarges the text, and the lines overlap.
 - Apple text, `typography.md › Ensuring legibility`: the default size is 17 pt for iOS and iPadOS, with a minimum of 11 pt. For macOS the default is 13 pt, with a minimum of 10 pt.
 - Apple text, same heading: avoid Ultralight, Thin, and Light weights for small text.
 - Apple text, `typography.md › Using system fonts`: do not embed system fonts in your app or game. On the web, use the system font stack instead.
@@ -82,6 +82,7 @@ In the repository, `scripts/contrast.mjs --tokens` fails if the two differ.
 | `--accent` | `#007aff` | `#0a84ff` | Skill suggestion | 2026-12-04 | Focus ring and icon accents. Not used for body text. |
 | `--accent-fill` | `#0071ec` | `#0974df` | Computed | 2026-12-04 | Background of the prominent button; white text reaches 4.5:1 or more. |
 | `--accent-text` | `#0062ce` | `#3f9eff` | Computed | 2026-12-04 | Blue text on tinted and cell backgrounds; 4.5:1 or more. |
+| `--red-fill` | `#de332a` | `#d83b31` | Computed | 2026-12-22 | Background of the destructive button; white text reaches 4.5:1 or more. |
 | `--label` | `#000000` | `#ffffff` | Not verifiable here | 2026-12-04 | Apple semantic name (`label`); the value is in an image on the color page. |
 | `--label-2` | `rgba(60, 60, 67, 0.73)` | `rgba(235, 235, 245, 0.6)` | Computed | 2026-12-04 | Secondary text; 4.5:1 or more on cell and grouped backgrounds. Light value raised from 60% to 73% for this. |
 | `--placeholder` | `rgba(60, 60, 67, 0.76)` | `rgba(235, 235, 245, 0.6)` | Computed | 2026-12-04 | Field hint text; 4.5:1 or more on the field. Light value raised from 30% to 76%. |
@@ -90,6 +91,8 @@ In the repository, `scripts/contrast.mjs --tokens` fails if the two differ.
 | `--fill-2` | `rgba(120, 120, 128, 0.12)` | `rgba(120, 120, 128, 0.24)` | Skill suggestion | 2026-12-04 | Tinted control fill and field fill. |
 
 Changes on 2026-12-04: light `--label-2` raised to 73%, light `--placeholder` raised to 76%, and `--accent-fill` and `--accent-text` added so that white text on blue and blue text on light backgrounds reach 4.5:1. The system blue `#007aff` gives only 4.02:1 with white text.
+
+Change on 2026-12-22: `--red-fill` added for the destructive button. White text on the system red gives only 3.55:1 in light mode (`#ff3b30`) and 3.41:1 in dark mode (`#ff453a`).
 
 ## Spacing, radii, and motion
 
