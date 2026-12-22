@@ -44,7 +44,7 @@ in Markdown only, without Apple's text or the scripts.
 | `references/cross-platform.md` | Apple's vocabulary and conventions for Flutter, React Native, Tauri, and Electron | Yes |
 | `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo), with citations and replacements | Yes |
 | `references/heritage.md` | Classic principles from Apple's archived 1980 to 2014 guidelines, summarized in our own words, mapped to today's | Yes |
-| `scripts/pull-hig.mjs` | Pull script, Node 18 or newer, no dependencies | Yes |
+| `scripts/pull-hig.mjs`, `scripts/pull-hig.test.mjs` | Pull script, Node 18 or newer, no dependencies, and its tests, which need no network | Yes |
 | `references/tokens.md` | Every value with its source class and check date. The generated table must match the stylesheet | Yes, then run the checks |
 | `references/web-build.md` | Build track for new HTML and CSS screens | Yes |
 | `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
@@ -75,8 +75,9 @@ What the script does:
 - Keeps every page that applies to iOS, iPadOS, or macOS, omits Apple-only hardware and services
   listed in `OMITTED_PAGES`, and records every omission with a reason in `hig-lookup.md`.
 - Renders Apple's JSON to Markdown faithfully: headings, paragraphs, lists, tables, notes, and
-  tabbed content as sub-headings. Images and videos are dropped except for check-mark glyphs in
-  comparison tables.
+  tabbed content as sub-headings. Images and videos are dropped, except in tables, where check
+  marks become glyphs and any other image becomes Apple's description of it. For a color swatch
+  that is the RGB value, which the script also writes as hex.
 - Relabels platform headings by device class (`Phone (iOS)`, `Tablet (iPadOS)`,
   `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations), drops sections that apply only
   to tvOS, visionOS, or watchOS (sentences that mention them stay), and rewrites cross-references
