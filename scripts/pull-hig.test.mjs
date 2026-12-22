@@ -85,6 +85,17 @@ test('images outside tables are still dropped', async () => {
 test('every system color and gray in color.md has its value', async () => {
   const page = await readFile(path.join(root, 'references/hig/color.md'), 'utf8');
   // 12 colors and 6 grays, each in 4 variants, as of December 2026. Apple may add more.
-  assert.ok((page.match(/`#[0-9a-f]{6}` \(R-\d+,G-\d+,B-\d+\)/g) ?? []).length >= 72);
+  assert.ok((page.match(/`#[0-9a-f]{6}` \(R-\d+,\s*G-\d+,\s*B-\d+\)/g) ?? []).length >= 72);
   assert.doesNotMatch(page, /\*image: /);
+});
+
+test('the color table in references/tokens.md has the values of color.md', async () => {
+  const values = async (file, row) => {
+    const page = await readFile(path.join(root, file), 'utf8');
+    return Object.fromEntries([...page.matchAll(row)].map(([line, name]) => [name, line.match(/#[0-9a-f]{6}/g)]));
+  };
+  const apple = await values('references/hig/color.md', /^\| [^|]+ \| \[(\w+)\]\([^)]*\) \| `#.*$/gm);
+  const tokens = await values('references/tokens.md', /^\| `(\w+)` \| `#.*$/gm);
+  assert.ok(Object.keys(apple).length > 0, 'no color rows found in color.md: did its table change?');
+  assert.deepEqual(tokens, apple, 'copy the new values from color.md into references/tokens.md');
 });

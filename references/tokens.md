@@ -11,7 +11,7 @@ Every value this skill gives you, with where it comes from. Check this file befo
 | **Skill suggestion** | Chosen by this skill. Apple gives no number. | Label it as a suggestion when you use it. |
 | **Not verifiable here** | The pages in this repository don't give the value. | Check Apple Design Resources before you ship. |
 
-Checked on 2026-12-04 against the HIG pages generated on 2026-10-28.
+Checked on 2026-12-22 against the HIG pages generated on 2026-12-22.
 
 ## Type scale (iOS and iPadOS, default size)
 
@@ -55,12 +55,35 @@ Rules:
 
 | Value | Source | Class |
 | --- | --- | --- |
-| Semantic names such as `systemBlue`, `label`, `separator` | `color.md › Specifications › System colors` | Apple text (names) |
+| Semantic names such as `label` and `separator` | `color.md › Platform considerations` | Apple text (names) |
 | RGB values for system colors, in light, dark, and increased contrast | `color.md › Specifications › System colors` | Apple text (descriptions of the color swatches) |
 | RGB values for `systemGray` to `systemGray6` | `color.md › Specifications › iOS, iPadOS system gray colors` | Apple text (descriptions of the color swatches) |
 | Values for semantic colors such as `label` and `separator` | Apple's page names them without values | Not verifiable here |
 
-The palette in `assets/apple-style.css` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values. Apple changed the system colors in June 2025: blue is now `#0088ff` in light mode and `#0091ff` in dark mode, and the stylesheet's `--accent` keeps the earlier `#007aff` and `#0a84ff`. For a native app, use the semantic color and let the system supply the value.
+Apple's values from those two sections, as hex:
+
+| Color | Light | Dark | Increased contrast (light) | Increased contrast (dark) |
+| --- | --- | --- | --- | --- |
+| `red` | `#ff383c` | `#ff4245` | `#e9152d` | `#ff6165` |
+| `orange` | `#ff8d28` | `#ff9230` | `#c55300` | `#ffa056` |
+| `yellow` | `#ffcc00` | `#ffd600` | `#a16a00` | `#fedf43` |
+| `green` | `#34c759` | `#30d158` | `#008932` | `#4ad968` |
+| `mint` | `#00c8b3` | `#00dac3` | `#008575` | `#54dfcb` |
+| `teal` | `#00c3d0` | `#00d2e0` | `#008198` | `#3bddec` |
+| `cyan` | `#00c0e8` | `#3cd3fe` | `#007eae` | `#6dd9ff` |
+| `blue` | `#0088ff` | `#0091ff` | `#1e6ef4` | `#5cb8ff` |
+| `indigo` | `#6155f5` | `#6d7cff` | `#564ade` | `#a7aaff` |
+| `purple` | `#cb30e0` | `#db34f2` | `#b02fc2` | `#ea8dff` |
+| `pink` | `#ff2d55` | `#ff375f` | `#e7124d` | `#ff8ac4` |
+| `brown` | `#ac7f5e` | `#b78a66` | `#956d51` | `#dba679` |
+| `systemGray` | `#8e8e93` | `#8e8e93` | `#6c6c70` | `#aeaeb2` |
+| `systemGray2` | `#aeaeb2` | `#636366` | `#8e8e93` | `#7c7c80` |
+| `systemGray3` | `#c7c7cc` | `#48484a` | `#aeaeb2` | `#545456` |
+| `systemGray4` | `#d1d1d6` | `#3a3a3c` | `#bcbcc0` | `#444446` |
+| `systemGray5` | `#e5e5ea` | `#2c2c2e` | `#d8d8dc` | `#363638` |
+| `systemGray6` | `#f2f2f7` | `#1c1c1e` | `#ebebf0` | `#242426` |
+
+The palette in `assets/apple-style.css` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values. Apple changed the system colors in June 2025, and the stylesheet's `--accent`, `--red`, and `--orange` keep the earlier values: `--accent` is `#007aff` and `#0a84ff`, while Apple's blue is now `#0088ff` and `#0091ff`. For a native app, use the semantic color and let the system supply the value.
 
 ## Liquid Glass and materials
 
@@ -68,7 +91,7 @@ The palette in `assets/apple-style.css` uses the semantic names above with value
 | --- | --- | --- |
 | Liquid Glass forms a functional layer for controls and navigation, not for content | `materials.md › Liquid Glass` | Apple text |
 | Clear Liquid Glass over bright content: a dark dimming layer at 35% opacity | `materials.md › Liquid Glass` | Apple text |
-| Standard materials for the content layer: ultra-thin, thin, regular (default), thick | `materials.md › Standard materials` | Apple text |
+| Standard materials for the content layer: ultra-thin, thin, regular (default), thick | `materials.md › Platform considerations` | Apple text |
 | Concentric margins between rounded shapes and the container edge | `live-activities.md › Creating Live Activity layouts` | Apple text, stated for Live Activities; applying it to web radii is a skill suggestion |
 
 ## Tokens in `assets/apple-style.css`
@@ -85,16 +108,16 @@ In the repository, `scripts/contrast.mjs --tokens` fails if the two differ.
 | `--accent-fill` | `#0071ec` | `#0974df` | Computed | 2026-12-04 | Background of the prominent button; white text reaches 4.5:1 or more. |
 | `--accent-text` | `#0062ce` | `#3f9eff` | Computed | 2026-12-04 | Blue text on tinted and cell backgrounds; 4.5:1 or more. |
 | `--red-fill` | `#de332a` | `#d83b31` | Computed | 2026-12-22 | Background of the destructive button; white text reaches 4.5:1 or more. |
-| `--label` | `#000000` | `#ffffff` | Not verifiable here | 2026-12-04 | Apple semantic name (`label`); the value is in an image on the color page. |
+| `--label` | `#000000` | `#ffffff` | Not verifiable here | 2026-12-04 | Apple semantic name (`label`); Apple's page names it without a value. |
 | `--label-2` | `rgba(60, 60, 67, 0.73)` | `rgba(235, 235, 245, 0.6)` | Computed | 2026-12-04 | Secondary text; 4.5:1 or more on cell and grouped backgrounds. Light value raised from 60% to 73% for this. |
 | `--placeholder` | `rgba(60, 60, 67, 0.76)` | `rgba(235, 235, 245, 0.6)` | Computed | 2026-12-04 | Field hint text; 4.5:1 or more on the field. Light value raised from 30% to 76%. |
 | `--bg-cell` | `#ffffff` | `#1c1c1e` | Not verifiable here | 2026-12-04 | Apple semantic name (`secondarySystemGroupedBackground`). |
 | `--bg-grouped` | `#f2f2f7` | `#000000` | Not verifiable here | 2026-12-04 | Apple semantic name (`systemGroupedBackground`). |
 | `--fill-2` | `rgba(120, 120, 128, 0.12)` | `rgba(120, 120, 128, 0.24)` | Skill suggestion | 2026-12-04 | Tinted control fill and field fill. |
 
-Changes on 2026-12-04: light `--label-2` raised to 73%, light `--placeholder` raised to 76%, and `--accent-fill` and `--accent-text` added so that white text on blue and blue text on light backgrounds reach 4.5:1. The system blue `#007aff` gives only 4.02:1 with white text.
+Changes on 2026-12-04: light `--label-2` raised to 73%, light `--placeholder` raised to 76%, and `--accent-fill` and `--accent-text` added so that white text on blue and blue text on light backgrounds reach 4.5:1. White text on `--accent` (`#007aff`) gives only 4.02:1.
 
-Change on 2026-12-22: `--red-fill` added for the destructive button. White text on the system red gives only 3.55:1 in light mode (`#ff3b30`) and 3.41:1 in dark mode (`#ff453a`).
+Change on 2026-12-22: `--red-fill` added for the destructive button. White text on `--red` gives only 3.55:1 in light mode (`#ff3b30`) and 3.41:1 in dark mode (`#ff453a`).
 
 ## Spacing, radii, and motion
 

@@ -35,7 +35,7 @@ Whether publishing the full text is permitted is a question for a lawyer, not fo
 
 ## Not verified here
 
-- Hex values for semantic colors such as `label` and `systemGroupedBackground`. Apple's color page names them without values. The system colors and grays do have values: see `color.md › Specifications › System colors`.
+- Hex values for semantic colors such as `label` and `systemGroupedBackground`. Apple's color page names them without values. The system colors and grays do have values: see `color.md › Specifications › System colors` and `color.md › Specifications › iOS, iPadOS system gray colors`.
 - Control sizes for visionOS, tvOS, and watchOS. The upstream `accessibility.md` covers iOS, iPadOS, and macOS only. The values in `tokens.md` come from Apple's full Accessibility page, a copy checked on 2026-10-03.
 - The content of the Apple Pay and iPhone Duo pages, which the review modes cite. Read them before relying on a specific claim.
 - Framework API names in `cross-platform.md`. Check each one against the version of the framework you use.
