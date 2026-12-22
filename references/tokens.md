@@ -9,7 +9,7 @@ Every value this skill gives you, with where it comes from. Check this file befo
 | **Apple text** | Stated in a page under `references/hig/`. Cite it by page and heading, as in `buttons.md › Style`. | Treat it as the rule. |
 | **Computed** | Calculated from the values in this file with the steps in `web-build.md › Verify`. | Recompute after any change. |
 | **Skill suggestion** | Chosen by this skill. Apple gives no number. | Label it as a suggestion when you use it. |
-| **Not verifiable here** | Apple publishes the value as an image, or outside the pages in this repository. | Check Apple Design Resources before you ship. |
+| **Not verifiable here** | The pages in this repository don't give the value. | Check Apple Design Resources before you ship. |
 
 Checked on 2026-12-04 against the HIG pages generated on 2026-10-28.
 
@@ -56,9 +56,11 @@ Rules:
 | Value | Source | Class |
 | --- | --- | --- |
 | Semantic names such as `systemBlue`, `label`, `separator` | `color.md › Specifications › System colors` | Apple text (names) |
-| Hex and RGB values for system colors | Not in the page text; Apple publishes them as images | Not verifiable here |
+| RGB values for system colors, in light, dark, and increased contrast | `color.md › Specifications › System colors` | Apple text (descriptions of the color swatches) |
+| RGB values for `systemGray` to `systemGray6` | `color.md › Specifications › iOS, iPadOS system gray colors` | Apple text (descriptions of the color swatches) |
+| Values for semantic colors such as `label` and `separator` | Apple's page names them without values | Not verifiable here |
 
-The palette in `assets/apple-style.css` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values.
+The palette in `assets/apple-style.css` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values. Apple changed the system colors in June 2025: blue is now `#0088ff` in light mode and `#0091ff` in dark mode, and the stylesheet's `--accent` keeps the earlier `#007aff` and `#0a84ff`. For a native app, use the semantic color and let the system supply the value.
 
 ## Liquid Glass and materials
 

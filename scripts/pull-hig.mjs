@@ -34,8 +34,9 @@ const HIG_ABSOLUTE_RE = /^https:\/\/developer\.apple\.com\/design\/human-interfa
 
 /**
  * Small status glyphs Apple uses inside comparison tables. Other images are dropped, except
- * that an image which is a table cell's only content is named, because an empty cell would
+ * that an image in a table is replaced by Apple's description of it, because an empty cell would
  * strip the row of its meaning (for example the button artwork in the Apple Pay button table).
+ * For a color swatch, that description is the color's RGB value.
  */
 const IMAGE_GLYPHS = [
   { pattern: /checkmark/i, glyph: '✓' },
@@ -336,6 +337,15 @@ function renderLink(node, ctx) {
   return `[${label}](${destination.startsWith('/') ? `${DEVELOPER_BASE}${destination}` : destination})`;
 }
 
+/** A swatch's description, such as "R-0,G-136,B-255", with the hex value a contrast check needs. */
+function swatchText(alt) {
+  const match = alt.match(/^R-(\d{1,3}),\s*G-(\d{1,3}),\s*B-(\d{1,3})$/);
+  const channels = match?.slice(1).map(Number);
+  if (!channels || channels.some((value) => value > 255)) return null;
+  const hex = channels.map((value) => value.toString(16).padStart(2, '0')).join('');
+  return `\`#${hex}\` (${alt})`;
+}
+
 function imageLabel(identifier) {
   const stem = identifier.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
   return stem ? `*image: ${stem}*` : '';
@@ -345,8 +355,10 @@ function renderImage(node, ctx) {
   if (!ctx.inTable) return '';
   const glyph = IMAGE_GLYPHS.find((entry) => entry.pattern.test(node.identifier ?? ''));
   if (glyph) return glyph.glyph;
-  const alt = (node.metadata?.abstract ?? []).map((part) => part.text ?? '').join('').trim();
-  return alt ? `*${alt}*` : imageLabel(node.identifier ?? '');
+  const caption = (node.metadata?.abstract ?? []).map((part) => part.text ?? '').join('').trim();
+  const alt = caption || (ctx.refs[node.identifier]?.alt ?? '').trim();
+  if (!alt) return imageLabel(node.identifier ?? '');
+  return swatchText(alt) ?? `*${alt}*`;
 }
 
 function renderInlineNode(node, ctx) {

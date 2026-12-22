@@ -168,10 +168,10 @@ Here are the modifier keys and the symbols that represent them.
 
 | Modifier key | Symbol | Recommended usage |
 | --- | --- | --- |
-| Command | *image: Keyboard Command* | Prefer the Command key as the main modifier key in a custom keyboard shortcut. |
-| Shift | *image: Keyboard Shift* | Prefer the Shift key as a secondary modifier that complements a related shortcut. |
-| Option | *image: Keyboard Option* | Use the Option modifier sparingly for less-common commands or power features. |
-| Control | *image: Keyboard Control* | Avoid using the Control key as a modifier. The system uses Control in many systemwide features and shortcuts, like moving focus or capturing screenshots. |
+| Command | *Outline of a stylized clover shape.* | Prefer the Command key as the main modifier key in a custom keyboard shortcut. |
+| Shift | *Outline of an upward-pointing arrow.* | Prefer the Shift key as a secondary modifier that complements a related shortcut. |
+| Option | *Line segments that suggest a horizontally transformed Z shape combined with a short horizontal segment aligned with the top of the Z.* | Use the Option modifier sparingly for less-common commands or power features. |
+| Control | *A shallow, upside-down V shape.* | Avoid using the Control key as a modifier. The system uses Control in many systemwide features and shortcuts, like moving focus or capturing screenshots. |
 
 > **Tip:** Some languages require modifier keys to generate certain characters. For example, on a French keyboard, Option-5 generates the “{“ character. It’s usually safe to use the Command key as a modifier, but avoid using an additional modifier with characters that aren’t available on all keyboards. If you must use a modifier other than Command, prefer using it only with the alphabetic characters.
 
