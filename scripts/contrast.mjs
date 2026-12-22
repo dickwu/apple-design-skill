@@ -169,9 +169,10 @@ export function textPairs(vars) {
     { name: 'texto azul / botão tinted', fg: composite(accentText, fillOnCell), bg: fillOnCell },
     { name: 'texto azul / célula', fg: composite(accentText, bgCell), bg: bgCell },
   ];
-  // Optional: a stylesheet adapted from an earlier copy of this one doesn't define --red-fill.
-  if (vars['--red-fill']) {
-    pairs.push({ name: 'branco / botão destrutivo', fg: white, bg: composite(need(vars, '--red-fill'), white) });
+  // A stylesheet adapted from an earlier copy of this one has no --red-fill: its button is white on --red.
+  const destructiveFill = vars['--red-fill'] || vars['--red'];
+  if (destructiveFill) {
+    pairs.push({ name: 'branco / botão destrutivo', fg: white, bg: composite(parseColor(destructiveFill), white) });
   }
   return pairs;
 }

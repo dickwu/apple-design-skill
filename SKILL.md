@@ -34,7 +34,7 @@ open a page straight from the table that routes you to it.
 | --- | --- |
 | `references/hig/liquid-glass.md` | Curated guide to the Liquid Glass material with a review checklist and Flutter, Tauri, Electron, and React Native translation |
 | `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
-| `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, and code that blocks iPhone Duo adaptation, each with its citation and replacement |
+| `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, code that blocks iPhone Duo adaptation, and mouse handling that limits touch on a Mac, each with its citation and replacement |
 | `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
 | `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the tokens in the stylesheet |
 | `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
@@ -57,8 +57,9 @@ The repository also holds Apple's pages and the tools that maintain and check th
 Rules for using them:
 
 - **Read before you cite.** Open the file and quote the guideline. Do not review from memory;
-  Apple changed 15 pages in June 2026, rewrote `layout.md` in September, and updated
-  `widgets.md` and `live-activities.md` in October.
+  Apple changed 15 pages in June 2026, rewrote `layout.md` in September, and in October updated
+  `widgets.md`, `live-activities.md`, and `app-icons.md` and added touch on a Mac to `gestures.md`,
+  `pointing-devices.md`, and `designing-for-macos.md`.
 - **Load about 8 to 12 files per review**, never the whole directory: the always-load set, then
   3 to 6 more for what is on screen.
 - **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
@@ -90,6 +91,7 @@ UIKit, or AppKit, also load `references/cross-platform.md` to translate Apple's 
 | First run, sign-in, permissions | `onboarding.md`, `launching.md`, `managing-accounts.md`, `privacy.md`, `sign-in-with-apple.md` |
 | Settings | `settings.md` |
 | Windows, menu bar, keyboard, pointer (desktop) | `windows.md`, `the-menu-bar.md`, `keyboards.md`, `pointing-devices.md`, `focus-and-selection.md` |
+| Mac app used by touch: a touch display, or iPad with Sidecar | `gestures.md`, `pointing-devices.md`, `context-menus.md` |
 | iPhone Duo: two displays, a fold, bars on the side | `designing-for-iphone-duo.md`, `split-views.md`, `toolbars.md`, `tab-bars.md` |
 | Notifications, widgets, live activities | `notifications.md`, `managing-notifications.md`, `widgets.md`, `live-activities.md` |
 | Charts | `charting-data.md`, `charts.md` |
@@ -219,7 +221,7 @@ Mobile, distilled from `designing-for-ios.md`, `tab-bars.md`, `toolbars.md`, `sh
   Swipe to go back and swipe actions on list rows work. iPhone Duo side bars follow system order.
 
 Desktop, distilled from `designing-for-macos.md`, `windows.md`, `the-menu-bar.md`, `sidebars.md`,
-`keyboards.md`, and `settings.md`:
+`keyboards.md`, `pointing-devices.md`, and `settings.md`:
 
 - Every command is reachable from the menu bar, including every toolbar item. Standard shortcuts
   are respected and custom ones are few.
@@ -229,6 +231,7 @@ Desktop, distilled from `designing-for-macos.md`, `windows.md`, `the-menu-bar.md
 - Settings live under the app menu in a fixed-toolbar settings window that holds general,
   infrequently changed options.
 - Everything interactive has pointer feedback, a hover state, and a comfortable hit region.
+  Nothing essential depends on hover alone: a touch display has none.
 
 Both: light and dark appearance with no app-specific appearance switch, semantic colors, and
 Liquid Glass or any blur only on the floating functional layer, never in content
@@ -373,7 +376,7 @@ Citation format:
   Guideline 4.9 rejects it. Include web checkouts the app opens.
 - **Code audit.** When given source code or a repository, follow `references/code-audit.md`:
   search, read each match, and cite `path:line` beside the guideline. It covers Apple Pay,
-  Liquid Glass, and iPhone Duo in code; the lenses above still apply to the rest.
+  Liquid Glass, iPhone Duo, and touch on a Mac in code; the lenses above still apply to the rest.
 - **Navigation structure.** `tab-bars.md`, `sidebars.md`, `split-views.md`, `toolbars.md`,
   `searching.md`, `layout.md`. Map the hierarchy, count tabs and levels, check that every section
   is reachable, that the current location is always visible, and that tablet, desktop, and iPhone
@@ -385,6 +388,13 @@ Citation format:
   or across the fold. Apple's automatic adaptations cover standard components; custom ones,
   including bars and dialogs drawn by Flutter or in JavaScript, adapt only through the framework
   or your code. With the code in hand, run the iPhone Duo table in `references/code-audit.md`.
+- **Touch on a Mac.** `gestures.md`, `pointing-devices.md`, `designing-for-macos.md`. Touch is the
+  secondary input: check that actions only a pointer can perform have a touch equivalent, that
+  essential controls revealed on hover also appear on a tap and sit in a context menu, and that
+  nothing works by touch alone. Skip tooltips and anything touch already reaches another way, such
+  as a carousel people can swipe. Ask for larger tap targets on custom controls, not permanently
+  larger controls or a looser layout; a temporary larger version on tap is fine. With the code in
+  hand, run the touch table in `references/code-audit.md`.
 - **Onboarding and permissions.** `onboarding.md`, `launching.md`, `managing-accounts.md`,
   `privacy.md`. Launch instantly, teach through use, delay sign-in, ask for permission in context
   with an honest purpose string, never advertise on launch.

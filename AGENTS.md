@@ -42,7 +42,7 @@ in Markdown only, without Apple's text or the scripts.
 | `references/hig/*.md` | 123 generated pages in Apple's wording | No, re-run the script |
 | `references/hig/liquid-glass.md` | Curated Liquid Glass guide; the script never touches it | Yes |
 | `references/cross-platform.md` | Apple's vocabulary and conventions for Flutter, React Native, Tauri, and Electron | Yes |
-| `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo), with citations and replacements | Yes |
+| `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo, touch on a Mac), with citations and replacements | Yes |
 | `references/heritage.md` | Classic principles from Apple's archived 1980 to 2014 guidelines, summarized in our own words, mapped to today's | Yes |
 | `scripts/pull-hig.mjs`, `scripts/pull-hig.test.mjs` | Pull script, Node 18 or newer, no dependencies, and its tests, which need no network | Yes |
 | `references/tokens.md` | Every value with its source class and check date. The generated table must match the stylesheet | Yes, then run the checks |
@@ -72,7 +72,7 @@ Options: `--out <dir>`, `--lookup <file>`, `--cache <dir>`, `--concurrency <n>`,
 
 What the script does:
 
-- Crawls Apple's six HIG sections and their sub-collections (158 pages as of October 2026).
+- Crawls Apple's six HIG sections and their sub-collections (158 pages as of December 2026).
 - Keeps every page that applies to iOS, iPadOS, or macOS, omits Apple-only hardware and services
   listed in `OMITTED_PAGES`, and records every omission with a reason in `hig-lookup.md`.
 - Renders Apple's JSON to Markdown faithfully: headings, paragraphs, lists, tables, notes, and
@@ -96,7 +96,8 @@ After running it:
    update the page counts in `README.md`, `SKILL.md`, and this file, and add or remove the page
    in the "Every page, by Apple's section" table in `SKILL.md`. A new "Designing for" page has
    no platform metadata: if its `Platforms covered` line doesn't name a platform, add its slug
-   to `DESIGNING_FOR_COVERAGE` in the script.
+   to `DESIGNING_FOR_COVERAGE` in the script. If Apple changed a color value, copy it into the
+   color table in `references/tokens.md`; the tests compare the two.
 3. Run `node scripts/sync-plugin.mjs`, then the checks below.
 4. Raise `version` (see "Releasing the plugin").
 

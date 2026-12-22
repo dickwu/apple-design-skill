@@ -23,6 +23,7 @@ When reviewing or improving UI/UX designs, follow the Apple HIG based design rev
    references/heritage.md. It never overrides a current page in references/hig/.
 
 Trigger this process when the user asks to: review a design, audit UI/UX, check accessibility,
-improve a layout, adapt an app for iPhone Duo, implement Liquid Glass or glassmorphism, make a
-design less generic, review an app icon, widget, or Live Activity, audit a codebase, check an
-Apple Pay checkout, design a retro Apple look, or evaluate any visual or interaction design.
+improve a layout, adapt an app for iPhone Duo or for touch on a Mac, implement Liquid Glass or
+glassmorphism, make a design less generic, review an app icon, widget, or Live Activity, audit a
+codebase, check an Apple Pay checkout, design a retro Apple look, or evaluate any visual or
+interaction design.
