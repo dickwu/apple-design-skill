@@ -3,7 +3,7 @@
 > Source: <https://developer.apple.com/design/human-interface-guidelines/gestures>
 > Section: Inputs
 > Platforms covered: iOS, iPadOS, macOS (guidance specific to tvOS, visionOS, watchOS omitted)
-> Last change on Apple's site: 2024-09-09 (Added guidance for working with system overlays in visionOS and made organizational updates.)
+> Last change on Apple's site: 2026-10-28 (Added guidance for gestures and touch input in macOS.)
 
 A gesture is a physical motion that a person uses to directly affect an object in an app or game on their device.
 
@@ -55,7 +55,19 @@ In addition to the [standard gestures](#standard-gestures) supported in all plat
 
 ### Desktop (macOS)
 
-People primarily interact with macOS using a [keyboard](keyboards.md) and mouse. In addition, they can make [standard gestures](#standard-gestures) on a Magic Trackpad, Magic Mouse, or a [game controller](game-controls.md) that includes a touch surface.
+People primarily interact with macOS using a [keyboard](keyboards.md) and a [pointing device](pointing-devices.md), like a mouse or a trackpad. In addition, people can make [standard gestures](#standard-gestures) on a Magic Trackpad, Magic Mouse, or a game controller with a touch surface. On a Mac with a touch display, or on an iPad connected with Sidecar, people can also interact directly using touch gestures as a secondary input mode. For developer guidance, see [Adopting gesture recognizers in your app](https://developer.apple.com/documentation/appkit/adopting-gesture-recognizers-in-your-app) and [Handling AppKit gestures](https://developer.apple.com/documentation/appkit/handling-appkit-gestures).
+
+**Keep the layout and size of interface elements the same when you support touch.** In macOS, touch is secondary to keyboard and pointing device input. People switch between inputs frequently, and it’s essential to keep the interface stable and predictable regardless of how someone interacts with it.
+
+**Make tap targets bigger, not the controls themselves.** Instead of increasing the size of small controls, optimize them for touch by enlarging their tap targets to anticipate that interaction may start slightly outside of their visual bounds. Where possible, use standard framework controls, which the system configures with an optimal tap target size automatically.
+
+**Consider providing expandable controls.** For small or densely packed controls, consider providing a temporary variant resized appropriately for touch that appears when someone taps the control. Ensure the expanded version is easy to see and operate while someone touches and holds it, and leave it in place for a short time after they lift their finger to keep the control accessible to touch. When using standard system controls, steppers, sliders, and dials gain this behavior automatically.
+
+**Don’t use touch as the only way to access controls or features.** Make sure all of your app’s functions are available through input from a keyboard and pointing device. Conversely, aim to provide touch equivalents for actions otherwise performed exclusively with a pointing device, like using a keyboard modifier to shift-drag or displaying a menu when the pointer moves over an element. For guidance, see [Pointing devices > macOS](pointing-devices.md#desktop-macos).
+
+**Where possible, align with gestures people already know.** Preserve gestures that may already exist for your app on iPhone or iPad, or on Mac with a trackpad or Magic Mouse. Test to ensure they don’t conflict with macOS system gestures.
+
+**Make sure custom gestures work for both touch and trackpad.** Supporting both direct and indirect touch input makes the gesture available to the widest audience. Use modifier keys where needed to help the gesture work for all touch inputs.
 
 ## Specifications
 
@@ -68,17 +80,32 @@ The system provides APIs that support the familiar gestures people use with thei
 | Tap | iOS, iPadOS, macOS, tvOS, visionOS, watchOS | Activate a control; select an item. |
 | Swipe | iOS, iPadOS, macOS, tvOS, visionOS, watchOS | Reveal actions and controls; dismiss views; scroll. |
 | Drag | iOS, iPadOS, macOS, tvOS, visionOS, watchOS | Move a UI element. |
-| Touch (or pinch) and hold | iOS, iPadOS, tvOS, visionOS, watchOS | Reveal additional controls or functionality. |
-| Double tap | iOS, iPadOS, macOS, tvOS, visionOS, watchOS | Zoom in; zoom out if already zoomed in; perform a primary action on Apple Watch Series 9 and Apple Watch Ultra 2. |
+| Touch (or pinch) and hold | iOS, iPadOS, macOS, tvOS, visionOS, watchOS | Reveal additional controls or functionality. |
+| Double tap | iOS, iPadOS, macOS, tvOS, visionOS, watchOS | Zoom in; zoom out if already zoomed in; open an item on a Mac with a touch display; perform a primary action on Apple Watch Series 9 and later and Apple Watch Ultra 2 and later. |
 | Zoom | iOS, iPadOS, macOS, tvOS, visionOS | Zoom a view; magnify content. |
 | Rotate | iOS, iPadOS, macOS, tvOS, visionOS | Rotate a selected item. |
 
 For guidance on supporting additional gestures and button presses on specific input devices, see [Pointing devices](pointing-devices.md), Remotes, and [Game controls](game-controls.md).
 
+### macOS trackpad and touch display gestures
+
+The following common actions are supported by standard gestures on both a trackpad and a Mac with a touch display.
+
+| Action | Trackpad | Touch display |
+| --- | --- | --- |
+| Select | Primary click | Tap |
+| Open | Double click | Double tap |
+| Scroll | Slide two fingers up or down | Slide one finger up or down |
+| Zoom | Pinch | Pinch |
+| Rotate | Move two fingers around each other | Move two fingers around each other |
+| Open a context menu | Secondary click | Touch and hold |
+| Drag | Click and drag | Touch and hold, then drag |
+
 ## Change log
 
 | Date | Changes |
 | --- | --- |
+| October 28, 2026 | Added guidance for gestures and touch input in macOS. |
 | September 9, 2024 | Added guidance for working with system overlays in visionOS and made organizational updates. |
 | September 15, 2023 | Updated specifications to include double tap in watchOS. |
 | June 21, 2023 | Changed page title from Touchscreen gestures and updated to include guidance for visionOS. |
