@@ -21,7 +21,7 @@ Use this file when the user asks you to create a screen, page, or app UI for the
 3. **Plan the tokens.** Define the colors in `tokens.md` as CSS custom properties, and take type sizes, spacing, and radii from the same file. Keep the semantic names (`--label`, `--bg-grouped`) so the design still reads as Apple's system. Change the accent only if the product needs its own brand color, and then run the contrast check again.
 4. **Build two layers.** The content layer uses standard backgrounds and standard materials. Navigation and controls float above it, and only they may use Liquid Glass (`materials.md › Liquid Glass`).
 5. **Use system patterns before custom ones.** On narrow layouts, a bottom tab bar. On wide layouts, a sidebar on the left and a toolbar at the top. Grouped lists for settings. One or two prominent buttons per view. A segmented control for a choice between two to five equal options. Draw them to the sizes and colors in "Components" below.
-6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. 900 px is where this skill switches; that number is a suggestion (see `tokens.md`). Respect safe areas, and let text and its line height scale with `rem`.
+6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. This skill switches at 900 px; that number is a suggestion (see `tokens.md`). Respect safe areas, and let text and its line height scale with `rem`.
 7. **Keep motion short.** Sheets and transitions take 0.3 to 0.4 s. Everything must still work with reduced motion turned on.
 8. **Check before you deliver.** Run the checks in "Verify" below.
 9. **Deliver.** See "Delivery" below.
@@ -32,28 +32,28 @@ In a repository install, `assets/apple-style.css` already holds the tokens and c
 
 ## Components
 
-Sizes are in px at the default text size. Write text sizes and line heights in `rem`, so they grow with the reader's setting. The 44 px minimum hit area (`buttons.md › Best practices`) and the text sizes (`typography.md › Specifications`) are Apple's; the other numbers are this skill's suggestions.
+Sizes are in px at the default text size. Write text sizes and line heights in `rem`, so they grow with the reader's setting. The 44 px minimum hit area (`buttons.md › Best practices`) and the text sizes (`typography.md › Specifications`) come from Apple. The other numbers are this skill's suggestions.
 
 | Component | Size and shape | Color and text | State and behavior |
 | --- | --- | --- | --- |
-| Page | No body margin. Borders and padding count toward an element's size | `--label` on `--bg-grouped`, 17 px text with a 22 px line height | Light and dark, following the system. Set `color-scheme` to `light dark` so native controls follow, and `viewport-fit=cover` in the viewport tag so bars reach the screen edges. Then keep content clear of the left and right safe areas too |
-| Glass surface | A 0.5 px border in `--glass-border` and a 1 px highlight in `--glass-highlight` along the inside of the top edge, with a faint outer shadow (1 px down, 2 px blur, black at 6%) | `--glass-bg` over a 24 px backdrop blur at 180% saturation | Only for the toolbar, tab bar, and sidebar |
+| Page | No body margin. Borders and padding count toward an element's size | `--label` on `--bg-grouped`, 17 px text with a 22 px line height | Follows the system's light or dark mode, native form controls too. Let the page reach the edges of the screen, and keep its content inside the safe areas on every side |
+| Glass surface | A 0.5 px border in `--glass-border` and a 1 px highlight in `--glass-highlight` along the inside of the top edge, with a faint outer shadow in black at 6% opacity, 1 px down with a 2 px blur | `--glass-bg` over a 24 px backdrop blur at 180% saturation | Only for the toolbar, tab bar, and sidebar |
 | Clear glass | As the glass surface | White at 12% opacity over a 6 px backdrop blur at 150% saturation | Only over photos and video |
 | Content column | At most 720 px wide and centered. Beside the sidebar, it fills the pane. Side padding is 4% of the width, from 16 to 20 px | Transparent | Starts below the top safe area. Above a tab bar, leave 96 px plus the bottom safe area free |
 | Toolbar | At least 52 px high, 8 px padding above and below and 16 px at the sides, 12 px between items, square corners | Glass | Stays at the top while content scrolls. Actions sit at the trailing end |
-| Tab bar | 92% of the width, at most 360 px. 28 px corners, 4 px padding, 4 px between tabs | Glass | Floats centered, 8 px above the bottom safe area. Gives way to the sidebar at 900 px and wider |
-| Tab | At least 44 by 44 px, 14 px corners, icon above the label with 2 px between them | `--label-2`, 11 px medium (500) | The current tab is `--accent-text` and has `aria-current` |
+| Tab bar | At most 360 px wide and 92% of the window, with 28 px corners, 4 px padding, and 4 px between tabs | Glass | Floats centered, 8 px above the bottom safe area. Gives way to the sidebar at 900 px and wider |
+| Tab | At least 44 by 44 px, 14 px corners, icon above the label with 2 px between them | `--label-2`, 11 px medium (500) | The current tab is `--accent-text`, and screen readers hear that it is current |
 | Sidebar | 260 px wide and full height, 16 px padding, 4 px between rows | Glass, with a 0.5 px `--separator` line on the content side | Replaces the tab bar at 900 px and wider, and stays in place while content scrolls |
-| Sidebar row | At least 44 px high, 8 px padding above and below and 12 px at the sides, 10 px corners, 12 px between icon and label | `--label`, 17 px regular (400) | The current row is semibold (600) `--accent-text` on `--fill-2` and has `aria-current` |
+| Sidebar row | At least 44 px high, 8 px padding above and below and 12 px at the sides, 10 px corners, 12 px between icon and label | `--label`, 17 px regular (400) | The current row is `--accent-text` on `--fill-2` in semibold (600), and screen readers hear that it is current |
 | Button | At least 44 by 44 px, 20 px side padding, 14 px corners, 8 px between icon and label | 17 px semibold (600) | While pressed, 0.97 scale and 0.85 opacity, over 0.15 s |
-| Button styles | Plain has 8 px side padding. A full-width button fills its container | Prominent is white on `--accent-fill`. Tinted is `--accent-text` on `--fill-2`. Plain is regular (400) `--accent-text` with no background. Destructive is white on `--red-fill` | One or two prominent buttons per view |
+| Button styles | Plain has 8 px side padding. A full-width button fills its container | Prominent is white on `--accent-fill`. Tinted is `--accent-text` on `--fill-2`. Plain is `--accent-text` in regular (400) with no background. Destructive is white on `--red-fill` | One or two prominent buttons per view |
 | Segmented control | 9 px corners, 2 px padding, 2 px between segments | `--segment-track` | One segment selected at a time |
-| Segment | At least 44 px wide and 32 px high, 12 px side padding, 7 px corners | `--label`, 15 px medium (500) | The selected segment is `--segment-selected` with a soft shadow. Every segment has `aria-pressed`: `true` when selected, otherwise `false`. Extend the touch area 7 px above and below and 4 px to each side |
-| Switch | A pill of 51 by 31 px with a white 27 px circle, 2 px from its edge, that casts a soft shadow | `--switch-off`, and `--green` when on | The circle moves 20 px in 0.25 s. Extend the touch area 7 px above and below and 4 px to each side. Use the `switch` role with `aria-checked` |
+| Segment | At least 44 px wide and 32 px high, 12 px side padding, 7 px corners | `--label`, 15 px medium (500) | The selected segment is `--segment-selected` with a soft shadow. Each segment tells screen readers whether it is selected. Extend the touch area 7 px above and below and 4 px to each side |
+| Switch | A pill of 51 by 31 px with a white 27 px circle, 2 px from its edge, that casts a soft shadow | `--switch-off`, and `--green` when on | The circle moves 20 px in 0.25 s. Extend the touch area 7 px above and below and 4 px to each side. Give it the switch role, and tell screen readers whether it is on |
 | List header | 8 px padding above and below, 16 px at the leading end, 32 px at the trailing end | `--label-2`, 13 px, uppercase | |
 | Grouped list | 22 px corners that clip the rows, 24 px of space below | `--bg-cell` | |
 | List row | At least 44 px high, 11 px padding above and below and 16 px at the sides, 12 px between label and control | `--label`. Between rows, a 0.5 px `--separator` line that starts 16 px in. Chevron in `--label-3` | A row that opens something is a button across its full width |
-| Text field | At least 44 px high, 16 px side padding, 14 px corners | `--label` on `--fill-2`, 17 px regular (400) with a line height of 1.2. Placeholder in `--placeholder` | A 2 px `--accent` outline while focused |
+| Text field | At least 44 px high, 16 px side padding, 14 px corners | `--label` on `--fill-2`, 17 px regular (400) with a 1.2 line height, placeholder in `--placeholder` | A 2 px `--accent` outline while focused |
 | Card | 22 px corners, 16 px padding | `--bg-cell` | Content, so never glass |
 | Sheet | 22 px corners at the top. Padding of 8 px above, 16 px at the sides, 24 px below. If people can resize it, add a grabber: a pill of 36 by 5 px with 12 px below it | `--bg-cell`, grabber in `--label-4` | |
 | Focus ring | 3 px wide, 2 px outside the element, with 6 px corners unless the element has its own | `--accent` | For keyboard focus. In a list row, draw it 3 px inside, because the list clips its edges, and follow the list's corners on the first and last rows |
@@ -90,7 +90,7 @@ node scripts/check-refs.mjs
 
 ## Delivery
 
-- In an artifact, put the whole stylesheet inside one `<style>` tag. Artifacts cannot load one from another file.
+- In an artifact, put all of the CSS inside one `<style>` tag, because an artifact is a single file.
 - In two or three sentences, say what you applied. Cite the guideline page for each decision that comes from Apple, in the form `buttons.md › Style`. Label your own choices as suggestions.
 
 ## Rules of thumb for what you build
