@@ -110,26 +110,30 @@ to keyboard and pointing device input." People can touch a Mac app on a Mac with
 on an iPad connected with Sidecar. Standard AppKit controls and gesture recognizers work with
 touch as they are. The audit looks for custom code that doesn't.
 
+Run this table only on Mac apps, including Electron, Tauri, and Flutter builds for macOS. On iPhone,
+iPad, and the web, touch is a main input, and the hover, size, and touch-only rows don't hold.
+
 The code facts in this table come from Apple's developer article "Adopting gesture recognizers in
 your app", not from the guidelines, so cite the article by name.
 
 | Pattern | Finding |
 | --- | --- |
-| Controls that only appear on hover: `onHover`, `NSTrackingArea`, `mouseEntered(with:)`, or a CSS `:hover` rule that sets `display`, `visibility`, or `opacity` | A touch display has no hover. If the control is essential, reveal it on a tap in its area and offer it in a context menu. Leave tooltips alone, and don't keep the control visible all the time (`pointing-devices.md › Touch support for hidden controls`) |
-| A tap that reveals a hidden control and also clears or changes the selection | Keep the selection, because the control might act on it (`pointing-devices.md › Touch support for hidden controls`) |
-| Overrides of `mouseDown(with:)`, `mouseDragged(with:)`, or `mouseUp(with:)` | AppKit emulates these from one finger, so a tap or a drag may work, but pinch and rotate need gesture recognizers. Use `NSClickGestureRecognizer`, `NSPanGestureRecognizer`, `NSMagnificationGestureRecognizer`, and the other standard ones |
+| Controls that only appear on hover: `onHover`, `NSTrackingArea`, `mouseEntered(with:)`, or a CSS `:hover` rule that sets `display`, `visibility`, or `opacity` | A touch display has no hover. If the control is essential, reveal it on a tap in its area, hide it again when the person finishes or after a few seconds unused, and offer it in a context menu. In a sidebar, a tap on the row or section header reveals it, and it stays until touch leaves the sidebar or the pointer is used again; in a tabbed window, a tap anywhere reveals the selected tab's close button, which stays until the pointer is used again. Leave alone tooltips and anything touch already reaches another way, such as a carousel people can swipe. Don't keep the control visible all the time just for touch (`pointing-devices.md › Touch support for hidden controls`) |
+| A tap on a hidden control's area that reveals it and also clears or changes the selection | Keep the selection, because the control might act on it. A tap elsewhere on a sidebar row still selects the row (`pointing-devices.md › Touch support for hidden controls`) |
+| Overrides of `mouseDown(with:)`, `mouseDragged(with:)`, or `mouseUp(with:)`, except in an `NSGestureRecognizer` subclass | AppKit emulates these from one finger, so a tap or a drag may work, but pinch and rotate need gesture recognizers. Use `NSClickGestureRecognizer`, `NSPanGestureRecognizer`, `NSMagnificationGestureRecognizer`, and the other standard ones. To react to selection in a table or collection view, observe `isSelected` instead |
 | The same overrides in a subclass of `NSButton`, `NSSlider`, or another control, even when they call `super` | AppKit falls back to a tracking loop, and nothing else in the app responds until it ends. For a side effect such as a highlight, add a target and action for the control's tracking events (macOS 27 or later) |
-| Tracking loops: `nextEvent(matching:until:inMode:dequeue:)` or `trackEvents(matching:timeout:mode:handler:)` | Replace them with a gesture recognizer, or add one for touch only beside the loop |
+| Tracking loops: `nextEvent(matching:until:inMode:dequeue:)` or `trackEvents(matching:timeout:mode:handler:)` | One finger still drives the loop, but nothing else in the app responds until it ends. Replace it with a gesture recognizer, or add one for touch only beside the loop |
 | A menu opened from `mouseDown(with:)` after a check for the Control key | Override `menu(for:)`, or set `menu`, so that AppKit presents it. Touch and hold opens a context menu (`gestures.md › macOS trackpad and touch display gestures`) |
-| `currentEvent` read inside a control's action, or `pressedMouseButtons` used to detect a press | `currentEvent` no longer reliably returns the event that started the action, and a touch doesn't register in `pressedMouseButtons`. Read modifier keys from `NSEvent.modifierFlags` |
-| A gesture recognizer action that doesn't handle the `cancelled` state | The change made so far stays half done. Undo it on `cancelled` |
-| Small custom targets, such as resize grips, dividers, and drag handles, hit-tested at their visible size | "Make tap targets bigger, not the controls themselves" (`gestures.md › Desktop (macOS)`). Accept touches a little outside the visible bounds |
-| Controls or spacing made larger when the screen supports touch, for example after a check of `touchCapabilities` | "Keep the layout and size of interface elements the same when you support touch" (`gestures.md › Desktop (macOS)`) |
-| A feature that only a touch gesture reaches | "Don't use touch as the only way to access controls or features" (`gestures.md › Desktop (macOS)`). Most Macs have no touch display |
+| `currentEvent` read inside a control's action, or `pressedMouseButtons` used to detect a press | `currentEvent` no longer reliably returns the event that started the action. Read modifier keys from `NSEvent.modifierFlags` and mouse buttons from `NSEvent.pressedMouseButtons`. A touch doesn't register in `pressedMouseButtons`, so it can't show whether a finger is down |
+| The action of a continuous gesture recognizer, such as a pan, that doesn't handle the `cancelled` state | The change made so far stays half done. Undo it on `cancelled` |
+| Small custom targets, such as resize grips, dividers, and drag handles, hit-tested at their visible size | "Make tap targets bigger, not the controls themselves" (`gestures.md › Platform considerations`). Accept touches a little outside the visible bounds |
+| Controls or spacing made larger when the screen supports touch, for example after a check of `touchCapabilities` | "Keep the layout and size of interface elements the same when you support touch" (`gestures.md › Platform considerations`). A temporary larger version that appears on a tap is fine |
+| A feature that only a touch gesture reaches | "Don't use touch as the only way to access controls or features" (`gestures.md › Platform considerations`). Most Macs have no touch display |
 
 Severity here is this skill's judgment: Critical for a feature that only touch reaches, High for an
-essential one that touch can't reach, and Medium or Low for the rest. An app that people never touch
-loses nothing, so say that a finding applies to touch input.
+essential one that touch can't reach, and Medium or Low for the rest. Say that a finding applies to
+touch input, with two exceptions: the touch-only row affects everyone without a touch display, and
+the `currentEvent` and `cancelled` rows can affect the mouse too.
 
 In Electron, Tauri, and Flutter, start with the hover, target size, and touch-only rows. AppKit
 emulates the mouse for a framework that doesn't handle touch itself, so a tap arrives as a click and

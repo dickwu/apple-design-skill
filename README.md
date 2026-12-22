@@ -132,8 +132,8 @@ The reviewer reads the relevant guideline files before it writes a word, then wo
 
 Every finding has a What, a Why that cites the guideline file and heading, and a Fix written in
 your framework. Specialized modes cover app icons, accessibility audits, dark mode, Liquid Glass,
-navigation structure, iPhone Duo, touch on a Mac, Apple Pay, code audits, onboarding and permissions, forms,
-generative AI, widgets and Live Activities, and single components.
+navigation structure, iPhone Duo, touch on a Mac, Apple Pay, code audits, onboarding and
+permissions, forms, generative AI, widgets and Live Activities, and single components.
 
 **iPhone Duo mode** walks the outer display, the inner display, a partial fold, and Split View
 against Apple's iPhone Duo guidance: layouts built from size classes instead of fixed widths, the
@@ -144,14 +144,15 @@ your code provides them.
 
 **Touch on a Mac mode** follows the guidance Apple added in October 2026 for Macs with a touch
 display and for iPad with Sidecar. It finds controls that only appear on hover, pointer actions with
-no touch equivalent, and features only touch reaches. It asks for larger tap targets and leaves
-control sizes and layout alone, as Apple does.
+no touch equivalent, and features only touch reaches. It asks for larger tap targets, not
+permanently larger controls or a looser layout, as Apple does.
 
 **Code audit mode** reads source instead of screenshots. It searches for Apple Pay buttons and
 marks that Apple didn't draw (the cause of App Store Review Guideline 4.9 rejections), including
 on web checkouts the app opens; Liquid Glass applied to content, stacked, or over-tinted; code
 that keeps an app from adapting to iPhone Duo, such as fixed widths, custom bars, and overlays
-that ignore the fold; and mouse handling that misses touch on a Mac, such as tracking loops. Each match is cited with `path:line` and the guideline it breaks.
+that ignore the fold; and mouse handling that limits touch on a Mac, such as tracking loops. Each
+match is cited with `path:line` and the guideline it breaks.
 
 **Design heritage** draws on Apple's archived guidelines from the 1987 Apple Desktop Interface to
 the 2014 iOS 7 and OS X editions, summarized in `references/heritage.md`. It traces each of
