@@ -2,15 +2,17 @@
 /**
  * sync-plugin.mjs
  *
- * Writes the plugin's copy of the skill into plugin/skills/apple-design/: SKILL.md, references/, and
- * assets/, as files the Claude plugin directory accepts from a publisher that is not a Verified
- * organization: Markdown, text, JSON, YAML, and images. Any other file, such as the stylesheet,
- * ships as Markdown that holds its code in a fenced block (assets/apple-style.css.md), and the
- * Markdown in the copy names that file. The copy leaves out the scripts, text marked repository-only
- * (see REPOSITORY_ONLY), and Apple's text (the generated guideline pages and references/hig-lookup.md),
- * which the plugin does without: a link to a page the copy leaves out becomes its text. The directory also refuses
- * symlinks, and Codex drops them when it installs a plugin, so the copy holds real files. The
- * repository root stays the source of truth.
+ * Writes the plugin's copy of the skill into plugin/skills/apple-design/: SKILL.md and references/, as text files
+ * the Claude plugin directory accepts from a publisher that is not a Verified organization. The copy leaves out:
+ *
+ * - the scripts, and assets/: references/tokens.md and references/web-build.md give the stylesheet's values in tables,
+ *   because the directory refuses every update to a live plugin whose text holds a code block;
+ * - text marked repository-only (see REPOSITORY_ONLY);
+ * - Apple's text (the generated guideline pages and references/hig-lookup.md), which the plugin does without: a link to
+ *   a page the copy leaves out becomes its text.
+ *
+ * The directory also refuses symlinks, and Codex drops them when it installs a plugin, so the copy holds real files.
+ * The repository root stays the source of truth.
  *
  * Usage:
  *   node scripts/sync-plugin.mjs           # rewrite plugin/skills/apple-design/ from the root
@@ -28,12 +30,14 @@ import { fileURLToPath } from 'node:url';
 export const SKILL_DIR = 'plugin/skills/apple-design';
 
 /** Paths copied from the root into SKILL_DIR. A directory is copied with everything in it. */
-export const MIRRORED = ['SKILL.md', 'references', 'assets'];
+export const MIRRORED = ['SKILL.md', 'references'];
 
-/** The files the plugin directory accepts from a publisher that is not a Verified organization. */
-const ACCEPTED = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
+/**
+ * The files the copy can ship. The plugin directory takes no code from a publisher that is not a Verified organization,
+ * and its automated review can't check a bitmap image or a font.
+ */
+const ACCEPTED = /\.(md|txt|json|ya?ml)$/i;
 const MARKDOWN = /\.md$/i;
-const IMAGE = /\.(png|jpe?g|gif|webp|ico)$/i;
 
 /**
  * Text from a "<!-- repository-only -->" line to a "<!-- /repository-only -->" line serves repository
@@ -94,7 +98,7 @@ async function sourceFiles(root) {
   };
 }
 
-/** The text of a file the copy ships, other than an image. Throws unless it is UTF-8 without NUL bytes, as the directory requires. */
+/** The text of a file the copy ships. Throws unless it is UTF-8 without NUL bytes, as the directory requires. */
 function utf8Text(rel, bytes) {
   try {
     const text = UTF8.decode(bytes);
@@ -103,38 +107,6 @@ function utf8Text(rel, bytes) {
     // Not UTF-8: refused below.
   }
   throw new Error(`The plugin can ship only UTF-8 text without NUL bytes, and ${rel} is not. Keep it out of ${MIRRORED.join(', ')}.`);
-}
-
-/** A file the plugin directory refuses, as Markdown: a heading, a note, and the code in a fence, in the code's line endings. */
-function wrapAsMarkdown(rel, code) {
-  const name = path.posix.basename(rel);
-  const eol = code.includes('\r\n') ? '\r\n' : '\n';
-  const longestRun = Math.max(0, ...(code.match(/`+/g) ?? []).map((run) => run.length));
-  const fence = '`'.repeat(Math.max(3, longestRun + 1));
-  const body = code.endsWith('\n') ? code : `${code}${eol}`;
-  return [
-    `# ${name}`,
-    '',
-    `The skill's \`${name}\`. Copy from the code block into the page you build.`,
-    '',
-    `${fence}${path.posix.extname(name).slice(1)}`,
-    `${body}${fence}`,
-    '',
-  ].join(eol);
-}
-
-const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/**
- * Points Markdown at the wrapped files: assets/apple-style.css becomes assets/apple-style.css.md. A path
- * that only contains a wrapped path (src/assets/apple-style.css) or extends it (assets/apple-style.css.map)
- * stays as it is.
- */
-function nameWrapped(text, wrapped) {
-  return wrapped.reduce((out, rel) => {
-    const wholePath = new RegExp(`(?<![\\w./-])${escapeRegExp(rel)}(?![\\w-]|\\.[\\w-])`, 'g');
-    return out.replace(wholePath, () => `${rel}.md`);
-  }, text);
 }
 
 /** Leaves out the text marked repository-only. Throws on a marker line without its partner. */
@@ -158,6 +130,8 @@ function unlinkLeftOut(rel, text, shipped) {
   });
 }
 
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
  * In the copy a page it leaves out is Apple's page, not a file, so buttons.md becomes buttons, with or without the
  * folder before it. The plugin directory reads a name that ends in .md as a web address.
@@ -171,23 +145,16 @@ function namePages(text, pages) {
 /** The copy as a map from paths relative to SKILL_DIR to their contents. */
 async function plannedCopy(root) {
   const { files, pages } = await sourceFiles(root);
-  const wrapped = files.filter((rel) => !ACCEPTED.test(rel));
-  const taken = wrapped.map((rel) => `${rel}.md`).filter((rel) => files.includes(rel));
-  if (taken.length) throw new Error(`The plugin cannot wrap code under a name a root file already has: ${taken.join(', ')}`);
-  const shipped = new Set(files.map((rel) => (wrapped.includes(rel) ? `${rel}.md` : rel)));
+  const refused = files.filter((rel) => !ACCEPTED.test(rel));
+  if (refused.length) throw new Error(`The plugin can ship only Markdown, text, JSON, and YAML. Keep these out of ${MIRRORED.join(', ')}: ${refused.join(', ')}`);
+  const shipped = new Set(files);
   const entries = await Promise.all(
     files.map(async (rel) => {
       const bytes = await readFile(path.join(root, rel));
-      if (IMAGE.test(rel)) return [rel, bytes];
       const text = utf8Text(rel, bytes); // throws unless it is UTF-8 without NUL bytes
-      if (wrapped.includes(rel)) return [`${rel}.md`, Buffer.from(wrapAsMarkdown(rel, text))];
-      if (MARKDOWN.test(rel)) {
-        const kept = stripRepositoryOnly(rel, text);
-        const renamed = nameWrapped(kept, wrapped);
-        const unlinked = unlinkLeftOut(rel, renamed, shipped);
-        return [rel, Buffer.from(namePages(unlinked, pages))];
-      }
-      return [rel, bytes];
+      if (!MARKDOWN.test(rel)) return [rel, bytes];
+      const unlinked = unlinkLeftOut(rel, stripRepositoryOnly(rel, text), shipped);
+      return [rel, Buffer.from(namePages(unlinked, pages))];
     }),
   );
   return new Map(entries);

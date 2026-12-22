@@ -8,7 +8,7 @@ Apple Design Skill: a design-review skill (`SKILL.md`) backed by 123 pages of Ap
 Interface Guidelines pulled from developer.apple.com into `references/hig/`, one curated guide,
 a generated lookup table, and the script that regenerates all of it. The same skill ships as a
 Claude Code and Codex plugin from `plugin/`, whose skill folder is a generated copy of the root
-in Markdown only, without Apple's text or the scripts.
+in Markdown only, without Apple's text, the scripts, or `assets/`.
 
 ## Running a design review
 
@@ -45,19 +45,19 @@ in Markdown only, without Apple's text or the scripts.
 | `references/code-audit.md` | Code patterns to search for (Apple Pay, Liquid Glass, iPhone Duo, touch on a Mac), with citations and replacements | Yes |
 | `references/heritage.md` | Classic principles from Apple's archived 1980 to 2014 guidelines, summarized in our own words, mapped to today's | Yes |
 | `scripts/pull-hig.mjs`, `scripts/pull-hig.test.mjs` | Pull script, Node 18 or newer, no dependencies, and its tests, which need no network | Yes |
-| `references/tokens.md` | Every value with its source class and check date. The generated table must match the stylesheet | Yes, then run the checks |
-| `references/web-build.md` | Build track for new HTML and CSS screens | Yes |
+| `references/tokens.md` | Every value with its source class and check date. The web tokens table must match the stylesheet | Yes, then run the checks |
+| `references/web-build.md` | Build track for new HTML and CSS screens. Its components table must match the stylesheet | Yes, then run the checks |
 | `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
-| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen | Yes, then run the checks |
+| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen. The plugin leaves them out and describes them in `references/tokens.md` and `references/web-build.md` | Yes, with those two, then run the checks |
 | `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |
-| `scripts/stylesheet.test.mjs` | Tests that the stylesheet's text scales, that its destructive button passes the contrast check, and that `assets/exemplo.html` holds the same stylesheet | Yes |
+| `scripts/stylesheet.test.mjs` | Tests that the stylesheet's text scales, that its destructive button passes the contrast check, that `assets/exemplo.html` holds the same stylesheet, and that `references/tokens.md` and `references/web-build.md` give its colors and component sizes. A new component needs a row in the table and in the test's `COMPONENTS` | Yes |
 | `scripts/check-refs.mjs`, `scripts/check-refs.test.mjs` | Checks that referenced paths exist and citations point to real headings, in the root or in the folder it is given, and its tests | Yes |
 | `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
 | `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |
 | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json` | Claude Code marketplace and plugin manifest. The manifest and `README.md` become the Claude plugin directory listing; submit with plugin path `plugin` | Yes |
 | `plugin/assets/icon.svg` | Directory listing icon and Codex logo, an SVG that only draws | Yes, then run the tests; the directory takes the listing icon only once, when the plugin is first saved or submitted in its portal |
 | `plugin/.codex-plugin/`, `.agents/plugins/marketplace.json` | Codex plugin manifest, whose logo is the Claude icon, and marketplace | Yes |
-| `plugin/skills/apple-design/` | The plugins' copy of `SKILL.md`, `references/`, and `assets/` in Markdown only: no scripts, no text marked repository-only, none of Apple's generated pages or `references/hig-lookup.md`, and the stylesheet and example page as code samples in `apple-style.css.md` and `exemplo.html.md` | No, run `node scripts/sync-plugin.mjs` |
+| `plugin/skills/apple-design/` | The plugins' copy of `SKILL.md` and `references/` in Markdown only: no scripts, no `assets/`, no text marked repository-only, and none of Apple's generated pages or `references/hig-lookup.md` | No, run `node scripts/sync-plugin.mjs` |
 | `scripts/sync-plugin.mjs`, `scripts/sync-plugin.test.mjs` | Writes and checks the plugins' copy, and its tests | Yes |
 
 ## Refreshing the references
@@ -126,7 +126,7 @@ claude plugin validate plugin --profile directory --strict             # must pa
 claude plugin validate . --strict                                      # the marketplace; must pass
 ```
 
-CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root. `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` on the copy, so a file the skill names but the copy lacks fails the tests; the scripts and Apple's pages, which the copy leaves out on purpose, are reported as skipped. The tests also fail when `plugin/` holds a file type the plugin directory refuses or cannot check, such as a PNG or a font, a file that starts with `#!` or is not UTF-8 text, or more than 500 KiB; when `plugin/.claude-plugin/plugin.json` has a field the directory does not accept from this repository's owner; when the Claude and Codex manifests disagree on the display name or the author, or the display name says neither "Unofficial" nor the author's name; when the icon that `plugin.json` names is not the plugin's one SVG, holds more than drawing, or is not Codex's logo too; when a file in `plugin/` holds a web address, a command, or another kind of text the directory takes out, a link to a file the plugin doesn't ship, or a dotted name outside code formatting that isn't the name of one of its files; and when a `node`, `python`, or shell command line in a code block or code span names a file the plugin ships. Bare folder names such as `evals/` are not checked.
+CI runs every check above except the pull, `npx skills`, and `claude plugin validate`, which need the network or Claude Code; run those locally. Two checks keep `SKILL.md` in step with `references/hig/`. The page-table check (first in the block above) confirms that every page is in the skill's "Every page, by Apple's section" table. `scripts/check-refs.mjs` confirms that every path the skill names exists and that every `file.md › Heading` citation points to a real heading. `scripts/sync-plugin.mjs --check` keeps the plugins' copy in step with the root. `scripts/sync-plugin.test.mjs` also runs `check-refs.mjs` on the copy, so a file the skill names but the copy lacks fails the tests; the scripts and Apple's pages, which the copy leaves out on purpose, are reported as skipped, and a path inside `assets/` fails. The tests also fail when `plugin/` holds a file type the plugin directory refuses or cannot check, such as a PNG or a font, a file that starts with `#!` or is not UTF-8 text, or more than 500 KiB; when `plugin/.claude-plugin/plugin.json` has a field the directory does not accept from this repository's owner; when the Claude and Codex manifests disagree on the display name or the author, or the display name says neither "Unofficial" nor the author's name; when the icon that `plugin.json` names is not the plugin's one SVG, holds more than drawing, or is not Codex's logo too; when a file in `plugin/` holds a code block, a web address, a command, or another kind of text the directory takes out, a link to a file the plugin doesn't ship, or a dotted name outside code formatting that isn't the name of one of its files; and when a `node`, `python`, or shell command line in a code block or code span names a file the plugin ships. Bare folder names such as `evals/` are not checked.
 
 ## Conventions
 
@@ -146,13 +146,19 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   with `> Curated guide` as `liquid-glass.md` does, so prune can never mistake it for output.
 - `plugin/` holds only Markdown, text, JSON, YAML, and one SVG, its icon: the Claude plugin directory
   accepts scripts and other code only from Verified organizations, and this repository's owner is not one.
-  So `plugin/skills/apple-design/` leaves out `scripts/`, and any other file it copies, such as
-  the stylesheet, becomes a Markdown code sample (`apple-style.css.md`) that the copy's Markdown
-  names instead; the sync refuses a file that is not UTF-8 text. It also leaves out Apple's text (every page in `references/hig/` that opens
+  So `plugin/skills/apple-design/` leaves out `scripts/` and `assets/`, and the sync refuses any
+  other file that is not Markdown, text, JSON, or YAML in UTF-8. It also leaves out Apple's text (every page in `references/hig/` that opens
   with the generated header, and `references/hig-lookup.md`), which the plugin does without:
   there the skill names Apple's pages and paraphrases them. It holds real files, never symlinks: the directory
   refuses symlinks and Codex drops them on install. Edit the root, then run
   `node scripts/sync-plugin.mjs`.
+- Keep code blocks out of every file in `plugin/`, fenced or indented. Once a plugin is live, the
+  directory refuses each update that changes its text while any file, changed or not, holds a code
+  block or anything else the text check below matches ("Text changed in a plugin with commands"), so
+  one block stops all later releases. It refused 1.3.0 for four blocks and `cross-platform.md`,
+  although it had approved that file on appeal in 1.2.2 and the update left it as it was. Write such
+  text as prose, a list, or a table. Don't move code into another form to get past the check: leave
+  it out of the plugin, and say in words what it does.
 - The directory treats manifest fields the same way: it refused `network` in
   `plugin/.claude-plugin/plugin.json`. Add a field there only once the directory accepts it from
   this repository's owner; the tests list the fields it accepts.
@@ -166,7 +172,7 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   this repository's owner the directory takes an SVG that only draws: shapes, text, gradients, and
   filters, with no script, `<style>` element, animation, link, embedded image, document type, or
   data a drawing program adds. So write it by hand, and keep comments out of it too. Keep pictures
-  and fonts out of the root `assets/` and `references/` as well, which the sync copies.
+  and fonts out of the root `references/` as well, which the sync copies.
 - Keep commands and web addresses out of every file in `plugin/`: the directory's check takes out
   install steps, shell and download commands, package manager names, variables such as `$TOKEN`,
   names of settings and agent files, character codes, and web addresses, bare domains included. It
@@ -175,14 +181,16 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   directory's policy also lets a plugin fetch only from addresses its publisher controls, so the
   skill doesn't send the plugin to Apple's site. The check also reads a name that ends in `.md` as
   an address, so the sync writes a page the copy leaves out as `buttons`, not `buttons.md`. It flags
-  code that looks like an address too, such as `window.top`: keep a dotted name such as
-  `MediaQuery.sizeOf` in code formatting, where the check has let it pass. Reword such text, or put
+  code that looks like an address too, such as `window.top`: a dotted name whose last part is a real
+  top-level domain, in code formatting as well. Other publishers were refused for `owner.id` and
+  `Select.Group`. Write "`id` of the owner" instead, and keep any other dotted name, such as
+  `MediaQuery.sizeOf`, in code formatting, where the check has let it pass. Reword such text, or put
   it between the repository-only markers.
-- Write `SKILL.md` and `references/` so they work without `scripts/`. Put text that only a
-  repository install can use, such as a command that runs a script, between a
+- Write `SKILL.md` and `references/` so they work without `scripts/` and `assets/`. Put text that only
+  a repository install can use, such as a command that runs a script, between a
   `<!-- repository-only -->` line and a `<!-- /repository-only -->` line: the copy leaves it out,
   so no command in the plugin names a file the plugin ships. Next to it, say what to do without
   the script, as `web-build.md › Verify` does. When the skill starts naming a file outside
-  `references/` and `assets/`, add it to `MIRRORED` in that script, unless it is a script.
+  `references/`, add it to `MIRRORED` in `scripts/sync-plugin.mjs`, unless it is a script or an asset.
 - Commit generated changes separately from hand-written changes.
 - Do not commit `.cache/`, `.omc/`, or other local state.

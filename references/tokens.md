@@ -36,7 +36,8 @@ Rules:
 - Keep the point values when you adapt a design. Change only the conversion: 1 pt = 1 CSS px at the default size, and rem = px / 16. Convert the leading too: a line height in px stays the same when the reader enlarges the text, and the lines overlap.
 - Apple text, `typography.md › Ensuring legibility`: the default size is 17 pt for iOS and iPadOS, with a minimum of 11 pt. For macOS the default is 13 pt, with a minimum of 10 pt.
 - Apple text, same heading: avoid Ultralight, Thin, and Light weights for small text.
-- Apple text, `typography.md › Using system fonts`: do not embed system fonts in your app or game. On the web, use the system font stack instead.
+- Apple text, `typography.md › Using system fonts`: do not embed system fonts in your app or game. On the web, use the system font stack instead: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`.
+- Skill suggestion, letter spacing on the web: -0.02em for Large Title and Title 1, -0.015em for Title 2, -0.01em for Title 3, 0.01em for Caption 1, 0.02em for Caption 2, and none for the rest.
 
 ## Contrast, hit regions, and control sizes
 
@@ -83,7 +84,7 @@ Apple's values from those two sections, as hex:
 | `systemGray5` | `#e5e5ea` | `#2c2c2e` | `#d8d8dc` | `#363638` |
 | `systemGray6` | `#f2f2f7` | `#1c1c1e` | `#ebebf0` | `#242426` |
 
-The palette in `assets/apple-style.css` uses the semantic names above with values chosen by this skill. The values in the table below are what the stylesheet uses; they are not Apple's published values. Apple changed the system colors in June 2025, and the stylesheet's `--accent`, `--red`, and `--orange` keep the earlier values: `--accent` is `#007aff` and `#0a84ff`, while Apple's blue is now `#0088ff` and `#0091ff`. For a native app, use the semantic color and let the system supply the value.
+The palette under "Web tokens" uses the semantic names above with values chosen by this skill, and its table gives the source of each. Apple changed the system colors in June 2025, and `--accent`, `--red`, and `--orange` keep the earlier values: `--accent` is `#007aff` and `#0a84ff`, while Apple's blue is now `#0088ff` and `#0091ff`. For a native app, use the semantic color and let the system supply the value.
 
 ## Liquid Glass and materials
 
@@ -94,12 +95,12 @@ The palette in `assets/apple-style.css` uses the semantic names above with value
 | Standard materials for the content layer: ultra-thin, thin, regular (default), thick | `materials.md › Platform considerations` | Apple text |
 | Concentric margins between rounded shapes and the container edge | `live-activities.md › Creating Live Activity layouts` | Apple text, stated for Live Activities; applying it to web radii is a skill suggestion |
 
-## Tokens in `assets/apple-style.css`
+## Web tokens
 
-The table is generated from the stylesheet and matches it value for value.
+Every color the web build track uses, in light (Claro) and dark (Escuro) mode. Define them as CSS custom properties with these names.
 
 <!-- repository-only -->
-In the repository, `scripts/contrast.mjs --tokens` fails if the two differ.
+In the repository, `assets/apple-style.css` defines them. `scripts/contrast.mjs --tokens` fails if a value here differs from it, and the tests fail if a color is missing here.
 <!-- /repository-only -->
 
 | Token | Claro | Escuro | Source class | Checked | Note |
@@ -109,11 +110,28 @@ In the repository, `scripts/contrast.mjs --tokens` fails if the two differ.
 | `--accent-text` | `#0062ce` | `#3f9eff` | Computed | 2026-12-04 | Blue text on tinted and cell backgrounds; 4.5:1 or more. |
 | `--red-fill` | `#de332a` | `#d83b31` | Computed | 2026-12-22 | Background of the destructive button; white text reaches 4.5:1 or more. |
 | `--label` | `#000000` | `#ffffff` | Not verifiable here | 2026-12-04 | Apple semantic name (`label`); Apple's page names it without a value. |
+| `--red` | `#ff3b30` | `#ff453a` | Skill suggestion | 2026-12-22 | Apple's red before June 2025, for icons. Behind white text use `--red-fill`. |
+| `--orange` | `#ff9500` | `#ff9f0a` | Skill suggestion | 2026-12-22 | Apple's orange before June 2025, for icons. |
+| `--green` | `#34c759` | `#30d158` | Apple text | 2026-12-22 | Apple's `green`, in the table above. A switch that is on. |
+| `--gray` | `#8e8e93` | `#8e8e93` | Apple text | 2026-12-22 | Apple's `systemGray`, in the table above. |
 | `--label-2` | `rgba(60, 60, 67, 0.73)` | `rgba(235, 235, 245, 0.6)` | Computed | 2026-12-04 | Secondary text; 4.5:1 or more on cell and grouped backgrounds. Light value raised from 60% to 73% for this. |
 | `--placeholder` | `rgba(60, 60, 67, 0.76)` | `rgba(235, 235, 245, 0.6)` | Computed | 2026-12-04 | Field hint text; 4.5:1 or more on the field. Light value raised from 30% to 76%. |
+| `--label-3` | `rgba(60, 60, 67, 0.3)` | `rgba(235, 235, 245, 0.3)` | Not verifiable here | 2026-12-22 | Apple semantic name (`tertiaryLabel`). Chevrons and other decoration, never text: it stays under 4.5:1. |
+| `--label-4` | `rgba(60, 60, 67, 0.18)` | `rgba(235, 235, 245, 0.16)` | Not verifiable here | 2026-12-22 | Apple semantic name (`quaternaryLabel`). The grabber on a sheet. |
+| `--separator` | `rgba(60, 60, 67, 0.29)` | `rgba(84, 84, 88, 0.6)` | Not verifiable here | 2026-12-22 | Apple semantic name (`separator`). Lines between rows. |
+| `--bg` | `#ffffff` | `#000000` | Not verifiable here | 2026-12-22 | Apple semantic name (`systemBackground`). A page without grouped lists. |
+| `--bg-2` | `#f2f2f7` | `#1c1c1e` | Not verifiable here | 2026-12-22 | Apple semantic name (`secondarySystemBackground`). |
 | `--bg-cell` | `#ffffff` | `#1c1c1e` | Not verifiable here | 2026-12-04 | Apple semantic name (`secondarySystemGroupedBackground`). |
 | `--bg-grouped` | `#f2f2f7` | `#000000` | Not verifiable here | 2026-12-04 | Apple semantic name (`systemGroupedBackground`). |
+| `--bg-elevated` | `#f2f2f7` | `#1c1c1e` | Skill suggestion | 2026-12-22 | Solid fill that replaces glass when people reduce transparency. |
+| `--fill` | `rgba(120, 120, 128, 0.2)` | `rgba(120, 120, 128, 0.36)` | Skill suggestion | 2026-12-22 | A stronger neutral fill than `--fill-2`. |
 | `--fill-2` | `rgba(120, 120, 128, 0.12)` | `rgba(120, 120, 128, 0.24)` | Skill suggestion | 2026-12-04 | Tinted control fill and field fill. |
+| `--segment-track` | `rgba(118, 118, 128, 0.12)` | `rgba(118, 118, 128, 0.24)` | Skill suggestion | 2026-12-22 | Track of a segmented control. |
+| `--segment-selected` | `#ffffff` | `#636366` | Skill suggestion | 2026-12-22 | The selected segment. |
+| `--switch-off` | `#e9e9eb` | `#39393d` | Skill suggestion | 2026-12-22 | A switch that is off. |
+| `--glass-bg` | `rgba(255, 255, 255, 0.55)` | `rgba(30, 30, 32, 0.55)` | Skill suggestion | 2026-12-22 | Fill of a glass surface. |
+| `--glass-border` | `rgba(255, 255, 255, 0.6)` | `rgba(255, 255, 255, 0.12)` | Skill suggestion | 2026-12-22 | Hairline border of a glass surface. |
+| `--glass-highlight` | `rgba(255, 255, 255, 0.7)` | `rgba(255, 255, 255, 0.12)` | Skill suggestion | 2026-12-22 | Highlight along the top edge of a glass surface. |
 
 Changes on 2026-12-04: light `--label-2` raised to 73%, light `--placeholder` raised to 76%, and `--accent-fill` and `--accent-text` added so that white text on blue and blue text on light backgrounds reach 4.5:1. White text on `--accent` (`#007aff`) gives only 4.02:1.
 
@@ -124,7 +142,7 @@ Change on 2026-12-22: `--red-fill` added for the destructive button. White text 
 | Value | Class | Note |
 | --- | --- | --- |
 | Spacing scale: 4, 8, 12, 16, 20, 24, 32 px | Skill suggestion | Apple gives no spacing scale. Counts of "5 pt", "12 pt", "16 pt", and "20 pt" in the pages measure type sizes and strokes too, so they are not evidence for a scale. |
-| Radii: 10, 14, 22 px | Skill suggestion | The concentric rule is Apple text (see above). |
+| Radii: 10, 14, 22 px, and fully round for pills | Skill suggestion | The concentric rule is Apple text (see above). |
 | Container margins: 16 to 20 px | Skill suggestion | Confirm on Apple Design Resources before treating as Apple's values. |
 | Sidebar layout from 900 px wide | Skill suggestion | Apple adapts by size class, not by pixel width: `layout.md › Adaptability › Size classes`. |
 | Motion: 0.3 to 0.4 s, `cubic-bezier(0.32, 0.72, 0, 1)` | Skill suggestion | Reduce motion must still work (`prefers-reduced-motion`). |
