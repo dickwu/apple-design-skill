@@ -33,7 +33,8 @@ test('assets/exemplo.html contém a folha de estilo sem diferenças', async () =
   assert.ok(html.includes(css.trim()), 'copie assets/apple-style.css para o <style> do exemplo');
 });
 
-// O plugin não leva a folha de estilo: references/tokens.md e references/web-build.md descrevem os mesmos valores.
+// O plugin não leva a folha de estilo: references/tokens.md traz as mesmas cores, e a tabela de componentes em
+// references/web-build.md serve só às instalações do repositório.
 const { light } = themeVars(css);
 const isColor = (value) => /^(?:#|rgba?\()/.test(value);
 

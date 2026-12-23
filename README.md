@@ -225,10 +225,11 @@ stylesheet and an example page under `assets/` for building web screens. It adds
 commands, or MCP servers, collects nothing, and sends none of your data anywhere.
 
 The plugin ships no code. It holds only Markdown, JSON, and an SVG icon, and it leaves out Apple's
-guideline pages, the stylesheet, and the example page: tables in `references/tokens.md` and
-`references/web-build.md` give the stylesheet's colors and the size of each component. It makes
-no network requests: a review works from the curated references and from what the model knows of
-the guidelines, naming Apple's pages and paraphrasing them instead of quoting.
+guideline pages, the stylesheet, and the example page. A table in `references/tokens.md` gives the
+stylesheet's colors; the size of each component is in the repository's `references/web-build.md`
+only. The plugin makes no network requests: a review works from the curated references and from
+what the model knows of the guidelines, naming Apple's pages and paraphrasing them instead of
+quoting.
 In build mode, an agent that can run code may write a short contrast calculation of its own.
 
 An install with the skills CLI or by hand has every page on disk, plus three Node scripts. They

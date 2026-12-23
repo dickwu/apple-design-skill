@@ -406,6 +406,12 @@ test("the plugin's Markdown holds no code block", async () => {
   assert.deepEqual(found, [], 'write the text as prose, a list, or a table, or mark it repository-only');
 });
 
+/** The directory passed web-build.md without this section in 1.3.0 and refused it from 1.3.1 on. See AGENTS.md. */
+test("the plugin's web-build.md leaves out the components section", async () => {
+  const copy = await readFile(path.join(repoRoot, SKILL_DIR, 'references/web-build.md'), 'utf8');
+  assert.doesNotMatch(copy, /^#+ Components$|"Components"/m, 'keep the section between the repository-only markers');
+});
+
 test('the plugin names no Markdown file that it leaves out', async () => {
   const pluginDir = path.join(repoRoot, SKILL_DIR.split('/')[0]);
   const files = await listFiles(pluginDir);

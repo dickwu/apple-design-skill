@@ -5,8 +5,8 @@ Use this file when the user asks you to create a screen, page, or app UI for the
 ## Scope
 
 - Output: HTML, CSS, and small JavaScript for the web.
-- Look: like iOS on narrow layouts, like macOS on wide ones. Say which one you chose.
-- Native code (SwiftUI, UIKit, AppKit) and framework code (Flutter, React Native, Tauri, Electron) are out of scope for building here. For those, take the values from `references/tokens.md` and the names from `references/cross-platform.md`.
+- Look: iOS-like for narrow layouts, macOS-like for wide ones. Say which one you chose.
+- Native code (SwiftUI, UIKit, AppKit) and framework code (Flutter, React Native, Tauri, Electron) are out of scope for building here. For those, take the values from `tokens.md` and the names from `cross-platform.md`.
 
 ## Steps
 
@@ -17,18 +17,17 @@ Use this file when the user asks you to create a screen, page, or app UI for the
    - Content: `lists-and-tables.md`, `text-fields.md`, `sheets.md`
    - Layout and adaptation: `layout.md`
    - Text and accessibility: `typography.md`, `accessibility.md`, `writing.md`
-   - If the UI is in Brazilian Portuguese, also `references/pt-br-copy.md`.
-3. **Plan the tokens.** Define the colors in `tokens.md` as CSS custom properties, and take type sizes, spacing, and radii from the same file. Keep the semantic names (`--label`, `--bg-grouped`) so the design still reads as Apple's system. Change the accent only if the product needs its own brand color, and then run the contrast check again.
+   - If the UI is in Brazilian Portuguese, also `pt-br-copy.md`.
+3. **Plan the tokens.** Take the values from `tokens.md`. Change the accent only if the product needs its own brand color, and then run the contrast check again. Keep the semantic names (`--label`, `--bg-grouped`) so the design still reads as Apple's system.
 4. **Build two layers.** The content layer uses standard backgrounds and standard materials. Navigation and controls float above it, and only they may use Liquid Glass (`materials.md › Liquid Glass`).
-5. **Use system patterns before custom ones.** On narrow layouts, a bottom tab bar. On wide layouts, a sidebar on the left and a toolbar at the top. Grouped lists for settings. One or two prominent buttons per view. A segmented control for a choice between two to five equal options. Draw them to the sizes and colors in "Components" below.
-6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. This skill switches at 900 px; that number is a suggestion (see `tokens.md`). Respect safe areas, and let text and its line height scale with `rem`.
+5. **Use system patterns before custom ones.** On narrow layouts, a bottom tab bar. On wide layouts, a sidebar on the left and a toolbar at the top. Grouped lists for settings. One or two prominent buttons per view. A segmented control for a choice between two to five equal options.
+6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. The switch at 900 px is a skill suggestion (see `tokens.md`). Respect safe areas, and let text and its line height scale with `rem`.
 7. **Keep motion short.** Sheets and transitions take 0.3 to 0.4 s. Everything must still work with reduced motion turned on.
 8. **Check before you deliver.** Run the checks in "Verify" below.
 9. **Deliver.** See "Delivery" below.
 
 <!-- repository-only -->
-In a repository install, `assets/apple-style.css` already holds the tokens and components below. Start from it and keep its names. When the screen is similar to the tab bar, list, and segmented control in `assets/exemplo.html`, start from that page: it is self-contained.
-<!-- /repository-only -->
+In a repository install, `assets/apple-style.css` already holds the tokens and components below. Start from it and keep its names. When the screen is similar to the tab bar, list, and segmented control in `assets/exemplo.html`, start from that page: it is self-contained. Draw what you add to the sizes and colors in "Components".
 
 ## Components
 
@@ -63,6 +62,7 @@ Follow the system settings:
 - **Reduced motion.** Turn off animations and transitions.
 - **Reduced transparency.** Every glass surface, clear glass included, turns solid `--bg-elevated`, with no blur.
 - **Increased contrast.** Raise `--label-2` to 80% opacity and `--label-3` to 70%. Raise `--separator` to 70% in light mode. In dark mode, give it the red, green, and blue of `--label-2` (235, 235, 245) and an opacity of 50%.
+<!-- /repository-only -->
 
 ## Verify
 
@@ -80,23 +80,23 @@ node scripts/check-refs.mjs
 
 - Every text pair must reach 4.5:1 in both color schemes. If a pair fails, change the color, not the size. This skill uses 4.5:1 for all text, which is stricter than Apple's floor for large and bold text (3:1, `accessibility.md › Vision`).
 - Without the contrast script (the plugin has none), compute each ratio yourself, with a few lines of your own code if you can run any. Check every text color against each background it sits on:
-  1. Blend a partly transparent color with the color beneath it, one channel at a time: multiply the color by its opacity, multiply the color beneath by 1 minus that opacity, and add the two. With stacked layers, start at the solid background and work up, blending each layer with the result so far. The tokens `--label-2`, `--placeholder`, and `--fill-2` are partly transparent.
-  2. Make each blended channel linear. Divide it by 255. If the result is 0.03928 or less, divide that by 12.92. Otherwise add 0.055, divide by 1.055, and raise the result to the power of 2.4.
-  3. Add up 0.2126 times the linear red, 0.7152 times the linear green, and 0.0722 times the linear blue. The sum is the relative luminance of the color.
-  4. Add 0.05 to each luminance, then divide the larger by the smaller. That is the ratio. Report each pair with its ratio.
-- Every interactive element must have a hit area of at least 44 by 44 px on layouts that look like iOS.
+  1. Blend a semi-transparent color onto the color beneath it, per channel: `a × fg + (1 − a) × bg`. For stacked layers, start from the opaque background and repeat for each layer above it. `--label-2`, `--placeholder`, and `--fill-2`, for example, are semi-transparent.
+  2. Linearize each blended channel v, from 0 to 255: `c = v / 255`, then `c ≤ 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4`.
+  3. Relative luminance, from the linearized channels: `L = 0.2126 R + 0.7152 G + 0.0722 B`.
+  4. Ratio: `(L1 + 0.05) / (L2 + 0.05)`, with L1 the lighter color. Report each pair with its ratio.
+- Every interactive element must have a hit area of at least 44 × 44 px on iOS-like layouts.
 - The page must not load fonts, icons, or images from outside the file, unless the user asked for them.
 - If you can open the page in a browser, check both color schemes and both widths, and look at the console for errors.
 
 ## Delivery
 
-- In an artifact, put all of the CSS in the page itself, in one style element, because an artifact is a single file.
+- In an artifact, put the whole stylesheet inside one `<style>` tag.
 - In two or three sentences, say what you applied. Cite the guideline page for each decision that comes from Apple, in the form `buttons.md › Style`. Label your own choices as suggestions.
 
 ## Rules of thumb for what you build
 
 - One or two prominent buttons per view. Use style, not size, to show the preferred choice.
-- Button labels start with a verb. Use the title-style capitalization that Apple's buttons page recommends for English (`buttons.md › Content`), and the convention in `references/pt-br-copy.md` for Portuguese.
+- Button labels start with a verb. Use the title-style capitalization that Apple's buttons page recommends for English (`buttons.md › Content`), and the convention in `pt-br-copy.md` for Portuguese.
 - Do not use Liquid Glass in the content layer, not even for a card "that should look special".
 - Do not put color as the only signal for status. Pair it with text or an icon.
 - Give every icon-only control an accessible name.

@@ -37,7 +37,7 @@ open a page straight from the table that routes you to it.
 | `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, code that blocks iPhone Duo adaptation, and mouse handling that limits touch on a Mac, each with its citation and replacement |
 | `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
 | `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the color, spacing, and radius tokens for web pages |
-| `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, the size and color of each component, checks, and delivery |
+| `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
 | `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
 
 Rules for using them:

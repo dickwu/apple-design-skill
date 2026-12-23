@@ -5,8 +5,8 @@
  * Writes the plugin's copy of the skill into plugin/skills/apple-design/: SKILL.md and references/, as text files
  * the Claude plugin directory accepts from a publisher that is not a Verified organization. The copy leaves out:
  *
- * - the scripts, and assets/: references/tokens.md and references/web-build.md give the stylesheet's values in tables,
- *   because the directory refuses every update to a live plugin whose text holds a code block;
+ * - the scripts, and assets/, which are code. references/tokens.md gives the stylesheet's colors in a table, because
+ *   the directory refuses every update to a live plugin whose text holds a code block;
  * - text marked repository-only (see REPOSITORY_ONLY);
  * - Apple's text (the generated guideline pages and references/hig-lookup.md), which the plugin does without: a link to
  *   a page the copy leaves out becomes its text.
