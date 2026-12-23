@@ -46,9 +46,9 @@ in Markdown only, without Apple's text, the scripts, or `assets/`.
 | `references/heritage.md` | Classic principles from Apple's archived 1980 to 2014 guidelines, summarized in our own words, mapped to today's | Yes |
 | `scripts/pull-hig.mjs`, `scripts/pull-hig.test.mjs` | Pull script, Node 18 or newer, no dependencies, and its tests, which need no network | Yes |
 | `references/tokens.md` | Every value with its source class and check date. The web tokens table must match the stylesheet | Yes, then run the checks |
-| `references/web-build.md` | Build track for new HTML and CSS screens. Its components table must match the stylesheet | Yes, then run the checks |
+| `references/web-build.md` | Build track for new HTML and CSS screens. Its components table must match the stylesheet; the plugin leaves that section out | Yes, then run the checks |
 | `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
-| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen. The plugin leaves them out and describes them in `references/tokens.md` and `references/web-build.md` | Yes, with those two, then run the checks |
+| `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen. The plugin leaves them out, and `references/tokens.md` gives it their colors | Yes, with `references/tokens.md` and `references/web-build.md`, then run the checks |
 | `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |
 | `scripts/stylesheet.test.mjs` | Tests that the stylesheet's text scales, that its destructive button passes the contrast check, that `assets/exemplo.html` holds the same stylesheet, and that `references/tokens.md` and `references/web-build.md` give its colors and component sizes. A new component needs a row in the table and in the test's `COMPONENTS` | Yes |
 | `scripts/check-refs.mjs`, `scripts/check-refs.test.mjs` | Checks that referenced paths exist and citations point to real headings, in the root or in the folder it is given, and its tests | Yes |
@@ -186,6 +186,16 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   `Select.Group`. Write "`id` of the owner" instead, and keep any other dotted name, such as
   `MediaQuery.sizeOf`, in code formatting, where the check has let it pass. Reword such text, or put
   it between the repository-only markers.
+- Read a finding's list of files as evidence. In the lists seen so far, files are sorted by kind, with
+  code blocks last, then by path, and the list stops at five. So a list of fewer than five is complete,
+  and when a list of five reaches the code blocks, a file it doesn't name has no match of another
+  kind. What such a file held then is safe to ship.
+- Keep the "Components" section of `references/web-build.md` between the repository-only markers, and
+  leave the rest of the file as it is, formulas included: apart from a few small edits, that is the
+  text that passed in 1.3.0. The directory refused the file in 1.3.1, which added the section and
+  changed a few other lines, and the same finding came back after two rounds of rewording. What it
+  matches is unknown: the section holds no address, command, or link. To ship the section again, put
+  it in a file of its own once a version without it is live, so that a refusal names that file.
 - Write `SKILL.md` and `references/` so they work without `scripts/` and `assets/`. Put text that only
   a repository install can use, such as a command that runs a script, between a
   `<!-- repository-only -->` line and a `<!-- /repository-only -->` line: the copy leaves it out,
