@@ -53,6 +53,7 @@ in Markdown only, without Apple's text, the scripts, or `assets/`.
 | `scripts/stylesheet.test.mjs` | Tests that the stylesheet's text scales, that its destructive button passes the contrast check, that `assets/exemplo.html` holds the same stylesheet, and that `references/tokens.md` and `references/web-build.md` give its colors and component sizes. A new component needs a row in the table and in the test's `COMPONENTS` | Yes |
 | `scripts/check-refs.mjs`, `scripts/check-refs.test.mjs` | Checks that referenced paths exist and citations point to real headings, in the root or in the folder it is given, and its tests | Yes |
 | `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
+| `apple-visual-kit/` | Companion kit: the same standards applied to articles, image posts, covers, subtitles, and chapter cards | Yes |
 | `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |
 | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json` | Claude Code marketplace and plugin manifest. The manifest and `README.md` become the Claude plugin directory listing; submit with plugin path `plugin` | Yes |
 | `plugin/assets/icon.svg` | Directory listing icon and Codex logo, an SVG that only draws | Yes, then run the tests; the directory takes the listing icon only once, when the plugin is first saved or submitted in its portal |
