@@ -11,6 +11,10 @@ It also includes a web build track, a token table with sources, Brazilian Portug
 and, in the repository, a contrast checker and evaluation prompts. See [NOTICE.md](NOTICE.md) for where these came
 from, the note on Apple's guideline text, and the items that are not verified here.
 
+The repository also carries a companion kit, [`apple-visual-kit`](apple-visual-kit/SKILL.md), which
+distils the same standards for editorial media: long-form articles, image posts, article and video
+covers, subtitles, and chapter cards.
+
 ## Install
 
 ### With the skills CLI
@@ -180,6 +184,9 @@ apple-design-skill/
 ├── plugin/                      # Claude Code and Codex plugin: manifests, listing icon, the skill in Markdown only
 ├── assets/                      # Web stylesheet and example screen for build mode
 ├── evals/                       # Evaluation prompts and runner, for maintainers
+├── apple-visual-kit/            # Companion kit: the standards applied to articles, image posts, covers, subtitles
+│   ├── SKILL.md
+│   └── references/              # Color, typography, layout and motion, copy, media applications, web tokens
 ├── scripts/
 │   ├── contrast.mjs             # Checks text contrast and the token table
 │   ├── check-refs.mjs           # Checks the skill's paths and citations
